@@ -30,7 +30,7 @@
 </sc-if>
 </figure>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["kodak","birch","park","parkb"],"default":"kodak"},"q":{"editor":"text","default":"Incognito Menswear, 1823 Penfield Rd, Penfield, NY 14526"},"title":{"editor":"text","default":"Incognito Menswear & Tux Shop"},"sub":{"editor":"text","default":"1823 Penfield Rd, Penfield, NY 14526"},"kind":{"editor":"text","default":"Our shop"},"caption":{"editor":"enum","options":["full","link","none"],"default":"full"},"height":{"editor":"text","default":"260px"},"$preview":{"width":720,"height":360}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["kodak","birch","park","parkb","cream"],"default":"kodak"},"q":{"editor":"text","default":"Incognito Menswear, 1823 Penfield Rd, Penfield, NY 14526"},"title":{"editor":"text","default":"Incognito Menswear & Tux Shop"},"sub":{"editor":"text","default":"1823 Penfield Rd, Penfield, NY 14526"},"kind":{"editor":"text","default":"Our shop"},"caption":{"editor":"enum","options":["full","link","none"],"default":"full"},"height":{"editor":"text","default":"260px"},"$preview":{"width":720,"height":360}}'>
 class Component extends DCLogic {
   themes() {
     return {
@@ -49,6 +49,15 @@ class Component extends DCLogic {
         body: 'Jost, sans-serif', kickerFont: 'Jost, sans-serif', titleFont: 'Jost, sans-serif', titleStyle: 'normal', titleWeight: 500, titleSize: '19px',
         accent: '#C9A24B', text: '#F4F1EA', muted: '#B9BDBF',
         btnBg: 'transparent', btnFg: '#F4F1EA', btnBorder: '1px solid #B9BDBF'
+      },
+      // Silver Birch's type on the home page's cream: a pale map, hairline frame, gold rule.
+      cream: {
+        panel: '#FBF9F4', border: '1px solid #D8D2C6', pad: '0', shadow: 'none', radius: '0',
+        mapBg: '#EFEAE0', filter: 'grayscale(1) sepia(.18) contrast(.96) brightness(1.02)',
+        innerShadow: 'inset 0 -1px 0 #C9A24B', capPad: '16px 18px',
+        body: 'Jost, sans-serif', kickerFont: 'Jost, sans-serif', titleFont: 'Jost, sans-serif', titleStyle: 'normal', titleWeight: 500, titleSize: '19px',
+        accent: '#8A6F33', text: '#0A0A0B', muted: '#5E5A52',
+        btnBg: 'transparent', btnFg: '#0A0A0B', btnBorder: '1px solid #0A0A0B'
       },
       park: {
         panel: '#F2EAD8', border: '1px solid #1F1A14', pad: '8px', shadow: 'inset 0 0 0 4px #F2EAD8, inset 0 0 0 5px #C6A867', radius: '0',

@@ -11,58 +11,70 @@
 <helmet>
 <link rel="stylesheet" href="https://use.typekit.net/euq1ofl.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&amp;family=Plaster&amp;display=swap">
-<link rel="stylesheet" href="../birch-kit.css">
 <style>
-/* Incognito home: Silver Birch's base (black, ivory, silver, Cesso titles, Jost, square hairline
-   edges) with Kodak's details (the double-ruled brass frame and red 1985 tag, film edge codes,
-   numbered frames). */
-body{margin:0;background:#0A0A0B}
-a{color:#F4F1EA}
-a:focus-visible,button:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
+/* Incognito home. Silver Birch type (Cesso titles, Jost) and Silver Birch buttons (flat square bar,
+   small caps) throughout, on cream. Each department wears its own style: Aperitif in Kodak,
+   Rehearsal in Tuxedo Park, Wedding in Silver Birch, Honeymoon in a lighter, modern cream take on
+   Tuxedo Park. The mannequins are the Kodak chrome stands. */
+:root{--ink:#0A0A0B;--cream:#F4F1EA;--sand:#ECE5D8;--line:#D8D2C6;--muted:#5E5A52;--gold:#8A6F33;--gold-hi:#C9A24B;--red:#C9473D}
+body{margin:0;background:var(--cream)}
+a{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
 .hm-wrap{max-width:1280px;margin:0 auto;box-sizing:border-box;padding-left:32px;padding-right:32px}
-.hm-edge{display:flex;justify-content:space-between;gap:16px;overflow:hidden;white-space:nowrap;font:600 10px/1 Jost,sans-serif;letter-spacing:.32em;color:#C9A66B;opacity:.8}
-.hm-sprockets{height:14px;background-image:radial-gradient(ellipse 6px 4px at 50% 50%,#000 0 98%,transparent 100%);background-size:24px 14px;background-repeat:repeat-x;background-color:#1B1B1D}
-.hm-split{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #2E2F31;border-bottom:1px solid #2E2F31}
-.hm-half{position:relative;display:flex;flex-direction:column;gap:22px;padding:56px 48px 48px;min-height:560px;box-sizing:border-box;text-decoration:none;color:#F4F1EA}
-.hm-half + .hm-half{border-left:1px solid #2E2F31}
-.hm-depts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #2E2F31}
-.hm-frame{display:flex;flex-direction:column;text-decoration:none;color:#F4F1EA;background:#0A0A0B;transition:background .2s}
-.hm-frame + .hm-frame{border-left:1px solid #2E2F31}
-.hm-frame:hover{background:#111112}
-.hm-frame:hover .hm-go{text-decoration-color:#F4F1EA}
-.hm-frame [role=img]{transition:transform .5s}
-.hm-frame:hover [role=img]{transform:scale(1.03)}
+.hm-edge{display:flex;justify-content:space-between;gap:16px;overflow:hidden;white-space:nowrap;font:600 10px/1 Jost,sans-serif;letter-spacing:.32em}
+.hm-sprockets{height:14px;background-color:#1C1C1E;background-image:radial-gradient(ellipse 6px 4px at 50% 50%,var(--cream) 0 98%,transparent 100%);background-size:24px 14px;background-repeat:repeat-x}
+.hm-kicker{display:flex;align-items:center;gap:12px;font:600 11px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.hm-kicker::before{content:"";width:22px;height:4px;background:linear-gradient(90deg,#8F9396 0%,#F4F1EA 45%,#B9BDBF 100%);box-shadow:inset 0 0 0 1px rgba(10,10,11,.15)}
+.hm-title{margin:0;font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-weight:400;line-height:.98}
+/* Silver Birch buttons: a flat square bar in small caps, and a hairline outline for the second
+   action. Colours come from the section they sit in (--b-bg, --b-fg, --b-hov). */
+.hb{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;border:0;border-radius:0;cursor:pointer;text-decoration:none;
+  font:600 13px/1.15 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;background:var(--b-bg,#0A0A0B);color:var(--b-fg,#F4F1EA);transition:background .2s,color .2s}
+.hb:hover{background:var(--b-hov,#C9A24B);color:var(--b-hfg,#0A0A0B)}
+.hb.is-small{min-height:44px;padding:0 18px;font-size:12px;letter-spacing:.18em}
+.hb-line{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;box-sizing:border-box;border:1px solid var(--l-c,#0A0A0B);border-radius:0;cursor:pointer;text-decoration:none;
+  font:600 12px/1.1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--l-c,#0A0A0B);background:transparent;transition:background .2s,color .2s}
+.hb-line:hover{background:var(--l-c,#0A0A0B);color:var(--l-h,#F4F1EA)}
+.hm-link{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--gold-hi);text-decoration-thickness:1px;text-underline-offset:5px}
+.hm-link:hover{text-decoration-color:var(--ink)}
+.hm-split{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.hm-half{position:relative;display:flex;flex-direction:column;gap:22px;padding:56px 48px 48px;min-height:560px;box-sizing:border-box;text-decoration:none;color:var(--ink);overflow:hidden}
+.hm-half + .hm-half{border-left:1px solid var(--line)}
+.hm-depts{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.hm-frame{display:flex;flex-direction:column;text-decoration:none;transition:filter .25s}
+.hm-frame:hover{filter:brightness(1.06)}
+.hm-frame:hover .hm-fig{transform:scale(1.03)}
+.hm-fig{position:absolute;inset:5% 3% 0;transition:transform .5s}
 .hm-store{display:grid;grid-template-columns:1.1fr .9fr;gap:56px}
-.hm-svc{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid #2E2F31}
-.hm-svc > div{padding:22px 22px 22px 0;border-bottom:1px solid #2E2F31}
-.hm-svc > div:nth-child(odd){padding-right:28px}
-.hm-svc > div:nth-child(even){padding-left:28px;border-left:1px solid #2E2F31}
-@media (max-width:1080px){.hm-depts{grid-template-columns:repeat(2,1fr)}.hm-frame:nth-child(3){border-left:0}.hm-frame:nth-child(n+3){border-top:1px solid #2E2F31}.hm-store{grid-template-columns:1fr}}
-@media (max-width:820px){.hm-hero-fig{display:none}.hm-split{grid-template-columns:1fr}.hm-half{min-height:0;padding:40px 24px}.hm-half + .hm-half{border-left:0;border-top:1px solid #2E2F31}.hm-wrap{padding-left:20px;padding-right:20px}.hm-nav-links{display:none !important}}
-@media (max-width:560px){.hm-depts{grid-template-columns:1fr}.hm-frame + .hm-frame{border-left:0;border-top:1px solid #2E2F31}.hm-svc{grid-template-columns:1fr}.hm-svc > div:nth-child(even){padding-left:0;border-left:0}.hm-h1{font-size:44px !important}}
-@media (prefers-reduced-motion:reduce){.hm-frame [role=img]{transition:none}}
+.hm-svc{display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--line)}
+.hm-svc > div{padding:22px 28px 22px 0;border-bottom:1px solid var(--line)}
+.hm-svc > div:nth-child(even){padding:22px 0 22px 28px;border-left:1px solid var(--line)}
+@media (max-width:1080px){.hm-depts{grid-template-columns:repeat(2,1fr)}.hm-store{grid-template-columns:1fr}}
+@media (max-width:820px){.hm-split{grid-template-columns:1fr}.hm-half{min-height:0;padding:40px 22px}.hm-half + .hm-half{border-left:0;border-top:1px solid var(--line)}.hm-wrap{padding-left:20px;padding-right:20px}.hm-nav-links{display:none !important}.hm-hero-fig{display:none}}
+@media (max-width:560px){.hm-depts{grid-template-columns:1fr}.hm-svc{grid-template-columns:1fr}.hm-svc > div:nth-child(even){padding-left:0;border-left:0}.hm-h1{font-size:46px !important}}
+@media (prefers-reduced-motion:reduce){.hm-fig,.hm-frame{transition:none}}
 </style>
 </helmet>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="hm-fadegrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"></stop><stop offset=".955" stop-color="#fff"></stop><stop offset="1" stop-color="#000"></stop></linearGradient><mask id="hm-fade" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#hm-fadegrad)"></rect></mask></defs></svg>
-<div style="min-height:100vh; background:#0A0A0B; color:#F4F1EA; font-family:Jost, 'Century Gothic', sans-serif; color-scheme:dark;">
+<div style="min-height:100vh; background:var(--cream); color:var(--ink); font-family:Jost, 'Century Gothic', sans-serif;">
 
-<div style="border-bottom:1px solid #1E1E20;">
-<div class="hm-wrap hm-edge" style="padding-top:9px; padding-bottom:9px;" aria-hidden="true"><span>INCOGNITO 400</span><span>▶ PENFIELD N.Y.</span><span>SINCE 1985</span><span>INCOGNITO 400</span><span>▶ 01A</span></div>
+<div style="border-bottom:1px solid var(--line);">
+<div class="hm-wrap hm-edge" style="padding-top:9px; padding-bottom:9px; color:var(--gold);" aria-hidden="true"><span>INCOGNITO 400</span><span>▶ PENFIELD N.Y.</span><span>SINCE 1985</span><span>INCOGNITO 400</span><span>▶ 01A</span></div>
 </div>
 
-<header style="border-bottom:1px solid #2E2F31;">
+<header style="border-bottom:1px solid var(--line);">
 <div class="hm-wrap" style="padding-top:18px; padding-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 28px;">
 <a href="Home.dc.html" aria-label="Incognito Menswear and Tux Shop, home" style="display:flex; align-items:stretch; text-decoration:none;">
-<span style="display:flex; border:1px solid #C9A66B; padding:3px;"><span style="display:flex; align-items:center; border:1px solid #C9A66B; padding:9px 16px 8px;"><svg role="img" aria-label="Incognito Menswear and Tux Shop" viewBox="-4 0 539 141.51" style="display:block; height:40px; width:auto; overflow:visible; --lg-bg:#0A0A0B;"><text transform="translate(0 69.19) scale(1.14 1)" style="fill:#F4F1EA; font-family:cesso, Plaster, Jost, sans-serif; font-size:79.08px; letter-spacing:-.04em; white-space:pre;" xml:space="preserve">INCOGN   TO</text><polygon fill="#7A1318" points="357.86 10.51 383.03 10.51 370.44 22.7 357.86 10.51"></polygon><polygon fill="#7A1318" points="368.54 134.86 357.86 96.53 370.57 22.7 380.23 99.97 368.54 134.86"></polygon><polygon style="fill:#F4F1EA;" points="335.31 9.94 321.65 31.46 321.83 9.94 335.31 9.94"></polygon><polygon style="fill:var(--lg-bg);" points="412.79 7.11 391.56 33.58 392.7 6.76 412.79 7.11"></polygon><polygon style="fill:#F4F1EA;" points="399.94 9.94 410.51 30.21 423.55 9.94 399.94 9.94"></polygon><text transform="translate(237.19 102.61)" style="fill:#F4F1EA; font-family:cesso, Plaster, Jost, sans-serif; font-size:24px;"><tspan x="0" y="0">Mens</tspan><tspan x="63.29" y="0" style="letter-spacing:-.05em;">w</tspan><tspan x="80.28" y="0">ear</tspan><tspan x="152.16" y="0" style="letter-spacing:-.05em;">T</tspan><tspan x="165.07" y="0">ux Shop</tspan></text><text transform="translate(362.4 101.36)" fill="#FFFFFF" font-family="cesso, Plaster, Jost, sans-serif" font-size="18">&amp;</text></svg></span></span>
-<span style="display:flex; align-items:center; margin-left:6px; padding:0 9px; border:1.5px solid #E0584C; font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:17px; color:#E0584C;">1985</span>
+<span style="display:flex; border:1px solid var(--gold-hi); padding:3px;"><span style="display:flex; align-items:center; border:1px solid var(--gold-hi); padding:9px 16px 8px;"><svg role="img" aria-label="Incognito Menswear and Tux Shop" viewBox="-4 0 539 141.51" style="display:block; height:40px; width:auto; overflow:visible; --lg-bg:#F4F1EA;"><text transform="translate(0 69.19) scale(1.14 1)" style="fill:#0A0A0B; font-family:cesso, Plaster, Jost, sans-serif; font-size:79.08px; letter-spacing:-.04em; white-space:pre;" xml:space="preserve">INCOGN   TO</text><polygon fill="#7A1318" points="357.86 10.51 383.03 10.51 370.44 22.7 357.86 10.51"></polygon><polygon fill="#7A1318" points="368.54 134.86 357.86 96.53 370.57 22.7 380.23 99.97 368.54 134.86"></polygon><polygon style="fill:#0A0A0B;" points="335.31 9.94 321.65 31.46 321.83 9.94 335.31 9.94"></polygon><polygon style="fill:var(--lg-bg);" points="412.79 7.11 391.56 33.58 392.7 6.76 412.79 7.11"></polygon><polygon style="fill:#0A0A0B;" points="399.94 9.94 410.51 30.21 423.55 9.94 399.94 9.94"></polygon><text transform="translate(237.19 102.61)" style="fill:#0A0A0B; font-family:cesso, Plaster, Jost, sans-serif; font-size:24px;"><tspan x="0" y="0">Mens</tspan><tspan x="63.29" y="0" style="letter-spacing:-.05em;">w</tspan><tspan x="80.28" y="0">ear</tspan><tspan x="152.16" y="0" style="letter-spacing:-.05em;">T</tspan><tspan x="165.07" y="0">ux Shop</tspan></text><text transform="translate(362.4 101.36)" fill="#FFFFFF" font-family="cesso, Plaster, Jost, sans-serif" font-size="18">&amp;</text></svg></span></span>
+<span style="display:flex; align-items:center; margin-left:6px; padding:0 9px; border:1.5px solid var(--red); font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:17px; color:var(--red);">1985</span>
 </a>
 <nav aria-label="Main" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 26px;">
 <span class="hm-nav-links" style="display:flex; gap:26px;">
-<a href="#store" class="kk-grease" style="font-size:15px;">The store</a>
-<a href="#shop" class="kk-grease" style="font-size:15px;">Shop online</a>
-<a href="Main.dc.html" class="kk-grease" style="font-size:15px;">Wedding parties</a>
+<a href="#store" class="hm-link" style="font-size:15px;">The store</a>
+<a href="#shop" class="hm-link" style="font-size:15px;">Shop online</a>
+<a href="Main.dc.html" class="hm-link" style="font-size:15px;">Wedding parties</a>
 </span>
-<a href="Book.dc.html" class="kk-shutter kk-small">Book a visit</a>
+<a href="Book.dc.html" class="hb is-small">Book a visit</a>
 </nav>
 </div>
 </header>
@@ -70,28 +82,24 @@ a:focus-visible,button:focus-visible{outline:2px solid #C9A24B;outline-offset:3p
 <main>
 
 <section aria-label="Two ways to shop" class="hm-split">
-<a class="hm-half" href="#store" style="background:linear-gradient(160deg, #141415 0%, #0A0A0B 70%);">
-<span style="display:flex; justify-content:space-between; gap:12px; font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#B9BDBF;"><span>Frame 1A · In store</span><span style="color:#C9A66B;">1823 Penfield Rd</span></span>
-<span aria-hidden="true" style="position:absolute; right:40px; bottom:28px; font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:210px; line-height:.8; color:transparent; -webkit-text-stroke:1px #2E2F31;">’85</span>
-<h1 class="hm-h1" style="position:relative; margin:18px 0 0; font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-weight:400; font-size:64px; line-height:.98; color:#F4F1EA;">The shop on<br>Penfield Road</h1>
-<p style="position:relative; margin:0; max-width:460px; font-size:18px; line-height:1.55; color:#B9BDBF;">Tuxedos and suits to rent or buy, fittings and alterations, all under one roof since 1985. Come in, get measured, leave sharp.</p>
-<span style="position:relative; display:inline-flex; align-self:flex-start; align-items:center; gap:10px; padding:8px 14px; border:1px solid {{open.bd}}; font-size:14px; color:#F4F1EA;"><span aria-hidden="true" style="width:8px; height:8px; border-radius:50%; background:{{open.dot}};"></span>{{open.text}}</span>
-<span style="position:relative; margin-top:auto; display:flex; flex-wrap:wrap; gap:12px;">
-<span class="kk-shutter">Visit the store</span>
-</span>
+<a class="hm-half" href="#store" style="background:var(--cream);">
+<span style="display:flex; justify-content:space-between; gap:12px; font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);"><span>Frame 1A · In store</span><span style="color:var(--gold);">1823 Penfield Rd</span></span>
+<span aria-hidden="true" style="position:absolute; right:40px; bottom:28px; font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:210px; line-height:.8; color:transparent; -webkit-text-stroke:1px #D8D2C6;">’85</span>
+<h1 class="hm-title hm-h1" style="position:relative; margin-top:18px; font-size:64px;">The shop on<br>Penfield Road</h1>
+<p style="position:relative; margin:0; max-width:460px; font-size:18px; line-height:1.55; color:var(--muted);">Tuxedos and suits to rent or buy, fittings and alterations, all under one roof since 1985. Come in, get measured, leave sharp.</p>
+<span style="position:relative; display:inline-flex; align-self:flex-start; align-items:center; gap:10px; padding:8px 14px; border:1px solid var(--line); background:#FBF9F4; font-size:14px;"><span aria-hidden="true" style="width:8px; height:8px; border-radius:50%; background:{{open.dot}};"></span>{{open.text}}</span>
+<span style="position:relative; margin-top:auto;"><span class="hb">Visit the store</span></span>
 </a>
 
-<a class="hm-half" href="#shop" style="overflow:hidden; background:radial-gradient(ellipse at 70% 38%, #232325 0%, #0E0E0F 60%, #050506 100%);">
-<span style="position:relative; z-index:1; display:flex; justify-content:space-between; gap:12px; font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#B9BDBF;"><span>Frame 2A · Online</span><span style="color:#C9A66B;">Four departments</span></span>
-<span class="hm-hero-fig" aria-hidden="true" style="position:absolute; right:-2%; top:8%; bottom:-2%; width:52%; pointer-events:none;"><svg viewBox="{{hero.vb}}" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%;"><image href="{{hero.render}}" x="{{hero.rx}}" y="{{hero.ry}}" width="{{hero.rw}}" height="{{hero.rh}}"></image><image href="{{hero.cut}}" x="0" y="0" width="{{hero.w}}" height="{{hero.h}}" mask="url(#hm-fade)"></image></svg></span>
-<h2 style="position:relative; z-index:1; margin:18px 0 0; max-width:420px; font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-weight:400; font-size:64px; line-height:.98; color:#F4F1EA;">The shop,<br>wherever<br>you are</h2>
-<p style="position:relative; z-index:1; margin:0; max-width:340px; font-size:18px; line-height:1.55; color:#B9BDBF;">Everything from the first toast to the getaway, to order online.</p>
-<span style="position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:8px; max-width:360px;">
-<sc-for list="{{depts}}" as="d" hint-placeholder-count="4"><span style="padding:6px 12px; border:1px solid #4A4B4E; font-size:13px; letter-spacing:.04em; color:#F4F1EA; background:rgba(10,10,11,.6);">{{d.n}} {{d.name}}</span></sc-for>
+<a class="hm-half" href="#shop" style="background:radial-gradient(ellipse at 72% 40%, #FBF8F2 0%, #ECE5D8 62%, #E2D9C8 100%);">
+<span style="position:relative; z-index:1; display:flex; justify-content:space-between; gap:12px; font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);"><span>Frame 2A · Online</span><span style="color:var(--gold);">Four departments</span></span>
+<span class="hm-hero-fig" aria-hidden="true" style="position:absolute; right:-2%; top:9%; bottom:-2%; width:50%; pointer-events:none;"><svg viewBox="{{hero.vb}}" preserveAspectRatio="xMidYMax meet" style="position:absolute; inset:0; width:100%; height:100%;"><image href="{{hero.render}}" x="{{hero.rx}}" y="{{hero.ry}}" width="{{hero.rw}}" height="{{hero.rh}}"></image><image href="{{hero.cut}}" x="0" y="0" width="{{hero.w}}" height="{{hero.h}}" mask="url(#hm-fade)"></image></svg></span>
+<h2 class="hm-title" style="position:relative; z-index:1; margin-top:18px; max-width:420px; font-size:64px;">The shop,<br>wherever<br>you are</h2>
+<p style="position:relative; z-index:1; margin:0; max-width:330px; font-size:18px; line-height:1.55; color:var(--muted);">Everything from the first toast to the getaway, to order online.</p>
+<span style="position:relative; z-index:1; display:flex; flex-direction:column; gap:6px; max-width:300px;">
+<sc-for list="{{depts}}" as="d" hint-placeholder-count="4"><span style="display:flex; align-items:center; gap:12px; padding:8px 12px; background:{{d.s.bg}}; color:{{d.s.fg}}; font-size:14px; letter-spacing:.04em;"><span style="font-family:Cesso, cesso, Plaster, Jost, sans-serif; color:{{d.s.accent}};">{{d.n}}</span>{{d.name}}<span style="margin-left:auto; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:{{d.s.muted}};">{{d.when}}</span></span></sc-for>
 </span>
-<span style="position:relative; z-index:1; margin-top:auto; display:flex; flex-wrap:wrap; gap:12px;">
-<span class="kk-shutter">Shop online</span>
-</span>
+<span style="position:relative; z-index:1; margin-top:auto;"><span class="hb">Shop online</span></span>
 </a>
 </section>
 
@@ -99,27 +107,27 @@ a:focus-visible,button:focus-visible{outline:2px solid #C9A24B;outline-offset:3p
 <div class="hm-wrap" style="display:flex; flex-direction:column; gap:34px;">
 <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:18px 40px;">
 <div style="display:flex; flex-direction:column; gap:14px;">
-<span style="display:flex; align-items:center; gap:12px; font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#B9BDBF;"><span aria-hidden="true" style="width:22px; height:4px; background:linear-gradient(90deg, #8F9396 0%, #F4F1EA 45%, #B9BDBF 100%);"></span>The online shop</span>
-<h2 id="shop-h" style="margin:0; font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-weight:400; font-size:48px; line-height:1; color:#F4F1EA;">From the first toast<br>to the getaway</h2>
+<span class="hm-kicker">The online shop</span>
+<h2 id="shop-h" class="hm-title" style="font-size:48px; line-height:1;">From the first toast<br>to the getaway</h2>
 </div>
-<p style="margin:0; max-width:420px; font-size:17px; line-height:1.55; color:#B9BDBF;">Four departments, one for each part of the occasion. Order online and pick up in Penfield, or have it shipped.</p>
+<p style="margin:0; max-width:420px; font-size:17px; line-height:1.55; color:var(--muted);">Four departments, one for each part of the occasion. Order online and pick up in Penfield, or have it shipped.</p>
 </div>
 
 <div>
 <div class="hm-sprockets" aria-hidden="true"></div>
 <div class="hm-depts">
 <sc-for list="{{depts}}" as="d" hint-placeholder-count="4">
-<a class="hm-frame" href="{{d.href}}" aria-label="{{d.aria}}">
-<span class="hm-edge" aria-hidden="true" style="padding:10px 16px; border-bottom:1px solid #1E1E20;"><span>INCOGNITO 400</span><span>▶ {{d.n}}</span></span>
-<span style="position:relative; display:block; aspect-ratio:4 / 5; overflow:hidden; background:radial-gradient(ellipse at 50% 32%, #232325 0%, #0E0E0F 62%, #050506 100%);">
-<span role="img" aria-label="{{d.alt}}" style="position:absolute; inset:6% 4% 0;"><svg viewBox="{{d.fig.vb}}" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%;"><image href="{{d.fig.render}}" x="{{d.fig.rx}}" y="{{d.fig.ry}}" width="{{d.fig.rw}}" height="{{d.fig.rh}}"></image><image href="{{d.fig.cut}}" x="0" y="0" width="{{d.fig.w}}" height="{{d.fig.h}}" mask="url(#hm-fade)"></image></svg></span>
-<span aria-hidden="true" style="position:absolute; left:16px; top:14px; font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:40px; line-height:1; color:#C9A24B;">{{d.n}}</span>
+<a class="hm-frame" href="{{d.href}}" aria-label="{{d.aria}}" style="background:{{d.s.bg}}; color:{{d.s.fg}}; --b-bg:{{d.s.btnBg}}; --b-fg:{{d.s.btnFg}}; --b-hov:{{d.s.btnHov}}; --b-hfg:{{d.s.btnHfg}};">
+<span class="hm-edge" aria-hidden="true" style="padding:10px 16px; border-bottom:1px solid {{d.s.line}}; color:{{d.s.accent}};"><span>{{d.style}}</span><span>▶ {{d.n}}</span></span>
+<span style="position:relative; display:block; aspect-ratio:4 / 5; overflow:hidden; background:{{d.s.stage}};">
+<span class="hm-fig" role="img" aria-label="{{d.alt}}"><svg viewBox="{{d.fig.vb}}" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%;"><image href="{{d.fig.render}}" x="{{d.fig.rx}}" y="{{d.fig.ry}}" width="{{d.fig.rw}}" height="{{d.fig.rh}}"></image><image href="{{d.fig.cut}}" x="0" y="0" width="{{d.fig.w}}" height="{{d.fig.h}}" mask="url(#hm-fade)"></image></svg></span>
+<span aria-hidden="true" style="position:absolute; left:16px; top:14px; font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:40px; line-height:1; color:{{d.s.num}};">{{d.n}}</span>
 </span>
-<span style="display:flex; flex-direction:column; gap:10px; padding:22px 20px 24px; flex:1 0 auto;">
-<span style="font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:30px; line-height:1; color:#F4F1EA;">{{d.name}}</span>
-<span style="font-weight:600; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:#C9A66B;">{{d.when}}</span>
-<span style="font-size:15px; line-height:1.55; color:#B9BDBF;">{{d.text}}</span>
-<span class="hm-go kk-grease" style="margin-top:auto; padding-top:6px; align-self:flex-start; font-size:15px;">Shop {{d.name}}</span>
+<span style="display:flex; flex-direction:column; gap:10px; padding:22px 20px 24px; flex:1 0 auto; border-top:{{d.s.rule}};">
+<span style="font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:30px; line-height:1;">{{d.name}}</span>
+<span style="font-weight:600; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:{{d.s.accent}};">{{d.when}}</span>
+<span style="font-size:15px; line-height:1.55; color:{{d.s.muted}};">{{d.text}}</span>
+<span style="margin-top:auto; padding-top:10px;"><span class="hb is-small">Shop {{d.name}}</span></span>
 </span>
 </a>
 </sc-for>
@@ -129,68 +137,68 @@ a:focus-visible,button:focus-visible{outline:2px solid #C9A24B;outline-offset:3p
 </div>
 </section>
 
-<section id="store" aria-labelledby="store-h" style="padding:88px 0 96px; border-top:1px solid #2E2F31; background:#0D0D0E;">
+<section id="store" aria-labelledby="store-h" style="padding:88px 0 96px; border-top:1px solid var(--line); background:var(--sand);">
 <div class="hm-wrap hm-store">
 <div style="display:flex; flex-direction:column; gap:30px;">
 <div style="display:flex; flex-direction:column; gap:14px;">
-<span style="display:flex; align-items:center; gap:12px; font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#B9BDBF;"><span aria-hidden="true" style="width:22px; height:4px; background:linear-gradient(90deg, #8F9396 0%, #F4F1EA 45%, #B9BDBF 100%);"></span>The store</span>
-<h2 id="store-h" style="margin:0; font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-weight:400; font-size:48px; line-height:1; color:#F4F1EA;">Fitted by hand<br>in Penfield</h2>
-<p style="margin:0; max-width:520px; font-size:17px; line-height:1.55; color:#B9BDBF;">A family shop on Penfield Road for almost forty years. Bring the groom, bring the whole party, or just bring yourself.</p>
+<span class="hm-kicker">The store</span>
+<h2 id="store-h" class="hm-title" style="font-size:48px; line-height:1;">Fitted by hand<br>in Penfield</h2>
+<p style="margin:0; max-width:520px; font-size:17px; line-height:1.55; color:var(--muted);">A family shop on Penfield Road for almost forty years. Bring the groom, bring the whole party, or just bring yourself.</p>
 </div>
 <div class="hm-svc">
 <sc-for list="{{services}}" as="s" hint-placeholder-count="6">
 <div style="display:flex; flex-direction:column; gap:8px;">
-<span style="display:flex; align-items:baseline; gap:12px;"><span style="font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:15px; color:#C9A24B;">{{s.n}}</span><span style="font-weight:600; font-size:17px; color:#F4F1EA;">{{s.name}}</span></span>
-<span style="font-size:15px; line-height:1.55; color:#B9BDBF;">{{s.text}}</span>
+<span style="display:flex; align-items:baseline; gap:12px;"><span style="font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:15px; color:var(--gold);">{{s.n}}</span><span style="font-weight:600; font-size:17px;">{{s.name}}</span></span>
+<span style="font-size:15px; line-height:1.55; color:var(--muted);">{{s.text}}</span>
 </div>
 </sc-for>
 </div>
 <div style="display:flex; flex-wrap:wrap; gap:12px;">
-<a href="Book.dc.html" class="kk-shutter">Book a visit</a>
-<a href="Main.dc.html" class="kk-leader">Register a wedding party</a>
+<a href="Book.dc.html" class="hb">Book a visit</a>
+<a href="Main.dc.html" class="hb-line">Register a wedding party</a>
 </div>
 </div>
 
 <aside aria-label="Hours and location" style="display:flex; flex-direction:column; gap:22px;">
-<div style="border:1px solid #2E2F31; background:#0A0A0B;">
-<div style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid #2E2F31;">
-<span style="font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#B9BDBF;">Hours</span>
-<span style="display:flex; align-items:center; gap:8px; font-size:13px; color:#F4F1EA;"><span aria-hidden="true" style="width:7px; height:7px; border-radius:50%; background:{{open.dot}};"></span>{{open.short}}</span>
+<div style="border:1px solid var(--line); background:#FBF9F4;">
+<div style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid var(--line);">
+<span style="font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);">Hours</span>
+<span style="display:flex; align-items:center; gap:8px; font-size:13px;"><span aria-hidden="true" style="width:7px; height:7px; border-radius:50%; background:{{open.dot}};"></span>{{open.short}}</span>
 </div>
 <dl style="margin:0; padding:8px 20px 12px;">
 <sc-for list="{{hours}}" as="h" hint-placeholder-count="7">
-<div style="display:flex; justify-content:space-between; gap:16px; padding:9px 0; border-bottom:1px solid #1E1E20; font-size:15px; color:{{h.fg}}; font-weight:{{h.weight}};">
+<div style="display:flex; justify-content:space-between; gap:16px; padding:9px 0; border-bottom:1px solid #EAE4D8; font-size:15px; color:{{h.fg}}; font-weight:{{h.weight}};">
 <dt>{{h.day}}</dt><dd style="margin:0; font-variant-numeric:tabular-nums;">{{h.time}}</dd>
 </div>
 </sc-for>
 </dl>
 </div>
-<dc-import name="PlaceMap" theme="birch" kind="The store" caption="full" height="220px" hint-size="100%,320px"></dc-import>
-<p style="margin:0; font-size:15px; line-height:1.6; color:#B9BDBF;">Questions? Call <a href="tel:+15855867846" class="kk-grease">(585) 586-7846</a></p>
+<dc-import name="PlaceMap" theme="cream" kind="The store" caption="full" height="220px" hint-size="100%,320px"></dc-import>
+<p style="margin:0; font-size:15px; line-height:1.6; color:var(--muted);">Questions? Call <a href="tel:+15855867846" class="hm-link">(585) 586-7846</a></p>
 </aside>
 </div>
 </section>
 
-<section aria-label="Wedding parties" style="border-top:1px solid #2E2F31;">
+<section aria-label="Wedding parties" style="background:#0A0A0B; color:#F4F1EA; --b-bg:#F4F1EA; --b-fg:#0A0A0B; --b-hov:#C9A24B; --b-hfg:#0A0A0B;">
 <div class="hm-wrap" style="padding-top:56px; padding-bottom:56px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px 48px;">
 <div style="display:flex; flex-direction:column; gap:10px; max-width:640px;">
-<span style="font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#C9A66B;">Getting married?</span>
-<span style="font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:34px; line-height:1.05; color:#F4F1EA;">Register the wedding party once.</span>
+<span style="font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#C9A24B;">Getting married?</span>
+<span style="font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:34px; line-height:1.05;">Register the wedding party once.</span>
 <span style="font-size:16px; line-height:1.55; color:#B9BDBF;">Every groomsman gets his own page for measurements, his deposit and his fitting. You see who’s done without chasing anyone.</span>
 </div>
-<a href="Main.dc.html" class="kk-shutter">Start your party</a>
+<a href="Main.dc.html" class="hb">Start your party</a>
 </div>
 </section>
 
 </main>
 
-<footer style="border-top:1px solid #2E2F31; background:#070708;">
-<div class="hm-wrap" style="padding-top:28px; padding-bottom:28px; display:flex; flex-wrap:wrap; gap:12px 40px; justify-content:space-between; font-size:13px; line-height:1.6; color:#8F9396;">
+<footer style="border-top:1px solid var(--line); background:var(--sand);">
+<div class="hm-wrap" style="padding-top:28px; padding-bottom:28px; display:flex; flex-wrap:wrap; gap:12px 40px; justify-content:space-between; font-size:13px; line-height:1.6; color:var(--muted);">
 <span>Incognito Menswear &amp; Tux Shop · 1823 Penfield Rd, Penfield, NY 14526</span>
 <span>Mon, Wed, Thu 12–7 · Fri &amp; Sat 10–5 · Sun 12–5 · Tue closed</span>
-<a href="tel:+15855867846" style="color:#F4F1EA; text-decoration:none; font-weight:600;">(585) 586-7846</a>
+<a href="tel:+15855867846" style="color:var(--ink); text-decoration:none; font-weight:600;">(585) 586-7846</a>
 </div>
-<div class="hm-wrap hm-edge" style="padding-top:0; padding-bottom:14px;" aria-hidden="true"><span>INCOGNITO 400</span><span>▶ END OF ROLL</span><span>SINCE 1985</span></div>
+<div class="hm-wrap hm-edge" style="padding-top:0; padding-bottom:14px; color:var(--gold);" aria-hidden="true"><span>INCOGNITO 400</span><span>▶ END OF ROLL</span><span>SINCE 1985</span></div>
 </footer>
 
 </div>
@@ -215,36 +223,50 @@ class Component extends DCLogic {
       }
     }
     const open = {
-      dot: isOpen ? '#7FB08A' : '#C9A24B',
-      bd: isOpen ? '#4A4B4E' : '#2E2F31',
+      dot: isOpen ? '#4E8A5E' : '#C9A24B',
       text: isOpen ? 'Open now, until ' + fmt(today[1]) : 'Closed now · ' + nextText,
       short: isOpen ? 'Open now' : nextText
     };
     const order = [1, 2, 3, 4, 5, 6, 0];   // Monday first, like the shop's sign
     const hours = order.map((d) => ({
       day: DAYS[d], time: HOURS[d] ? short(HOURS[d][0]) + '–' + short(HOURS[d][1]) : 'Closed',
-      fg: d === dow ? '#F4F1EA' : HOURS[d] ? '#B9BDBF' : '#6B6E71', weight: d === dow ? 600 : 400
+      fg: d === dow ? '#0A0A0B' : HOURS[d] ? '#5E5A52' : '#9A9488', weight: d === dow ? 600 : 400
     }));
 
-    // The suit photo laid over its mannequin render, as on the shop page (render frame from
+    // The suit photo laid over its Kodak chrome mannequin, as on the shop page (render frame from
     // docs/shop/render/manifest.json, photo size from docs/shop/catalog.json).
     const FIG = {
       'solid-burgundy-suit-0': [-77.84, -196.55, 649.67, 812.09],
-      'french-blue-suit-0': [-100.78, -220.25, 697.56, 871.95],
+      'hunter-green-suit-0': [-97.21, -222.9, 694.42, 868.02],
       'arlan-tux-dinner-jacket-0': [-99.81, -200.9, 677.62, 847.02],
       'natural-linen-suit-0': [-91.56, -204.55, 663.11, 828.89]
     };
-    const fig = (k) => { const f = FIG[k]; return { vb: f.join(' '), render: '../shop/render/birch/' + k + '.webp', rx: f[0], ry: f[1], rw: f[2], rh: f[3], cut: '../shop/img/' + k + '-cut.webp', w: 500, h: 500 }; };
+    const fig = (k) => { const f = FIG[k]; return { vb: f.join(' '), render: '../shop/render/kodak/' + k + '.webp', rx: f[0], ry: f[1], rw: f[2], rh: f[3], cut: '../shop/img/' + k + '-cut.webp', w: 500, h: 500 }; };
+
+    // Each department in its own style. Buttons keep the Silver Birch shape everywhere; only
+    // their colours follow the department.
+    const S = {
+      kodak: { bg: '#121110', fg: '#EEE7D9', muted: '#A39A8B', accent: '#C9A66B', num: '#E86A5E', line: '#2E2923', rule: '1px solid #2E2923',
+        stage: 'radial-gradient(ellipse at 50% 36%, #3A342C 0%, #1C1916 55%, #0F0E0D 100%)', btnBg: '#C29E62', btnFg: '#15130F', btnHov: '#EEE7D9', btnHfg: '#121110' },
+      park: { bg: '#13241D', fg: '#F2EAD8', muted: '#B8BFAE', accent: '#C6A867', num: '#C6A867', line: '#2F463A', rule: '3px double #5E1F2A',
+        stage: 'radial-gradient(ellipse at 50% 35%, #F4ECDA 0%, #E5D9BE 60%, #D2C3A2 100%)', btnBg: '#F2EAD8', btnFg: '#13241D', btnHov: '#C6A867', btnHfg: '#13241D' },
+      birch: { bg: '#0A0A0B', fg: '#F4F1EA', muted: '#B9BDBF', accent: '#C9A24B', num: '#C9A24B', line: '#2E2F31', rule: '1px solid #2E2F31',
+        stage: 'radial-gradient(ellipse at 50% 32%, #2A2A2C 0%, #111112 62%, #050506 100%)', btnBg: '#F4F1EA', btnFg: '#0A0A0B', btnHov: '#C9A24B', btnHfg: '#0A0A0B' },
+      // Honeymoon: Tuxedo Park's bottle green and gilt, carried light: sun-bleached cream, open
+      // space, a single fine rule instead of the engraved frames.
+      breeze: { bg: '#EDE3CF', fg: '#1F3D2F', muted: '#4F5E52', accent: '#A8874A', num: '#A8874A', line: '#DCCFB4', rule: '1px solid #CBBE9F',
+        stage: 'radial-gradient(ellipse at 50% 30%, #FFFDF8 0%, #F3EBDB 58%, #E4D7BD 100%)', btnBg: '#1F3D2F', btnFg: '#F6F0E4', btnHov: '#A8874A', btnHfg: '#FFFDF8' }
+    };
     const depts = [
-      { id: 'aperitif', n: '01', name: 'Aperitif', when: 'Engagement · parties', fig: fig('solid-burgundy-suit-0'), alt: 'A burgundy suit',
+      { id: 'aperitif', n: '01', name: 'Aperitif', when: 'Engagement · parties', style: 'Kodak', s: S.kodak, fig: fig('solid-burgundy-suit-0'), alt: 'A burgundy suit on a chrome stand',
         text: 'The proposal dinner, the engagement party, the first toast. Evening suits and dinner jackets for the nights before.' },
-      { id: 'rehearsal', n: '02', name: 'Rehearsal', when: 'The night before', fig: fig('french-blue-suit-0'), alt: 'A French blue suit',
-        text: 'Dressed up, but not the main event. Blues, greens and lighter greys for the rehearsal dinner.' },
-      { id: 'wedding', n: '03', name: 'Wedding', when: 'The day', fig: fig('arlan-tux-dinner-jacket-0'), alt: 'A white dinner jacket with black satin lapels',
+      { id: 'rehearsal', n: '02', name: 'Rehearsal', when: 'The night before', style: 'Tuxedo Park', s: S.park, fig: fig('hunter-green-suit-0'), alt: 'A hunter green suit on a chrome stand',
+        text: 'Dressed up, but not the main event. Greens, blues and lighter greys for the rehearsal dinner.' },
+      { id: 'wedding', n: '03', name: 'Wedding', when: 'The day', style: 'Silver Birch', s: S.birch, fig: fig('arlan-tux-dinner-jacket-0'), alt: 'A white dinner jacket with black satin lapels on a chrome stand',
         text: 'Tuxedos and suits to rent or buy, for the groom and the whole party, fitted in the store.' },
-      { id: 'honeymoon', n: '04', name: 'Honeymoon', when: 'The getaway', fig: fig('natural-linen-suit-0'), alt: 'A natural linen suit',
-        text: 'Linen and lightweight tailoring for wherever you’re headed next.' }
-    ].map((d) => Object.assign(d, { href: 'ShopBirch.dc.html?dept=' + d.id, aria: d.n + ', ' + d.name + ': ' + d.text }));
+      { id: 'honeymoon', n: '04', name: 'Honeymoon', when: 'The getaway', style: 'Out of office', s: S.breeze, fig: fig('natural-linen-suit-0'), alt: 'A natural linen suit on a chrome stand',
+        text: 'Linen and lightweight tailoring, made to be lived in, for wherever you’re headed next.' }
+    ].map((d) => Object.assign(d, { href: 'ShopBirch.dc.html?dept=' + d.id, aria: d.n + ', ' + d.name + ': ' + d.text, style: d.style.toUpperCase() }));
 
     const services = [
       { n: 'i', name: 'Tux and suit rental', text: 'Black tie to light linen, in every size, for one night or the whole wedding party.' },
