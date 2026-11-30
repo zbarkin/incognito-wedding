@@ -92,18 +92,18 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <a class="hm-half hm-store-half" href="#store">
 <span class="hm-store-photo" role="img" aria-label="Inside the shop on Penfield Road: two long racks of suit jackets in every colour above an old wood floor"></span>
 <span class="hm-store-wash" aria-hidden="true"></span>
-<span style="position:relative; display:flex; justify-content:space-between; gap:12px; font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);"><span>Frame 1A · In store</span><span style="color:var(--gold);">1823 Penfield Rd</span></span>
+<span style="position:relative; display:flex; justify-content:space-between; gap:12px; font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);"><span>Visit us in person</span><span style="color:var(--gold);">1823 Penfield Rd</span></span>
 <h1 class="hm-title hm-h1" style="position:relative; margin-top:18px; font-size:64px;">The shop on<br>Penfield Road</h1>
-<p style="position:relative; margin:0; max-width:460px; font-size:18px; line-height:1.55; color:var(--muted);">Tuxedos and suits to rent or buy, fittings and alterations, all under one roof since 1985. Come in, get measured, leave sharp.</p>
+<p style="position:relative; margin:0; max-width:410px; font-size:18px; line-height:1.55; color:var(--muted);">Suits and tuxedos to rent or buy. Our staff has been fitting and altering them here since 1985. Come in, get measured, and leave looking sharp.</p>
 <span style="position:relative; display:inline-flex; align-self:flex-start; align-items:center; gap:10px; padding:8px 14px; border:1px solid var(--line); background:#FBF9F4; font-size:14px;"><span aria-hidden="true" style="width:8px; height:8px; border-radius:50%; background:{{open.dot}};"></span>{{open.text}}</span>
 <span style="position:relative; margin-top:auto;"><span class="hb">Visit the store</span></span>
 </a>
 
 <a class="hm-half" href="#shop" style="background:radial-gradient(ellipse at 72% 40%, #FBF8F2 0%, #ECE5D8 62%, #E2D9C8 100%);">
-<span style="position:relative; z-index:1; display:flex; justify-content:space-between; gap:12px; font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);"><span>Frame 2A · Online</span><span style="color:var(--gold);">Four departments</span></span>
-<span class="hm-hero-fig" aria-hidden="true" style="position:absolute; right:-2%; top:9%; bottom:-2%; width:50%; pointer-events:none;"><svg viewBox="{{hero.vb}}" preserveAspectRatio="xMidYMax meet" style="position:absolute; inset:0; width:100%; height:100%;"><image href="{{hero.render}}" x="{{hero.rx}}" y="{{hero.ry}}" width="{{hero.rw}}" height="{{hero.rh}}"></image><image href="{{hero.cut}}" x="0" y="0" width="{{hero.w}}" height="{{hero.h}}" mask="url(#hm-fade)"></image></svg></span>
+<span style="position:relative; z-index:1; display:flex; justify-content:space-between; gap:12px; font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);"><span>Shop online</span></span>
+<span class="hm-hero-fig" aria-hidden="true" style="position:absolute; right:0; top:4%; bottom:10%; width:46%; pointer-events:none;"><svg viewBox="{{hero.vb}}" preserveAspectRatio="xMidYMid meet" style="position:absolute; inset:0; width:100%; height:100%;"><image href="{{hero.render}}" x="{{hero.rx}}" y="{{hero.ry}}" width="{{hero.rw}}" height="{{hero.rh}}"></image><image href="{{hero.cut}}" x="0" y="0" width="{{hero.w}}" height="{{hero.h}}" mask="url(#hm-fade)"></image></svg></span>
 <h2 class="hm-title" style="position:relative; z-index:1; margin-top:18px; max-width:420px; font-size:64px;">The shop,<br>wherever<br>you are</h2>
-<p style="position:relative; z-index:1; margin:0; max-width:330px; font-size:18px; line-height:1.55; color:var(--muted);">Everything from the first toast to the getaway, to order online.</p>
+<p style="position:relative; z-index:1; margin:0; max-width:330px; font-size:18px; line-height:1.55; color:var(--muted);">Enter the shop: a virtual boutique that has you covered all weekend long.</p>
 <span style="position:relative; z-index:1; display:flex; flex-direction:column; gap:6px; max-width:300px;">
 <sc-for list="{{depts}}" as="d" hint-placeholder-count="4"><span style="display:flex; align-items:center; gap:12px; padding:8px 12px; background:{{d.s.bg}}; color:{{d.s.fg}}; font-size:14px; letter-spacing:.04em;"><span style="font-family:Cesso, cesso, Plaster, Jost, sans-serif; color:{{d.s.accent}};">{{d.n}}</span>{{d.name}}<span style="margin-left:auto; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:{{d.s.muted}};">{{d.when}}</span></span></sc-for>
 </span>
