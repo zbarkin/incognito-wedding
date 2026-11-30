@@ -19,6 +19,7 @@ website pages ──> server API (server/) ──> database (this folder)
 | `20261130000003_scheduling.sql` | Opening hours, closed days, staff shifts and skills, rooms, kinds of visit, appointments, and the functions that find open times and book them |
 | `20261130000004_lockdown.sql` | Only the server can run the functions |
 | `20261130000005_sync_helpers.sql` | What the sync worker calls: link records, push a booking, import a BridalLive booking, fill in message text |
+| `20261130000006_auth_ready.sql` | Ready for logins: account link on customers, single-use invite and log-in links, and (on Supabase only) the rules for who can see what |
 
 `seed.sql` sets up the shop from the demo: hours, Thanksgiving, Christmas and New Year's Day, Marco, Jess and Lou with their shifts and skills, five rooms, seven kinds of visit, and the message wording. Check it against the real shop before going live.
 
@@ -41,6 +42,8 @@ npm install
 npm test              # database rules: 22 tests
 node test-api.mjs     # booking through the API, and the BridalLive sync: 15 tests
 ```
+
+Against a real Postgres (Neon now, Supabase later), the server uses `DATABASE_URL`, and `node scripts/db-migrate.mjs --seed` loads it. [HOSTING.md](../HOSTING.md) covers costs and the move to Supabase.
 
 `node scripts/serve.mjs` then runs the whole site with a real local Postgres (PGlite, saved in `db/.data/`, git-ignored) and the stand-in BridalLive. On the booking page (`/screens/Book.dc.html`), the days, the times and **Confirm & book** are all live.
 

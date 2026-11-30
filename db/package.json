@@ -3,6 +3,13 @@
   "private": true,
   "type": "module",
   "description": "Database tooling: runs the Supabase migrations in an in-process Postgres (PGlite) for local dev and tests.",
-  "scripts": { "test": "node test.mjs" },
-  "dependencies": { "@electric-sql/pglite": "0.6.1" }
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite-socket": "^0.3.1"
+  }
 }
