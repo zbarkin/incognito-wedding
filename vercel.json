@@ -4,7 +4,7 @@
   "buildCommand": "echo \"docs/ is prebuilt: node scripts/build.mjs runs before each commit\"",
   "outputDirectory": "docs",
   "functions": {
-    "api/[...path].mjs": {
+    "api/**/*.mjs": {
       "includeFiles": "{docs/shop/catalog.json,server/**}"
     }
   }
