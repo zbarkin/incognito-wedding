@@ -2,6 +2,9 @@
 // picker shown on each screen when it's opened on its own.
 // Each entry: [link id, design file name, menu name, one-line note, phone screen?]
 window.SCREEN_GROUPS = [
+  ['The website', [
+    ['home', 'Home', 'Home page · store and online shop', 'Kodak and Silver Birch together: the Penfield store and the four online departments']
+  ]],
   ['For the client', [
     ['present', 'Present', 'Style options · presentation', 'Walk through each style path, or compare them side by side']
   ]],
