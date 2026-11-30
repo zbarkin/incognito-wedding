@@ -59,6 +59,49 @@ export function mockBridalLive(catalog, { payBase = '/api/shop/mock-pay' } = {})
     async portalUrl(contactId) {
       const t = [...trxs].reverse().find((x) => x.contactId === contactId);
       return delay({ contactId, trxId: t && t.id, hasPayment: true, paymentAmount: t && t.requestedPaymentAmount, url: payBase + '?trx=' + (t && t.id) });
-    }
+    },
+
+    // ---- Scheduling: a stand-in calendar with the shop's types, rooms and staff ---------------
+    listAppointmentTypes: () => delay(apptTypes),
+    listFittingRooms: () => delay(fittingRooms),
+    listEmployees: () => delay(employees),
+    availableAppointments: () => delay([]),
+    createAppointment: (a) => {
+      const row = { ...a, id: nextAppt++, status: a.status || 'Booked' };
+      appts.push(row);
+      return delay(row);
+    },
+    scheduleAppointment(s) { return this.createAppointment({ appointmentType: { id: s.appointmentTypeId }, startDateTime: s.startDateTimeStr, duration: s.duration, notes: s.notes }); },
+    getAppointment: (id) => delay(appts.find((x) => x.id === Number(id)) || null),
+    async updateAppointment(id, changes) {
+      const a = appts.find((x) => x.id === Number(id));
+      if (!a) { const e = new Error('No such appointment'); e.status = 404; throw e; }
+      Object.assign(a, changes);
+      return delay(a);
+    },
+    async cancelAppointment(id) { return this.updateAppointment(id, { status: 'Cancelled' }); },
+    listAppointments: (from, to) => delay(appts.filter((a) => a.startDateTime >= from && a.startDateTime <= to)),
+    // Test helper: a booking made "at the counter" in BridalLive.
+    _counterBooking(a) { return this.createAppointment({ ...a, createdByUser: 'counter' }); },
+    _appointments: () => appts
   };
 }
+
+const apptTypes = [
+  { id: 301, description: 'Wedding Consultation', duration: 45, bookOnline: true },
+  { id: 302, description: 'Group Measuring', duration: 30, bookOnline: true },
+  { id: 303, description: 'Fitting', duration: 30, bookOnline: true },
+  { id: 304, description: 'Alteration Check', duration: 30, bookOnline: false },
+  { id: 305, description: 'Pickup', duration: 15, bookOnline: true },
+  { id: 306, description: 'Return', duration: 15, bookOnline: false },
+  { id: 307, description: 'Private Shopping', duration: 60, bookOnline: true }
+];
+const fittingRooms = [
+  { id: 41, description: 'Measuring Room' }, { id: 42, description: 'Fitting Room 1' }, { id: 43, description: 'Fitting Room 2' },
+  { id: 44, description: 'Tailor’s Bench' }, { id: 45, description: 'Front Counter' }
+];
+const employees = [
+  { id: 11, firstName: 'Marco', lastName: 'T' }, { id: 12, firstName: 'Jess', lastName: 'R' }, { id: 13, firstName: 'Lou', lastName: '' }
+];
+const appts = [];
+let nextAppt = 880001;

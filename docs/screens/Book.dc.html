@@ -5,6 +5,7 @@
 <title>Register your wedding · Book a visit</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../dc-lite.js"></script>
+<script src="../schedule.js"></script>
 </head>
 <body>
 <x-dc>
@@ -157,13 +158,26 @@ a:focus-visible,button:focus-visible{outline:2px solid #E2C48E;outline-offset:3p
 </sc-for>
 </div>
 </div>
-<sc-if value="{{ready}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{booked}}" hint-placeholder-val="{{false}}">
+<div role="status" style="display:flex; flex-direction:column; gap:10px; padding:16px; border:1px solid #C29E62; background:#221F1B;">
+<span style="font-family:Rokkitt, serif; font-weight:600; font-size:20px; color:#EEE7D9;">You’re booked</span>
+<span style="font-size:15px; line-height:1.5; color:#EEE7D9;">{{bookedText}}</span>
+<a href="Status.dc.html" class="kk-leader" style="align-self:flex-start;">Continue to your party page</a>
+</div>
+</sc-if>
+<sc-if value="{{demoReady}}" hint-placeholder-val="{{true}}">
 <a href="Status.dc.html" class="kk-shutter kk-small" style="display:flex; width:100%; min-height:54px;"><span class="kk-dot" aria-hidden="true"></span>Confirm &amp; finish</a>
+</sc-if>
+<sc-if value="{{liveReady}}" hint-placeholder-val="{{false}}">
+<button type="button" class="kk-shutter kk-small" onClick="{{confirm}}" disabled="{{busy}}" style="width:100%; min-height:54px;"><span class="kk-dot" aria-hidden="true"></span>{{confirmLabel}}</button>
 </sc-if>
 <sc-if value="{{notReady}}" hint-placeholder-val="{{false}}">
 <button type="button" class="kk-shutter kk-small" disabled style="width:100%; min-height:54px;"><span class="kk-dot" aria-hidden="true"></span>Pick a time to finish</button>
 </sc-if>
-<p style="margin:0; font-size:13px; line-height:1.55; color:#A39A8B;">We’ll text a confirmation to (585) 555-0142. You can move the visit anytime from your party page.</p>
+<sc-if value="{{bookErr}}" hint-placeholder-val="{{false}}">
+<p role="alert" style="margin:0; padding:12px 14px; border:1px solid #E86A5E; font-size:14px; line-height:1.5; color:#EEE7D9;">{{bookErr}}</p>
+</sc-if>
+<p style="margin:0; font-size:13px; line-height:1.55; color:#A39A8B;">{{confirmNote}}</p>
 </div>
 </aside>
 </main>
@@ -182,9 +196,65 @@ a:focus-visible,button:focus-visible{outline:2px solid #E2C48E;outline-offset:3p
 class Component extends DCLogic {
   constructor(...args) {
     super(...args);
-    this.state = { visit: 'consult', y: 2026, m: 10, day: 18, time: 17, who: { claire: true, james: false, victor: false, richard: false } };
+    // live: open days and times come from the shop's scheduler (window.IncognitoSchedule) and
+    // "Confirm" books for real. Otherwise the page shows its sample month and times.
+    this.state = { visit: 'consult', y: 2026, m: 10, day: 18, time: 17, who: { claire: true, james: false, victor: false, richard: false },
+      live: false, days: null, liveSlots: null, slotAt: null, loadErr: '', busy: false, booked: null, bookErr: '' };
+  }
+  componentDidMount() {
+    const S = window.IncognitoSchedule;
+    if (!S || !S.live) return;
+    // Go live only once the scheduler answers (a site with no database keeps the sample times).
+    S.types().then(() => {
+      const now = new Date();
+      this.setState({ live: true, y: now.getFullYear(), m: now.getMonth(), day: null, time: null });
+      this.loadMonth(now.getFullYear(), now.getMonth(), this.state.visit, this.state.who);
+    }).catch(() => {});
+  }
+  kind(visit) { return { consult: 'consult', measure: 'group_measure', private: 'private_shopping' }[visit] || 'consult'; }
+  size(who) { return 1 + Object.keys(who).filter((k) => who[k]).length; }
+  loadMonth(y, m, visit, who) {
+    this.setState({ days: null, loadErr: '' });
+    window.IncognitoSchedule.month(this.kind(visit), y, m, this.size(who))
+      .then((days) => { if (this.state.y === y && this.state.m === m) this.setState({ days: days }); })
+      .catch((e) => this.setState({ days: {}, loadErr: e.message }));
+  }
+  loadDay(d, visit, who) {
+    const s = this.state;
+    this.setState({ liveSlots: null, slotAt: null, time: null, bookErr: '' });
+    window.IncognitoSchedule.slots(this.kind(visit), window.IncognitoSchedule.ymd(s.y, s.m, d), this.size(who))
+      .then((list) => { if (this.state.day === d) this.setState({ liveSlots: list }); })
+      .catch((e) => this.setState({ liveSlots: [], loadErr: e.message }));
+  }
+  // The visit, or who's coming, changed: the open times can change with them.
+  refresh(visit, who) {
+    if (!this.state.live) return;
+    this.loadMonth(this.state.y, this.state.m, visit, who);
+    if (this.state.day) this.loadDay(this.state.day, visit, who);
+  }
+  registrant() {
+    // Step 1 of sign-up; the sample groom when the page is opened on its own.
+    let r = null; try { r = JSON.parse(localStorage.getItem('incognito-registration')); } catch (e) { r = null; }
+    r = r || { name: 'Daniel Okafor', email: 'daniel.okafor@example.com', phone: '(585) 555-0142' };
+    const parts = String(r.name || '').trim().split(/\s+/);
+    return { first_name: parts[0] || 'Guest', last_name: parts.slice(1).join(' '), email: r.email || '', phone: r.phone || '' };
+  }
+  confirm() {
+    const s = this.state;
+    if (s.busy || !s.slotAt) return;
+    const names = { claire: 'Claire', james: 'James', victor: 'Victor', richard: 'Richard' };
+    const coming = Object.keys(s.who).filter((k) => s.who[k]).map((k) => names[k]);
+    this.setState({ busy: true, bookErr: '' });
+    window.IncognitoSchedule.book({ kind: this.kind(s.visit), starts_at: s.slotAt, party_size: this.size(s.who), customer: this.registrant(),
+      notes: coming.length ? 'Also coming: ' + coming.join(', ') : '' })
+      .then((r) => {
+        if (r.ok) { this.setState({ busy: false, booked: r.booking }); return; }
+        this.setState({ busy: false, bookErr: r.message || 'That didn’t work. Please pick another time.' });
+        if (r.code === 'slot_taken') { this.loadDay(s.day, s.visit, s.who); this.loadMonth(s.y, s.m, s.visit, s.who); }
+      });
   }
   fmt(t) {
+    if (typeof t === 'string') return t;        // live times arrive labelled, e.g. '4:30 PM'
     const h = t > 12 ? t - 12 : t;
     return h + ':00 ' + (t >= 12 ? 'PM' : 'AM');
   }
@@ -193,11 +263,13 @@ class Component extends DCLogic {
     let y = this.state.y;
     if (m < 0) { m = 11; y -= 1; }
     if (m > 11) { m = 0; y += 1; }
-    this.setState({ y: y, m: m, day: null, time: null });
+    this.setState({ y: y, m: m, day: null, time: null, slotAt: null, liveSlots: null });
+    if (this.state.live) this.loadMonth(y, m, this.state.visit, this.state.who);
   }
   renderVals() {
     const s = this.state;
-    const TODAY = new Date(2026, 10, 13);
+    const now = new Date();
+    const TODAY = s.live ? new Date(now.getFullYear(), now.getMonth(), now.getDate()) : new Date(2026, 10, 13);
     const HOURS = [[12, 17], [12, 19], null, [12, 19], [12, 19], [10, 17], [10, 17]];
     const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -211,7 +283,8 @@ class Component extends DCLogic {
     ];
     const visits = VISITS.map((v) => {
       const on = s.visit === v.id;
-      return { name: v.name, note: v.note, on: on, bg: on ? '#221F1B' : '#0F0E0D', bd: on ? '#C29E62' : '#38322A', dot: on ? '#C29E62' : 'transparent', pick: () => this.setState({ visit: v.id }) };
+      return { name: v.name, note: v.note, on: on, bg: on ? '#221F1B' : '#0F0E0D', bd: on ? '#C29E62' : '#38322A', dot: on ? '#C29E62' : 'transparent',
+        pick: () => { if (s.visit === v.id) return; this.setState({ visit: v.id, booked: null }); this.refresh(v.id, s.who); } };
     });
     const visitName = (VISITS.find((v) => v.id === s.visit) || VISITS[0]).name;
 
@@ -225,8 +298,11 @@ class Component extends DCLogic {
       const date = new Date(s.y, s.m, d);
       const dow = date.getDay();
       const past = date < TODAY;
-      const closed = !HOURS[dow] || !!CLOSED[s.y + '-' + s.m + '-' + d];
-      const off = past || closed;
+      const key = s.live && window.IncognitoSchedule.ymd(s.y, s.m, d);
+      // Live: a day is open when the scheduler has at least one time left on it.
+      const closed = s.live ? !past && !!s.days && !s.days[key] : !HOURS[dow] || !!CLOSED[s.y + '-' + s.m + '-' + d];
+      const waiting = s.live && !s.days;
+      const off = past || closed || waiting;
       const sel = s.day === d;
       const isToday = date.getTime() === TODAY.getTime();
       cells.push({
@@ -234,7 +310,7 @@ class Component extends DCLogic {
         off: off,
         sel: sel,
         vis: 'visible',
-        aria: WD[dow] + ', ' + MONTHS[s.m] + ' ' + d + (past ? ', unavailable' : closed ? ', closed' : ''),
+        aria: WD[dow] + ', ' + MONTHS[s.m] + ' ' + d + (past ? ', unavailable' : closed ? (s.live ? ', no open times' : ', closed') : ''),
         bg: sel ? '#C29E62' : 'transparent',
         fg: sel ? '#15130F' : off ? '#5C554A' : '#EEE7D9',
         bd: sel ? '#C29E62' : off ? 'transparent' : '#38322A',
@@ -242,17 +318,28 @@ class Component extends DCLogic {
         weight: sel ? 700 : 500,
         deco: closed && !past ? 'line-through' : 'none',
         cursor: off ? 'default' : 'pointer',
-        pick: () => this.setState({ day: d, time: null })
+        pick: () => { this.setState({ day: d, time: null, booked: null }); if (s.live) this.loadDay(d, s.visit, s.who); }
       });
     }
-    const prevOff = s.y === 2026 && s.m === 10;
-    const nextOff = s.y === 2027 && s.m === 0;
+    const monthsOut = (s.y - TODAY.getFullYear()) * 12 + s.m - TODAY.getMonth();
+    const prevOff = s.live ? monthsOut <= 0 : s.y === 2026 && s.m === 10;
+    const nextOff = s.live ? monthsOut >= 11 : s.y === 2027 && s.m === 0;
 
     const hasDay = !!s.day;
     let slots = [];
     let slotTitle = 'Open times';
     let hoursNote = '';
-    if (hasDay) {
+    if (hasDay && s.live) {
+      const dow = new Date(s.y, s.m, s.day).getDay();
+      slotTitle = 'Open times · ' + WDS[dow] + ', ' + MONTHS[s.m].slice(0, 3) + ' ' + s.day;
+      slots = (s.liveSlots || []).map((t) => {
+        const on = s.slotAt === t.starts_at;
+        return { label: t.time, aria: t.time, taken: false, on: on,
+          bg: on ? '#C29E62' : 'transparent', fg: on ? '#15130F' : '#EEE7D9', bd: on ? '#C29E62' : '#38322A', deco: 'none', cursor: 'pointer',
+          pick: () => this.setState({ slotAt: t.starts_at, time: t.time, bookErr: '', booked: null }) };
+      });
+      hoursNote = s.loadErr || (s.liveSlots === null ? 'Finding open times…' : slots.length ? 'Only open times are shown. All times are Penfield time.' : 'No open times left this day. Try another.');
+    } else if (hasDay) {
       const dow = new Date(s.y, s.m, s.day).getDay();
       const h = HOURS[dow];
       slotTitle = 'Open times · ' + WDS[dow] + ', ' + MONTHS[s.m].slice(0, 3) + ' ' + s.day;
@@ -275,7 +362,7 @@ class Component extends DCLogic {
       hoursNote = WD[dow] + ' hours ' + this.fmt(h[0]) + ' to ' + this.fmt(h[1]) + '. Struck-through times are booked.';
     }
 
-    const ready = hasDay && s.time !== null && s.time !== undefined;
+    const ready = hasDay && (s.live ? !!s.slotAt : s.time !== null && s.time !== undefined);
     let whenText = 'Pick a day and a time';
     let whenStamp = '';
     if (hasDay) {
@@ -297,9 +384,12 @@ class Component extends DCLogic {
         bg: on ? '#221F1B' : 'transparent',
         fg: on ? '#EEE7D9' : '#A39A8B',
         bd: on ? '#C9A66B' : '#4A4237',
-        pick: () => this.setState({ who: Object.assign({}, s.who, { [g.id]: !on }) })
+        pick: () => { const who = Object.assign({}, s.who, { [g.id]: !on }); this.setState({ who: who, booked: null }); this.refresh(s.visit, who); }
       };
     });
+    const b = s.booked;
+    const reg = this.registrant();
+    const confirmTo = reg.phone ? 'text a confirmation to ' + reg.phone : 'email a confirmation to ' + reg.email;
 
     return {
       visits: visits,
@@ -320,7 +410,16 @@ class Component extends DCLogic {
       slotTitle: slotTitle,
       hoursNote: hoursNote,
       ready: ready,
-      notReady: !ready,
+      notReady: !ready && !b,
+      demoReady: ready && !s.live,
+      liveReady: ready && s.live && !b,
+      booked: !!b,
+      bookedText: b ? b.label + ', ' + b.date + ' at ' + b.time + (b.with ? ' with ' + b.with : '') + '.' : '',
+      busy: s.busy,
+      confirmLabel: s.busy ? 'Booking…' : 'Confirm & book',
+      confirm: () => this.confirm(),
+      bookErr: s.bookErr,
+      confirmNote: 'We’ll ' + confirmTo + '. You can move the visit anytime from your party page.',
       whenText: whenText,
       whenStamp: whenStamp,
       whenColor: ready ? '#EEE7D9' : '#C9A66B',

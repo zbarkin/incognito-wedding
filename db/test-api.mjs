@@ -1,0 +1,144 @@
+// End-to-end test of the scheduling API and the BridalLive sync, against the local database and
+// the stand-in BridalLive. Run: cd db && node test-api.mjs
+import { apiFromEnv } from '../server/index.mjs';
+
+let failed = 0, passed = 0;
+async function test(name, fn) {
+  try { await fn(); passed++; console.log('  ok   ' + name); }
+  catch (e) { failed++; console.log('  FAIL ' + name + '\n       ' + (e.stack || e).toString().split('\n').slice(0, 3).join('\n       ')); }
+}
+const assert = (c, m) => { if (!c) throw new Error(m || 'assertion failed'); };
+function next(w, after = 3) { const d = new Date(); d.setDate(d.getDate() + after); while (d.getDay() !== w) d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); }
+const sat = next(6);
+
+const api = await apiFromEnv({ ...process.env, LOCAL_DB_DIR: 'memory', CRON_SECRET: '' });
+const call = async (method, path, body) => {
+  const r = await api(new Request('http://localhost' + path, { method, headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }));
+  return { status: r.status, body: await r.json() };
+};
+const db = api.db, bl = api.bl;
+const sql = async (q, a) => (await db.pg.query(q, a)).rows;
+
+console.log('Scheduling API (local mode, stand-in BridalLive)');
+
+await test('lists the kinds of visit that can be booked online', async () => {
+  const r = await call('GET', '/api/schedule/types');
+  assert(r.status === 200 && r.body.mode === 'local');
+  const kinds = r.body.types.map((t) => t.kind);
+  assert(kinds.includes('consult') && kinds.includes('group_measure') && !kinds.includes('alteration_check'), kinds.join());
+});
+
+await test('a month view shows open days, never a Tuesday', async () => {
+  const to = new Date(new Date(sat).getTime() + 27 * 864e5).toISOString().slice(0, 10);
+  const r = await call('GET', `/api/schedule/days?kind=consult&from=${sat}&to=${to}`);
+  assert(r.status === 200 && r.body.days.length >= 18, JSON.stringify(r.body).slice(0, 200));
+  assert(!r.body.days.some((d) => new Date(d.date + 'T12:00:00Z').getUTCDay() === 2));
+});
+
+await test('asking for more than two months is refused', async () => {
+  assert((await call('GET', '/api/schedule/days?kind=consult&from=2026-12-01&to=2027-06-01')).status === 400);
+});
+
+let slot;
+await test('one day\'s open times come with shop-local labels', async () => {
+  const r = await call('GET', `/api/schedule/slots?kind=group_measure&date=${sat}&size=4`);
+  assert(r.status === 200 && r.body.slots.length > 0);
+  assert(r.body.slots[0].time === '10:00 AM', r.body.slots[0].time);
+  slot = r.body.slots.find((s) => s.time === '11:00 AM');
+  assert(slot, 'no 11:00 slot');
+  assert(!r.body.slots.some((s) => s.time === '10:15 AM'), 'times should be every 30 minutes');
+});
+
+let booking;
+await test('booking works and comes back with who and where', async () => {
+  const r = await call('POST', '/api/schedule/book', { kind: 'group_measure', starts_at: slot.starts_at, party_size: 4,
+    customer: { first_name: 'Daniel', last_name: 'Okafor', email: 'Daniel@Example.com', phone: '(585) 555-0142' }, notes: 'Groom plus 3' });
+  assert(r.status === 200 && r.body.ok, JSON.stringify(r.body));
+  booking = r.body.booking;
+  assert(booking.time === '11:00 AM' && booking.room === 'Measuring room' && ['Marco', 'Jess'].includes(booking.with), JSON.stringify(booking));
+});
+
+await test('the booking reached BridalLive right away, with its type, room and person linked', async () => {
+  const a = bl._appointments().find((x) => /Groom plus 3/.test(x.notes || ''));
+  assert(a, 'not in BridalLive: ' + JSON.stringify(bl._appointments()));
+  assert(a.typeId === 302 && a.fittingRoomId === 41 && [11, 12].includes(a.employeeId), JSON.stringify(a));
+  assert(a.startDateTime === sat + 'T11:00:00', a.startDateTime);
+  const ref = await sql(`select external_id from external_refs where entity = 'appointment' and local_id = $1`, [String(booking.id)]);
+  assert(ref.length === 1 && Number(ref[0].external_id) === a.id);
+});
+
+await test('the confirmation text was written, and logged as unsent (no text service set up)', async () => {
+  const m = await sql(`select m.body, r.delivered_at, r.error from messages m join message_recipients r on r.message_id = m.id where m.appointment_id = $1`, [booking.id]);
+  assert(m.length === 1 && /Hi Daniel, you're booked for group measuring on Saturday/.test(m[0].body), JSON.stringify(m));
+  assert(m[0].delivered_at === null && /not sent/.test(m[0].error));
+});
+
+await test('the same time can\'t be taken twice (only one measuring room)', async () => {
+  const r = await call('POST', '/api/schedule/book', { kind: 'group_measure', starts_at: slot.starts_at, party_size: 1, customer: { first_name: 'Kevin', phone: '585-555-0101' } });
+  assert(r.status === 409 && r.body.code === 'slot_taken', JSON.stringify(r.body));
+});
+
+await test('a booking needs a name and a way to reach them', async () => {
+  assert((await call('POST', '/api/schedule/book', { kind: 'fitting', starts_at: slot.starts_at, customer: { first_name: 'X' } })).status === 400);
+  assert((await call('POST', '/api/schedule/book', { kind: 'fitting', starts_at: slot.starts_at, customer: { email: 'x@example.com' } })).status === 400);
+});
+
+await test('a counter booking made in BridalLive comes in on the next sync and blocks that time', async () => {
+  // Both fitting staff on Saturday (Marco 11, Jess 12) get a 2 PM fitting at the counter.
+  await bl._counterBooking({ typeId: 303, appointmentType: { id: 303 }, startDateTime: sat + 'T14:00:00', duration: 30, employeeId: 11, fittingRoomId: 42, status: 'Booked', contactName: 'Walk In', email: 'walkin@example.com' });
+  await bl._counterBooking({ typeId: 303, appointmentType: { id: 303 }, startDateTime: sat + 'T14:00:00', duration: 30, employeeId: 12, fittingRoomId: 43, status: 'Booked', contactName: 'Phone Call' });
+  const before = (await call('GET', `/api/schedule/slots?kind=fitting&date=${sat}`)).body.slots.find((s) => s.time === '2:00 PM');
+  assert(before, '2 PM should be open before the sync');
+  const s = await call('GET', '/api/sync/run');
+  assert(s.status === 200 && s.body.ok, JSON.stringify(s.body));
+  assert(s.body.pulled.imported === 2 && s.body.pulled.ours === 1, JSON.stringify(s.body.pulled));
+  const after = (await call('GET', `/api/schedule/slots?kind=fitting&date=${sat}`)).body.slots.find((s) => s.time === '2:00 PM');
+  assert(!after, '2 PM still open after the sync');
+});
+
+await test('running the sync again changes nothing (no duplicates)', async () => {
+  const n = (await sql(`select count(*)::int n from appointments`))[0].n;
+  await call('GET', '/api/sync/run');
+  assert((await sql(`select count(*)::int n from appointments`))[0].n === n);
+});
+
+await test('a counter booking that clashes is kept and flagged for the shop, not dropped', async () => {
+  await bl._counterBooking({ typeId: 302, startDateTime: sat + 'T11:15:00', duration: 30, employeeId: null, fittingRoomId: 41, status: 'Booked', contactName: 'Double Booked' });
+  const s = await call('GET', '/api/sync/run');
+  assert(s.body.pulled.clashes === 1, JSON.stringify(s.body.pulled));
+  const t = await sql(`select title from tasks where done_at is null`);
+  assert(t.length === 1 && t[0].title === 'Double booking to sort out');
+});
+
+await test('cancelling needs the booking\'s email, then cancels in BridalLive too', async () => {
+  assert((await call('POST', '/api/schedule/cancel', { id: booking.id, email: 'someone@else.com' })).status === 404);
+  const r = await call('POST', '/api/schedule/cancel', { id: booking.id, email: 'daniel@example.com' });
+  assert(r.status === 200, JSON.stringify(r.body));
+  const a = bl._appointments().find((x) => /Groom plus 3/.test(x.notes || ''));
+  assert(a.status === 'Cancelled', a.status);
+});
+
+await test('the sync can\'t be triggered from outside without the secret', async () => {
+  const strict = await apiFromEnv({ ...process.env, LOCAL_DB_DIR: 'memory', CRON_SECRET: 's3cret' });
+  const r1 = await strict(new Request('https://shop.example/api/sync/run'));
+  const r2 = await strict(new Request('https://shop.example/api/sync/run', { headers: { authorization: 'Bearer s3cret' } }));
+  assert(r1.status === 401 && r2.status === 200, r1.status + ' ' + r2.status);
+});
+
+await test('if BridalLive is down, the booking still succeeds and the push waits in the outbox', async () => {
+  const real = bl.createAppointment;
+  bl.createAppointment = async () => { throw new Error('BridalLive timed out'); };
+  const s2 = (await call('GET', `/api/schedule/slots?kind=consult&date=${sat}`)).body.slots[0];
+  const r = await call('POST', '/api/schedule/book', { kind: 'consult', starts_at: s2.starts_at, customer: { first_name: 'Claire', email: 'claire@example.com' } });
+  assert(r.status === 200, JSON.stringify(r.body));
+  const q = await sql(`select status, last_error from outbox where topic = 'appointment.created' and payload->>'appointment_id' = $1`, [String(r.body.booking.id)]);
+  assert(q[0].status === 'failed' && /timed out/.test(q[0].last_error), JSON.stringify(q));
+  bl.createAppointment = real;
+  await sql(`update outbox set next_attempt_at = now() where status = 'failed'`);
+  await call('GET', '/api/sync/run');
+  const q2 = await sql(`select status from outbox where topic = 'appointment.created' and payload->>'appointment_id' = $1`, [String(r.body.booking.id)]);
+  assert(q2[0].status === 'done', 'retry did not go through: ' + q2[0].status);
+});
+
+console.log((failed ? 'FAILED ' : 'All passed: ') + passed + ' passed, ' + failed + ' failed');
+process.exit(failed ? 1 : 0);

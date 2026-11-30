@@ -1,5 +1,7 @@
 # Shop API: the website shop on BridalLive
 
+The server also runs scheduling (`schedule-api.mjs`), the BridalLive sync (`sync.mjs`) and the database connection (`db.mjs`). [supabase/README.md](../supabase/README.md) covers the database and scheduler; this page covers the shop.
+
 The website shop runs on the shop's own system, BridalLive, from January 1, 2027:
 
 - **Stock and prices** come live from BridalLive. A size that sells out at the counter shows as sold out online.

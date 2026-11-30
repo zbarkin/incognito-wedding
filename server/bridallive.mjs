@@ -96,6 +96,30 @@ export function bridalLiveClient(env = process.env) {
     // The customer's Client Portal link. VERIFY: whether this link lets the customer pay the
     // transaction's requestedPaymentAmount online (the PortalHash model has hasPayment,
     // paymentAmount and trxId, which suggests it can).
-    portalUrl: (contactId) => call('GET', '/api/contacts/' + contactId + '/generatePortalDashboardURL')
+    portalUrl: (contactId) => call('GET', '/api/contacts/' + contactId + '/generatePortalDashboardURL'),
+
+    // ---- Scheduling -----------------------------------------------------------------------
+    // BridalLive's own model: appointment types (with a length and an optional booking
+    // deposit), fitting rooms with weekly time blocks, employees. VERIFY each against QA.
+    listAppointmentTypes: () => call('POST', '/api/appointmentTypes/list', {}),
+    listFittingRooms: () => call('POST', '/api/fittingRooms/list', {}).then((d) => (d && d.result) || d || []),
+    listEmployees: () => listAll('/api/employees/list', {}),
+    // Open times for one type on one day. VERIFY: the date format (assumed YYYY-MM-DD).
+    availableAppointments: (typeId, date, { employeeId } = {}) =>
+      call('GET', '/api/appointments/getAvailableAppointments/' + typeId + '/' + date + '?bookOnlineOnly=true&removeDuplicates=true' + (employeeId ? '&employeeId=' + employeeId : '')),
+    // Books through BridalLive's scheduler (the same path as its own booking page).
+    scheduleAppointment: (s) => call('POST', '/api/appointments/scheduleAppointment', s),
+    // Writes a booking straight onto the calendar (staff-side; no availability check on their end).
+    createAppointment: (a) => call('POST', '/api/appointments', a),
+    getAppointment: (id) => call('GET', '/api/appointments/' + id),
+    // PUT needs the whole object: fetch, change, send back.
+    async updateAppointment(id, changes) {
+      const cur = await call('GET', '/api/appointments/' + id);
+      return call('PUT', '/api/appointments/' + id, { ...cur, ...changes });
+    },
+    // VERIFY: the body (a TimelineItem wrapping the appointment).
+    cancelAppointment: (id) => call('POST', '/api/appointments/cancelAppointment', { appointment: { id }, subjectId: id, subjectType: 'appointment' }),
+    // Everything on the calendar in a range. VERIFY: filter field names.
+    listAppointments: (from, to) => listAll('/api/appointments/list', { startDateTime: from, endDateTime: to })
   };
 }

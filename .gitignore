@@ -8,3 +8,4 @@ docs/shop/render/*/*.png
 # Shop API reports and local secrets: hold the shop's own data
 server/.reports/
 .env
+db/.data/

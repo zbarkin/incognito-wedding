@@ -1,18 +1,18 @@
-// Serves docs/ at http://localhost:4174 for a local look, plus the shop API at /api/shop/*
+// Serves docs/ at http://localhost:4174 for a local look, plus the API at /api/* (shop, scheduling, sync)
 // (against the stand-in BridalLive unless BRIDALLIVE_API_KEY is set). Run: node scripts/serve.mjs
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, join, normalize, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { shopApiFromEnv } from '../server/index.mjs';
+import { apiFromEnv } from '../server/index.mjs';
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webp': 'image/webp' };
 const port = Number(process.env.PORT) || 4174;
-const shopApi = await shopApiFromEnv();
+const shopApi = await apiFromEnv();
 
 createServer(async (req, res) => {
-  if (req.url.startsWith('/api/shop/')) return api(req, res);
+  if (req.url.startsWith('/api/')) return api(req, res);
   let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   if (path.endsWith('/')) path += 'index.html';
   const file = normalize(join(site, path));
