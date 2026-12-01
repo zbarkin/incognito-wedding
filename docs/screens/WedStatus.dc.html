@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your party · Incognito Menswear</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://use.typekit.net/euq1ofl.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&amp;family=Plaster&amp;family=Share+Tech+Mono&amp;family=Permanent+Marker&amp;display=swap">
+<style>
+:root{--ink:#0A0A0B;--cream:#F4F1EA;--line:#D8D2C6;--muted:#5E5A52;--gold:#8A6F33;--gold-hi:#C9A24B;
+  --k-bg:#0A0A0B;--k-bar:#050506;--k-text:#F4F1EA;--k-muted:#B9BDBF;--k-brass:#C9A24B;--k-btn:#F4F1EA;--k-on:#0A0A0B;--k-red:#C9A24B;--k-line:#2E2F31;--k-panel:#141416;--k-rule:#2E2F31}
+body{margin:0;background:var(--cream)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.hm-wrap{max-width:1280px;margin:0 auto;box-sizing:border-box;padding-left:32px;padding-right:32px}
+.hm-edge{display:flex;justify-content:space-between;gap:16px;overflow:hidden;white-space:nowrap;font:600 10px/1 Jost,sans-serif;letter-spacing:.32em}
+.hm-title{margin:0;font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-weight:400;line-height:.98}
+.hm-link{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--gold-hi);text-decoration-thickness:1px;text-underline-offset:5px}
+.hm-link:hover{text-decoration-color:var(--ink)}
+.hb{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;border:0;border-radius:0;cursor:pointer;text-decoration:none;
+  font:600 13px/1.15 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;background:var(--b-bg,#0A0A0B);color:var(--b-fg,#F4F1EA);transition:background .2s,color .2s}
+.hb:hover{background:var(--b-hov,#C9A24B);color:var(--b-hfg,#0A0A0B)}
+.hb.is-small{min-height:44px;padding:0 18px;font-size:12px;letter-spacing:.18em}
+.hb-line{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;box-sizing:border-box;border:1px solid var(--l-c,#0A0A0B);text-decoration:none;
+  font:600 12px/1.1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--l-c,#0A0A0B);background:transparent;transition:background .2s,color .2s}
+.hb-line:hover{background:var(--l-c,#0A0A0B);color:var(--l-h,#F4F1EA)}
+/* The department itself is Silver Birch: ivory buttons that turn gold, cream outlines. */
+main{display:block;background:var(--k-bg);color:var(--k-text);--b-bg:var(--k-btn);--b-fg:var(--k-on);--b-hov:var(--k-brass);--b-hfg:var(--k-on);--l-c:var(--k-text);--l-h:var(--k-bg)}
+.ap-kicker{display:flex;align-items:center;gap:12px;font:600 11px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--k-brass)}
+.ap-h2{font-size:48px;line-height:1.02}
+.ap-h3{font-size:32px}
+.ap-intro{margin:0;max-width:440px;font-size:17px;line-height:1.55;color:var(--k-muted)}
+.ap-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 48px;padding-bottom:36px}
+.ap-section{padding:88px 0 96px;border-top:1px solid var(--k-line)}
+#looks{padding-bottom:0}
+/* Hero: the department photo, full bleed, darkened toward the words. */
+.ap-hero{position:relative;min-height:600px;display:flex;align-items:flex-end;overflow:hidden;background:var(--k-bar)}
+.ap-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 45%;filter:grayscale(.15)}
+.ap-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.94) 0%,rgba(10,10,11,.76) 38%,rgba(10,10,11,.12) 75%),linear-gradient(0deg,rgba(10,10,11,.85) 0%,rgba(10,10,11,0) 45%)}
+.ap-hero-in{position:relative;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-top:120px;padding-bottom:72px}
+.ap-h1{font-size:120px;line-height:1;padding-bottom:.18em;color:var(--k-text)}
+.ap-sub{font:600 13px/1 Jost,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--k-brass)}
+.ap-lede{margin:6px 0 0;max-width:470px;font-size:19px;line-height:1.55;color:#D9D2C2}
+/* Lookbook: four frames on black film, like the home page. */
+.ap-film{background:#0A0A0B}
+.ap-band{height:14px;background:#0A0A0B}
+.ap-looks{display:grid;grid-template-columns:repeat(4,1fr)}
+.ap-look{display:flex;flex-direction:column;text-decoration:none;background:var(--k-bg);transition:filter .25s}
+.ap-look + .ap-look{border-left:2px solid #0A0A0B}
+.ap-look:hover{filter:brightness(1.07)}
+.ap-edge{padding:10px 16px;border-bottom:1px solid var(--k-line);color:var(--k-brass);text-transform:uppercase}
+.ap-stage{position:relative;display:block;height:clamp(340px,30vw,520px);overflow:hidden;background:radial-gradient(ellipse at 50% 32%,#2A2A2C 0%,#111112 62%,#050506 100%)}
+.ap-fig{position:absolute;inset:6% 4% 0;transition:transform .5s}
+.ap-fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ap-look:hover .ap-fig{transform:scale(1.03)}
+.ap-num{position:absolute;left:16px;top:14px;font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:40px;line-height:1;color:var(--k-brass)}
+.ap-look-text{display:flex;flex-direction:column;gap:8px;flex:1 0 auto;padding:22px 20px 24px;border-top:1px solid var(--k-line)}
+.ap-look-name{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:28px;line-height:1}
+.ap-look-suit{font:600 11px/1.3 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--k-brass)}
+.ap-look-note{font-size:15px;line-height:1.55;color:var(--k-muted)}
+/* Shop grid. */
+.ap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+.ap-card{display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.ap-card-img{display:block;aspect-ratio:4 / 5;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,#2A2A2C 0%,#111112 62%,#050506 100%);border:1px solid var(--k-line);margin-bottom:8px}
+.ap-card-img img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 70%;padding:8% 6% 0;box-sizing:border-box;transition:transform .5s}
+.ap-card:hover .ap-card-img img{transform:scale(1.03)}
+.ap-card-line{font:600 10px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--k-brass)}
+.ap-card-name{font-size:17px;font-weight:500}
+.ap-card-price{font-size:15px;color:var(--k-muted)}
+/* Around the lakes: placeholder guide cards until the shop's own picks are in. */
+.ap-placeholder-note{margin:-12px 0 0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--k-muted)}
+.ap-placeholder-note span{color:var(--k-red);font-size:10px}
+.ap-guide{display:flex;flex-direction:column;gap:22px;padding-top:28px;border-top:1px solid var(--k-line)}
+.ap-guide-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.ap-guide-sub{font-size:15px;color:var(--k-muted)}
+.ap-places{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ap-place{display:flex;flex-direction:column;gap:8px;padding:0 0 18px}
+.ap-place-img{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4 / 3;margin-bottom:8px;border:1px dashed #3A3B3E;color:#6F8578;
+  background:repeating-linear-gradient(135deg,#141416 0 12px,#101012 12px 24px);font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:30px}
+.ap-place-tag{position:absolute;left:10px;bottom:10px;font:600 9px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--k-muted)}
+.ap-place-lake{font:600 10px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--k-brass)}
+.ap-place-name{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:22px;line-height:1.05;color:var(--k-text)}
+.ap-place-text{font-size:14px;line-height:1.55;color:var(--k-muted)}
+.ap-place-wear{font-size:13px;line-height:1.5;color:#D9D2C2;padding-top:8px;border-top:1px solid var(--k-line)}
+.ap-place-wear span{font:600 10px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--k-brass);margin-right:6px}
+.ap-foot{background:var(--k-bar);color:var(--k-muted);border-top:1px solid var(--k-line)}
+.ap-foot-link{color:var(--k-text);text-decoration:none}
+@media (max-width:1080px){.ap-looks,.ap-grid,.ap-places{grid-template-columns:repeat(2,1fr)}.ap-look:nth-child(odd){border-left:0}.ap-look:nth-child(n+3){border-top:2px solid #0A0A0B}}
+@media (max-width:820px){.hm-wrap{padding-left:20px;padding-right:20px}.hm-nav-links{display:none !important}.ap-h1{font-size:min(76px,16vw)}.ap-h2{font-size:38px}.ap-section{padding:60px 0 68px}.ap-hero{min-height:520px}
+  .ap-hero-shade{background:linear-gradient(0deg,rgba(10,10,11,.96) 0%,rgba(10,10,11,.78) 50%,rgba(10,10,11,.22) 100%)}}
+@media (max-width:560px){.ap-looks,.ap-places{grid-template-columns:1fr}.ap-look + .ap-look{border-left:0;border-top:2px solid #0A0A0B}.ap-grid{gap:22px 14px}}
+@media (prefers-reduced-motion:reduce){.ap-fig,.ap-card-img img,.ap-look{transition:none}}
+.ap-kicker-n{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:18px;letter-spacing:0;color:var(--k-brass)}
+/* Dress codes: four ruled cards. */
+.ap-codes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ap-code{display:flex;flex-direction:column;gap:10px;padding:22px 20px 20px;background:var(--k-panel);border:1px solid var(--k-line);border-top:1px solid var(--k-line)}
+.ap-code-n{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:18px;color:var(--k-brass)}
+.ap-code-h{font-size:28px;line-height:1.02}
+.ap-code-text{margin:0 0 auto;font-size:15px;line-height:1.55;color:var(--k-muted)}
+@media (max-width:1080px){.ap-codes{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.ap-codes{grid-template-columns:1fr}}
+/* Wedding additions. */
+.wd-h1{font-size:96px}
+.wd-intro{padding:84px 0 64px}
+.wd-intro-in{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 64px}
+.wd-ask{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:30px;line-height:1.1;color:var(--k-text);margin:0}
+/* The three ways in: tall photo frames on black film. */
+.wd-paths{display:grid;grid-template-columns:repeat(3,1fr)}
+.wd-path{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--k-text);background:var(--k-bg)}
+.wd-path + .wd-path{border-left:2px solid #0A0A0B}
+.wd-stage{position:relative;display:block;min-height:clamp(520px,46vw,720px);overflow:hidden;background:var(--k-bar)}
+.wd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.2);transition:transform .6s,filter .4s}
+.wd-path:hover .wd-img,.wd-path:focus-visible .wd-img{transform:scale(1.04);filter:grayscale(0)}
+.wd-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,11,.96) 0%,rgba(10,10,11,.78) 38%,rgba(10,10,11,.1) 72%)}
+.wd-path-text{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:28px 28px 32px}
+.wd-path-n{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:22px;color:var(--k-brass)}
+.wd-path-h{font-size:42px;line-height:1.02}
+.wd-path-who{font:600 11px/1.3 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--k-brass)}
+.wd-path-p{font-size:16px;line-height:1.55;color:#D6D8D9;max-width:360px}
+.wd-path .hb{margin-top:6px}
+.wd-path:hover .hb{background:var(--b-hov);color:var(--b-hfg)}
+/* The rest of the weekend. */
+.wd-weekend{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.wd-day{display:flex;flex-direction:column;gap:8px;padding:22px 20px;border:1px solid var(--k-line);text-decoration:none;transition:border-color .2s}
+.wd-day:hover{border-color:var(--k-brass)}
+.wd-day-n{font:600 10px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--k-brass)}
+.wd-day-h{font-size:28px}
+.wd-day-p{font-size:15px;line-height:1.5;color:var(--k-muted)}
+/* How it works. */
+.wd-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.wd-steps.is-3{grid-template-columns:repeat(3,1fr)}
+.wd-step{display:flex;flex-direction:column;gap:10px;padding:24px 20px 22px;background:var(--k-panel);border:1px solid var(--k-line);border-top:2px solid var(--k-brass)}
+.wd-step-n{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:40px;line-height:1;color:var(--k-brass)}
+.wd-step-h{font-size:26px;line-height:1.05}
+.wd-step-p{margin:0 0 auto;font-size:15px;line-height:1.55;color:var(--k-muted)}
+.wd-step-link{align-items:center;gap:8px;margin-top:10px;font:600 11px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--k-text);text-decoration:underline;text-decoration-color:var(--k-brass);text-underline-offset:6px}
+.wd-step-link:hover{color:var(--k-brass)}
+/* Not you? The other two ways in. */
+.wd-switch{background:var(--k-bar);border-top:1px solid var(--k-line)}
+.wd-switch-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;padding-top:36px;padding-bottom:36px}
+.wd-switch-q{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:28px}
+.wd-switch-links{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:1080px){.wd-steps,.wd-steps.is-3{grid-template-columns:repeat(2,1fr)}.wd-path-h{font-size:34px}}
+@media (max-width:820px){.wd-h1{font-size:min(60px,13vw)}.wd-paths,.wd-weekend{grid-template-columns:1fr}.wd-path + .wd-path{border-left:0;border-top:2px solid #0A0A0B}.wd-stage{min-height:460px}.wd-intro{padding:56px 0 44px}}
+@media (max-width:560px){.wd-steps,.wd-steps.is-3{grid-template-columns:1fr}.wd-path-text{padding:22px 20px 26px}}
+@media (prefers-reduced-motion:reduce){.wd-img{transition:none}}
+/* The wedding registration sequence: the Wedding department's Silver Birch colours under the
+   site header, with the steps laid out as frames on a film strip. */
+.wf-head{padding:56px 0 0}
+.wf-back{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--k-muted);text-decoration:none}
+.wf-back:hover{color:var(--k-brass)}
+.wf-title{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 56px;margin-top:26px}
+.wf-h1{font-size:72px;line-height:1;padding-bottom:.12em;color:var(--k-text)}
+/* Progress: four frames on black film. */
+.wf-film{margin-top:40px;background:#000}
+.wf-band{height:10px;background:#000}
+.wf-steps{list-style:none;margin:0 auto;padding:0;max-width:1280px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.wf-step{display:flex;flex-direction:column;background:#111112;color:var(--k-muted)}
+.wf-step + .wf-step{border-left:2px solid #000}
+.wf-step a{display:flex;flex-direction:column;color:inherit;text-decoration:none}
+.wf-step-edge{display:flex;justify-content:space-between;gap:10px;padding:9px 16px;border-bottom:1px solid var(--k-line);font:600 10px/1 Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#6B6E71;white-space:nowrap;overflow:hidden}
+.wf-step-name{padding:14px 16px 16px;font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:24px;line-height:1.05}
+.wf-step.is-done{color:var(--k-text)}
+.wf-step.is-done .wf-step-edge{color:var(--k-brass)}
+.wf-step.is-now{background:var(--k-text);color:var(--k-on)}
+.wf-step.is-now .wf-step-edge{color:var(--k-on);border-bottom-color:rgba(10,10,11,.18)}
+/* The form and the side panel. */
+.wf-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start;padding-top:56px;padding-bottom:88px}
+.wf-form{display:flex;flex-direction:column;gap:44px;min-width:0}
+.wf-intro{display:flex;flex-direction:column;gap:10px}
+.wf-h2{font-size:40px;line-height:1.05}
+.wf-set{margin:0;padding:0;border:0;min-width:0}
+.wf-legend{float:left;width:100%;box-sizing:border-box;display:flex;align-items:baseline;gap:14px;padding:0 0 14px;margin:0 0 24px;border-bottom:1px solid var(--k-line);font:600 12px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--k-text)}
+.wf-legend span{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:20px;letter-spacing:0;text-transform:none;color:var(--k-brass)}
+.wf-grid{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px 28px}
+.wf-field{display:flex;flex-direction:column;gap:9px;min-width:0}
+.wf-label{font:600 11px/1.2 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--k-muted)}
+.wf-input{box-sizing:border-box;width:100%;height:52px;padding:0 14px;background:#141416;border:1px solid var(--k-line);border-radius:0;color:var(--k-text);font:400 17px Jost,sans-serif;color-scheme:dark;transition:border-color .2s}
+.wf-input:hover{border-color:#4A4B4E}
+.wf-input:focus{outline:none;border-color:var(--k-brass);box-shadow:inset 0 -2px 0 var(--k-brass)}
+.wf-input::placeholder{color:#7A7D80}
+textarea.wf-input{height:auto;min-height:104px;padding:14px;resize:vertical;line-height:1.5}
+.wf-select{position:relative}
+.wf-select .wf-input{appearance:none;padding-right:40px}
+.wf-select svg{position:absolute;right:14px;top:19px;pointer-events:none}
+.wf-hint{font-size:14px;line-height:1.4;color:var(--k-muted)}
+.wf-hint.is-gold{color:var(--k-brass)}
+.wf-chips{display:flex;gap:8px}
+.wf-chip{flex:1 1 0;height:52px;background:transparent;color:var(--k-text);border:1px solid #4A4B4E;border-radius:0;font:600 12px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.wf-chip:hover{border-color:var(--k-text)}
+.wf-chip.is-on{background:var(--k-text);color:var(--k-on);border-color:var(--k-text)}
+.wf-count{align-self:flex-start;display:flex;align-items:center;border:1px solid #4A4B4E}
+.wf-count button{width:52px;height:52px;display:flex;align-items:center;justify-content:center;padding:0;background:transparent;border:0;cursor:pointer;color:var(--k-text)}
+.wf-count button:hover{background:#1B1B1D}
+.wf-count output{min-width:64px;height:52px;display:flex;align-items:center;justify-content:center;border-left:1px solid #4A4B4E;border-right:1px solid #4A4B4E;font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:28px;color:var(--k-text)}
+.wf-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;border-top:1px solid var(--k-line)}
+.wf-saved{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--k-muted)}
+.wf-saved i{width:7px;height:7px;border-radius:50%;background:var(--k-brass)}
+.wf-actions-r{display:flex;flex-wrap:wrap;gap:12px}
+.wf-next{gap:14px}
+/* Side panel. */
+.wf-side{position:sticky;top:24px;display:flex;flex-direction:column;border:1px solid var(--k-line);background:#111112}
+.wf-side-img{display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;filter:grayscale(.2)}
+.wf-side-in{display:flex;flex-direction:column;gap:16px;padding:22px 22px 24px}
+.wf-side-h{font-size:26px;line-height:1.05}
+.wf-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.wf-list li{display:flex;gap:12px;align-items:baseline;font-size:15px;line-height:1.45;color:#D6D8D9}
+.wf-list li span{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:16px;color:var(--k-brass)}
+.wf-side-foot{display:flex;flex-direction:column;gap:4px;padding:16px 22px 20px;border-top:1px solid var(--k-line);font-size:14px;color:var(--k-muted)}
+.wf-side-foot a{color:var(--k-text);font-weight:600;text-decoration:underline;text-decoration-color:var(--k-brass);text-underline-offset:5px}
+@media (max-width:1080px){.wf-body{grid-template-columns:1fr}.wf-side{position:static;max-width:560px}}
+@media (max-width:820px){.wf-h1{font-size:min(52px,12vw)}.wf-head{padding-top:36px}.wf-step-name{font-size:18px}.wf-step-edge{padding:8px 10px;letter-spacing:.2em}.wf-step-name{padding:10px 10px 12px}.wf-body{padding-top:40px}.wf-h2{font-size:32px}}
+@media (max-width:560px){.wf-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-step:nth-child(3){border-left:0}.wf-step:nth-child(n+3){border-top:2px solid #000}.wf-actions-r,.wf-actions-r a,.wf-actions-r button{width:100%}}
+/* Camera details carried over from the Kodak kit, in Silver Birch colours: a frame counter, a
+   mode selector with a tick scale, a date-back stamp, sprocket holes and a shutter grip. */
+.wf-band{background:#000 repeating-linear-gradient(90deg,transparent 0 10px,#2A2A2C 10px 17px,transparent 17px 24px) 0 50% / 100% 4px no-repeat}
+.wf-film-row{display:flex;align-items:stretch;max-width:1280px;margin:0 auto}
+.wf-film-row .wf-steps{flex:1 1 auto;min-width:0;margin:0}
+.wf-counter{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 18px;background:#050506;border-right:2px solid #000}
+.wf-counter b{font:600 9px/1 Jost,sans-serif;letter-spacing:.3em;color:#6B6E71}
+.wf-lcd{display:flex;align-items:center;justify-content:center;min-width:52px;height:36px;padding:0 6px;box-sizing:border-box;background:#000;border:1px solid var(--k-line);box-shadow:inset 0 1px 4px rgba(0,0,0,.9);font:22px/1 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.06em;color:var(--k-brass);text-shadow:0 0 6px rgba(201,162,75,.45)}
+.wf-sel{display:flex;position:relative;padding-bottom:16px;min-width:0;
+  background:linear-gradient(var(--k-line),var(--k-line)) 0 calc(100% - 9px) / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg,rgba(244,241,234,.22) 0 1px,transparent 1px 7px) 0 calc(100% - 3px) / 100% 6px no-repeat}
+.wf-sel-opt{position:relative;flex:1 1 0;min-width:0;min-height:46px;padding:0 6px;background:transparent;border:0;color:var(--k-muted);cursor:pointer;font:600 11px/1.2 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;transition:color .15s}
+.wf-sel-opt:hover{color:var(--k-text)}
+.wf-sel-opt::after{content:"";position:absolute;left:18%;right:18%;bottom:-10px;height:2px;background:transparent;transition:background .2s}
+.wf-sel-opt::before{content:"";position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);border:5px solid transparent;transition:border-color .2s}
+.wf-sel-opt.is-on{color:var(--k-text)}
+.wf-sel-opt.is-on::after{background:var(--k-brass)}
+.wf-sel-opt.is-on::before{border-bottom-color:var(--k-brass)}
+.wf-date{font:16px/1 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.1em;color:var(--k-brass);text-shadow:0 0 6px rgba(201,162,75,.35);white-space:nowrap}
+.wf-hintrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.wf-count output{font:26px/1 'Share Tech Mono',ui-monospace,monospace;color:var(--k-brass);background:#000;text-shadow:0 0 6px rgba(201,162,75,.45)}
+.wf-wide{grid-column:1 / -1}
+.wf-site{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px 24px;align-items:end}
+.wf-url{position:relative}
+.wf-site + .wf-hint{margin-top:8px}
+.wf-url .wf-input{padding-left:46px}
+.wf-url svg{position:absolute;left:16px;top:18px;pointer-events:none}
+.wf-edge{position:relative;height:18px;border-top:1px solid var(--k-line);margin-bottom:-16px}
+.wf-edge::before{content:"";position:absolute;left:0;right:0;top:4px;height:3px;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(244,241,234,.12) 9px 15px,transparent 15px 22px)}
+.wf-edge span{position:absolute;right:0;top:8px;font:9px/1 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.2em;color:#5E6063}
+/* A small switch, like a camera's on/off. */
+.wf-toggle{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--k-muted);cursor:pointer;white-space:nowrap}
+.wf-toggle input{appearance:none;-webkit-appearance:none;flex:0 0 auto;position:relative;width:38px;height:20px;margin:0;border:1px solid #4A4B4E;background:#000;cursor:pointer;transition:border-color .2s}
+.wf-toggle input::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;background:#6B6E71;transition:transform .2s,background .2s}
+.wf-toggle input:checked{border-color:var(--k-brass)}
+.wf-toggle input:checked::after{transform:translateX(18px);background:var(--k-brass)}
+.wf-toggle input:checked + span{color:var(--k-text)}
+.wf-toggle input:focus-visible{outline:2px solid var(--k-brass);outline-offset:3px}
+.wf-shutter{position:relative;padding-left:34px}
+.wf-shutter::before{content:"";position:absolute;left:14px;top:15px;bottom:15px;width:4px;background:repeating-linear-gradient(0deg,rgba(10,10,11,.5) 0 1px,transparent 1px 3px)}
+@media (max-width:820px){.wf-site{grid-template-columns:1fr}.wf-counter{padding:0 10px}.wf-lcd{min-width:40px;height:30px;font-size:18px}}
+@media (max-width:560px){.wf-counter{display:none}}
+/* Party status: the wedding's countdown, its timeline as eight frames, the party as a contact
+   sheet, and the next deadline as a strip of frames that fill in as measurements arrive. */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.st-title{align-items:flex-end}
+.st-h1{font-size:64px}
+.st-meta{margin:0;font-size:17px;line-height:1.5;color:var(--k-muted)}
+.st-days{display:flex;flex-direction:column;align-items:center;gap:10px}
+.st-days-n{height:76px;min-width:150px;font-size:54px;letter-spacing:.06em}
+.st-days-w{font:600 10px/1 Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--k-muted)}
+.st-steps{grid-template-columns:repeat(8,minmax(0,1fr))}
+.st-step .wf-step-name{font-size:17px;padding-bottom:6px}
+.st-step-date{padding:0 16px 14px;font-size:13px;line-height:1.3;color:#8F9396}
+.st-step.is-done .st-step-date{color:var(--k-muted)}
+.st-step.is-now .st-step-date{color:rgba(10,10,11,.7)}
+.st-main{gap:56px}
+
+/* The next visit, as a developed frame. */
+.st-visit{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding:24px 26px;background:#111112;border:1px solid var(--k-line);border-left:3px solid var(--k-brass)}
+.st-visit-in{display:flex;flex-direction:column;gap:8px;min-width:0}
+.st-visit-name{font-size:32px;line-height:1.05;color:var(--k-text)}
+.st-visit-when{font-size:16px;color:#D6D8D9}
+.st-link{color:var(--k-text);font-weight:600;text-decoration:underline;text-decoration-color:var(--k-brass);text-underline-offset:5px}
+.st-link:hover{color:var(--k-brass)}
+
+/* The roster. */
+.st-sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 28px;margin-bottom:22px}
+.st-tools{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 22px}
+.st-filter{min-width:300px}
+.st-add{display:inline-flex;align-items:center;gap:10px}
+.st-sheet{border-top:1px solid var(--k-line)}
+.st-list{list-style:none;margin:0;padding:0}
+.st-row{display:grid;grid-template-columns:52px minmax(0,1.6fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,.6fr) minmax(0,1.5fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--k-line)}
+.st-colhead{padding:10px 0;font:600 10px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#6B6E71}
+.st-no{min-width:44px;height:30px;font-size:17px}
+.st-who{display:flex;flex-direction:column;gap:3px;min-width:0}
+.st-name{font-size:17px;color:var(--k-text);overflow-wrap:anywhere}
+.st-role{font-size:13px;color:var(--k-muted)}
+.st-cell{min-width:0}
+.st-k{display:none}
+.st-cap{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:#D6D8D9}
+.st-cap::before{content:"";flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:#6B6E71}
+.st-cap.is-ok::before{background:#7FB08A;box-shadow:0 0 6px rgba(127,176,138,.6)}
+.st-cap.is-no::before{background:#D9734A;box-shadow:0 0 6px rgba(217,115,74,.6)}
+.st-cap.is-dim{color:var(--k-muted)}
+.st-next{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.st-mark{font-size:14px;color:var(--k-text)}
+.st-mark.is-ok{color:var(--k-muted)}
+.st-mark.is-no{color:var(--k-text)}
+.st-mark.is-wait{color:var(--k-muted)}
+.st-remind{height:32px;padding:0 12px;background:transparent;border:1px solid #4A4B4E;color:var(--k-text);font:600 10px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s}
+.st-remind:hover{border-color:var(--k-brass);color:var(--k-brass)}
+.st-texted{font:12px/1 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.16em;color:var(--k-brass)}
+
+/* Activity, each line date-stamped. */
+.st-h2s{font-size:32px;margin-bottom:18px}
+.st-acts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.st-acts li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--k-line);font-size:16px;line-height:1.45;color:#D6D8D9}
+.st-acts .wf-date{font-size:14px}
+
+/* Side panel. */
+.st-line{border-top:1px solid var(--k-line)}
+.st-meter{display:flex;gap:4px;padding:6px;background:#000}
+.st-frame{flex:1 1 0;height:26px;border:1px solid #2E2F31;background:#0A0A0B}
+.st-frame.is-in{border-color:transparent;background:linear-gradient(90deg,#8F9396 0%,#F4F1EA 45%,#B9BDBF 100%)}
+.st-count{display:flex;align-items:center;gap:12px;margin:0;font-size:15px;line-height:1.4;color:#D6D8D9}
+.st-count-n{flex:0 0 auto;height:32px;font-size:17px}
+.st-all{width:100%;justify-content:center}
+.st-sent{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--k-brass);background:#141416;font-size:15px;color:var(--k-text)}
+.st-sent-mark{font:12px/1 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.2em;color:var(--k-brass);text-shadow:0 0 6px rgba(201,162,75,.5)}
+.st-side-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.st-look{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.st-look li{display:flex;gap:14px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--k-muted)}
+.st-look b{display:block;font-weight:600;font-size:15px;color:var(--k-text)}
+.st-sw{flex:0 0 auto;width:34px;height:26px;box-shadow:0 0 0 1px #4A4B4E;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.06) 0 1px,transparent 1px 3px);
+  clip-path:polygon(0 0,100% 0,100% 100%,90% 90%,80% 100%,70% 90%,60% 100%,50% 90%,40% 100%,30% 90%,20% 100%,10% 90%,0 100%)}
+.st-hours{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:14px}
+.st-hours dt{color:var(--k-muted)}
+.st-hours dd{margin:0;color:var(--k-text)}
+
+@media (max-width:1180px){
+  .st-steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .st-step:nth-child(5){border-left:0}
+  .st-step:nth-child(n+5){border-top:2px solid #000}
+}
+@media (max-width:960px){
+  .st-colhead{display:none}
+  .st-row{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);grid-template-areas:"no who who" "no inv meas" "no dep dep" "no next next";gap:8px 14px;align-items:start;padding:16px 0}
+  .st-no{grid-area:no}
+  .st-who{grid-area:who}
+  .st-row > .st-cell:nth-child(3){grid-area:inv}
+  .st-row > .st-cell:nth-child(4){grid-area:meas}
+  .st-row > .st-cell:nth-child(5){grid-area:dep}
+  .st-next{grid-area:next;justify-content:flex-start}
+  .st-k{display:block;margin-bottom:4px;font:600 10px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#6B6E71}
+}
+@media (max-width:820px){.st-h1{font-size:min(48px,11vw)}.st-days{align-items:flex-start}.st-days-n{height:60px;min-width:120px;font-size:42px}.st-step .wf-step-name{font-size:16px}.st-step-date{padding:0 10px 12px}}
+@media (max-width:560px){
+  .st-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .st-step:nth-child(odd){border-left:0}
+  .st-step:nth-child(n+3){border-top:2px solid #000}
+  .st-filter{min-width:0;width:100%}
+  .st-tools,.st-add{width:100%}
+  .st-add{justify-content:center}
+  .st-acts li{grid-template-columns:56px minmax(0,1fr)}
+}
+</style>
+</helmet>
+<div style="min-height:100vh; background:var(--cream); color:var(--ink); font-family:Jost, 'Century Gothic', sans-serif;">
+<div style="border-bottom:1px solid var(--line);">
+<div class="hm-wrap hm-edge" style="padding-top:9px; padding-bottom:9px; justify-content:center; color:var(--gold);"><span>SINCE 1985</span></div>
+</div>
+
+<header style="border-bottom:1px solid var(--line);">
+<div class="hm-wrap" style="padding-top:18px; padding-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 28px;">
+<a href="Home.dc.html" aria-label="Incognito Menswear and Tux Shop, home" style="display:flex; align-items:stretch; text-decoration:none;">
+<span style="display:flex; align-items:center; padding:6px 0;"><svg role="img" aria-label="Incognito Menswear and Tux Shop" viewBox="-4 0 539 141.51" style="display:block; height:52px; width:auto; overflow:visible; --lg-bg:#F4F1EA;"><text transform="translate(0 69.19) scale(1.14 1)" style="fill:#0A0A0B; font-family:cesso, Plaster, Jost, sans-serif; font-size:79.08px; letter-spacing:-.04em; white-space:pre;" xml:space="preserve">INCOGN   TO</text><polygon fill="#7A1318" points="357.86 10.51 383.03 10.51 370.44 22.7 357.86 10.51"></polygon><polygon fill="#7A1318" points="368.54 134.86 357.86 96.53 370.57 22.7 380.23 99.97 368.54 134.86"></polygon><polygon style="fill:#0A0A0B;" points="335.31 9.94 321.65 31.46 321.83 9.94 335.31 9.94"></polygon><polygon style="fill:var(--lg-bg);" points="412.79 7.11 391.56 33.58 392.7 6.76 412.79 7.11"></polygon><polygon style="fill:#0A0A0B;" points="399.94 9.94 410.51 30.21 423.55 9.94 399.94 9.94"></polygon><text transform="translate(237.19 102.61)" style="fill:#0A0A0B; font-family:cesso, Plaster, Jost, sans-serif; font-size:24px;"><tspan x="0" y="0">Mens</tspan><tspan x="63.29" y="0" style="letter-spacing:-.05em;">w</tspan><tspan x="80.28" y="0">ear</tspan><tspan x="152.16" y="0" style="letter-spacing:-.05em;">T</tspan><tspan x="165.07" y="0">ux Shop</tspan></text><text transform="translate(362.4 101.36)" fill="#FFFFFF" font-family="cesso, Plaster, Jost, sans-serif" font-size="18">&amp;</text></svg></span>
+</a>
+<nav aria-label="Main" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 26px;">
+<span class="hm-nav-links" style="display:flex; gap:26px;">
+<a href="Home.dc.html#visit" class="hm-link" style="font-size:15px;">The store</a>
+<a href="Home.dc.html#shop" class="hm-link" style="font-size:15px;">Shop online</a>
+<a href="Main.dc.html" class="hm-link" style="font-size:15px;">Wedding parties</a>
+</span>
+<a href="Book.dc.html" class="hb is-small">Book a visit</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="wf-head" aria-labelledby="wf-h">
+<div class="hm-wrap">
+<a href="ShopWedding.dc.html" class="wf-back"><span aria-hidden="true">←</span> Wedding</a>
+<div class="wf-title st-title">
+<div style="display:flex; flex-direction:column; align-items:flex-start; gap:14px; min-width:0;">
+<span class="ap-kicker">Wedding · Party status · No. {{partyNo}}</span>
+<h1 id="wf-h" class="hm-title wf-h1 st-h1">{{title}}</h1>
+<p class="st-meta">{{meta}}</p>
+</div>
+<div class="st-days" role="img" aria-label="{{daysLabel}}">
+<span class="wf-lcd st-days-n">{{daysLcd}}</span>
+<span class="st-days-w">Days to go</span>
+</div>
+</div>
+</div>
+<nav class="wf-film" aria-label="Where things stand">
+<div class="wf-band" aria-hidden="true"></div>
+<div class="wf-film-row">
+<span class="wf-counter" aria-hidden="true"><b>FRAME</b><span class="wf-lcd">{{stageNo}}</span></span>
+<ol class="wf-steps st-steps">
+<sc-for list="{{stages}}" as="st" hint-placeholder-count="8">
+<li class="{{st.cls}}" aria-current="{{st.current}}">
+<span class="wf-step-edge"><span>▶ {{st.no}}</span><span>{{st.tag}}</span></span>
+<span class="wf-step-name">{{st.label}}<span class="sr">{{st.srState}}</span></span>
+<span class="st-step-date">{{st.date}}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+<div class="wf-band" aria-hidden="true"></div>
+</nav>
+</section>
+
+<div class="hm-wrap wf-body">
+
+<div class="wf-form st-main">
+
+<section class="st-visit" aria-labelledby="st-visit-h">
+<sc-if value="{{hasVisit}}" hint-placeholder-val="{{true}}">
+<div class="st-visit-in">
+<span class="wf-label" id="st-visit-h">Your next visit</span>
+<span class="hm-title st-visit-name">{{visit.label}}</span>
+<span class="wf-date">{{visit.stamp}}</span>
+<span class="st-visit-when">{{visit.when}}</span>
+</div>
+<div class="st-visit-act">
+<span class="wf-hint">Need to move it? Call <a href="tel:+15855867846" class="st-link">(585) 586-7846</a></span>
+</div>
+</sc-if>
+<sc-if value="{{noVisit}}" hint-placeholder-val="{{false}}">
+<div class="st-visit-in">
+<span class="wf-label" id="st-visit-h">Your next visit</span>
+<span class="hm-title st-visit-name">Nothing booked yet</span>
+<span class="st-visit-when">Start with a consultation: styles, colours and timing for your date.</span>
+</div>
+<div class="st-visit-act"><a href="WedBook.dc.html" class="hb wf-shutter">Book a visit <span aria-hidden="true">→</span></a></div>
+</sc-if>
+</section>
+
+<section aria-labelledby="st-roster-h">
+<div class="st-sec-head">
+<h2 id="st-roster-h" class="hm-title wf-h2">The party</h2>
+<div class="st-tools">
+<div class="wf-sel st-filter" role="group" aria-label="Show">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="2"><button type="button" class="{{f.cls}}" aria-pressed="{{f.on}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for>
+</div>
+<a href="WedParty.dc.html" class="hb-line ap-line st-add"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C9A24B" stroke-width="2.4" stroke-linecap="square"><path d="M12 5v14M5 12h14"></path></svg>Add someone</a>
+</div>
+</div>
+<div class="st-sheet">
+<div class="st-row st-colhead" aria-hidden="true"><span></span><span>Member</span><span>Invite</span><span>Measurements</span><span>Deposit</span><span>Next step</span></div>
+<ul class="st-list">
+<sc-for list="{{rows}}" as="m" hint-placeholder-count="9">
+<li class="st-row">
+<span class="wf-lcd st-no" aria-hidden="true">{{m.no}}</span>
+<span class="st-who"><span class="st-name">{{m.name}}</span><span class="st-role">{{m.role}}</span></span>
+<span class="st-cell"><span class="st-k">Invite</span><span class="{{m.inviteCls}}">{{m.invite}}</span></span>
+<span class="st-cell"><span class="st-k">Measurements</span><span class="{{m.measCls}}">{{m.meas}}</span></span>
+<span class="st-cell"><span class="st-k">Deposit</span><span class="{{m.depCls}}">{{m.dep}}</span></span>
+<span class="st-next">
+<span class="{{m.nextCls}}">{{m.next}}</span>
+<sc-if value="{{m.canRemind}}" hint-placeholder-val="{{false}}"><button type="button" class="st-remind" aria-label="{{m.remindLabel}}" onClick="{{m.remind}}">Remind</button></sc-if>
+<sc-if value="{{m.wasReminded}}" hint-placeholder-val="{{false}}"><span class="st-texted">Texted</span></sc-if>
+</span>
+</li>
+</sc-for>
+</ul>
+</div>
+</section>
+
+<section aria-labelledby="st-act-h">
+<h2 id="st-act-h" class="hm-title wf-h2 st-h2s">Recent activity</h2>
+<ol class="st-acts">
+<sc-for list="{{activity}}" as="a" hint-placeholder-count="6"><li><span class="wf-date">{{a.date}}</span><span>{{a.text}}</span></li></sc-for>
+</ol>
+</section>
+
+<div class="wf-edge" aria-hidden="true"><span>INCOGNITO 400 ▶ {{stageNo}}A</span></div>
+</div>
+
+<aside class="wf-side st-side" aria-label="Deadlines and details">
+<section class="wf-side-in" aria-labelledby="st-due-h">
+<span class="ap-kicker">Next deadline</span>
+<h2 id="st-due-h" class="hm-title wf-side-h">Measurements due</h2>
+<span class="wf-date">{{dueStamp}}</span>
+<span class="wf-hint">{{dueText}}</span>
+<div class="st-meter" role="img" aria-label="{{meterLabel}}">
+<sc-for list="{{meter}}" as="q" hint-placeholder-count="9"><span class="{{q.cls}}"></span></sc-for>
+</div>
+<p class="st-count"><span class="wf-lcd st-count-n">{{inLcd}}</span><span>{{inText}}</span></p>
+<sc-if value="{{canSendAll}}" hint-placeholder-val="{{true}}"><button type="button" class="hb wf-shutter st-all" onClick="{{sendAll}}">{{sendAllLabel}}</button></sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}"><div class="st-sent" role="status"><span class="st-sent-mark" aria-hidden="true">SENT</span><span>Reminders texted just now.</span></div></sc-if>
+</section>
+<section class="wf-side-in st-line" aria-labelledby="st-look-h">
+<div class="st-side-row"><h2 id="st-look-h" class="hm-title wf-side-h">The look</h2><a href="WedLook.dc.html" class="st-link">Change</a></div>
+<ul class="st-look">
+<li><span class="st-sw" style="background-color:#151517;" aria-hidden="true"></span><span><b>Groomsmen &amp; fathers</b>Black tuxedo, peak lapel, bow tie, vest</span></li>
+<li><span class="st-sw" style="background-color:#1D2433;" aria-hidden="true"></span><span><b>Groom</b>Midnight navy tuxedo, same details</span></li>
+<li><span class="st-sw" style="background-color:#151517;" aria-hidden="true"></span><span><b>Ring bearer</b>Black tuxedo in boys’ sizing</span></li>
+</ul>
+</section>
+<section class="wf-side-in st-line" aria-labelledby="st-shop-h">
+<h2 id="st-shop-h" class="hm-title wf-side-h">Visit the shop</h2>
+<p class="wf-hint" style="margin:0;">1823 Penfield Rd, Penfield, NY 14526</p>
+<dl class="st-hours">
+<dt>Mon, Wed, Thu</dt><dd>12–7 PM</dd>
+<dt>Fri &amp; Sat</dt><dd>10 AM–5 PM</dd>
+<dt>Sun</dt><dd>12–5 PM</dd>
+<dt>Tue</dt><dd>Closed</dd>
+</dl>
+</section>
+<div class="wf-side-foot">Questions? Call the shop<a href="tel:+15855867846">(585) 586-7846</a></div>
+</aside>
+
+</div>
+</main>
+
+<footer class="ap-foot">
+<div class="hm-wrap" style="padding-top:28px; padding-bottom:28px; display:flex; flex-wrap:wrap; gap:12px 40px; justify-content:space-between; font-size:13px; line-height:1.6;">
+<span>Incognito Menswear &amp; Tux Shop · 1823 Penfield Rd, Penfield, NY 14526</span>
+<span>Mon, Wed, Thu 12–7 · Fri &amp; Sat 10–5 · Sun 12–5 · Tue closed</span>
+<a href="tel:+15855867846" class="ap-foot-link" style="font-weight:600;">(585) 586-7846</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { filter: 'all', reminded: {}, allSent: false };
+  }
+  saved(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
+  renderVals() {
+    const s = this.state;
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const DAY = 864e5;
+    const mon = (d) => MONTHS[d.getMonth()].slice(0, 3) + ' ' + d.getDate();
+    const stamp = (d) => '’' + String(d.getFullYear()).slice(-2) + ' ' + (d.getMonth() + 1) + ' ' + d.getDate();
+    const add = (d, n) => new Date(d.getTime() + n * DAY);
+
+    // What the couple entered in steps 1 and 2 (or the sample wedding when opened on its own).
+    const reg = Object.assign({ name: 'Daniel Okafor', partner: 'Claire Whitman', date: '2027-01-23', time: '16:30', venue: 'Woodcliff Hotel & Spa', city: 'Fairport, NY', phone: '(585) 555-0142' }, this.saved('incognito-registration') || {});
+    const party = this.saved('incognito-party');
+    const people = party && Array.isArray(party.rows) && party.rows.length ? party.rows : [
+      { id: 1, name: reg.name, role: 'Groom', locked: true }, { id: 2, name: 'James Okafor', role: 'Best man' }, { id: 3, name: 'Theo Marsh', role: 'Groomsman' },
+      { id: 4, name: 'Sam Whitman', role: 'Groomsman' }, { id: 5, name: 'Ravi Patel', role: 'Groomsman' }, { id: 6, name: 'Luis Romero', role: 'Groomsman', away: true },
+      { id: 7, name: 'Victor Okafor', role: 'Father of the groom' }, { id: 8, name: 'Richard Whitman', role: 'Father of the bride' }, { id: 9, name: 'Owen Whitman', role: 'Ring bearer' }];
+    const visit = this.saved('incognito-visit');
+
+    const last = (n) => { const w = String(n || '').trim().split(/\s+/); return w[w.length - 1] || ''; };
+    const a = last(reg.name), b = last(reg.partner);
+    const title = (a && b && a !== b ? a + ' & ' + b : a || 'Your') + ' Wedding';
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const wed = /^\d{4}-\d{2}-\d{2}$/.test(reg.date || '') ? new Date(reg.date + 'T12:00:00') : null;
+    if (wed) wed.setHours(0, 0, 0, 0);
+    let ceremony = '';
+    if (/^\d{1,2}:\d{2}$/.test(reg.time || '')) {
+      const [h, m] = reg.time.split(':').map(Number);
+      ceremony = ' · Ceremony ' + ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + ' ' + (h >= 12 ? 'PM' : 'AM');
+    }
+    const where = [reg.venue, String(reg.city || '').split(',')[0]].filter(Boolean).join(', ');
+    const meta = (wed ? WD[wed.getDay()] + ', ' + MONTHS[wed.getMonth()] + ' ' + wed.getDate() + ', ' + wed.getFullYear() : 'Date to be set') + ceremony + (where ? ' · ' + where : '');
+    const days = wed ? Math.max(0, Math.round((wed - today) / DAY)) : 0;
+
+    // The timeline counts back from the wedding day.
+    const due = wed ? add(wed, -42) : null;            // measurements six weeks out
+    const visitAt = visit ? new Date(visit.starts_at) : null;
+    const visitDay = visitAt ? new Date(visitAt.getFullYear(), visitAt.getMonth(), visitAt.getDate()) : null;
+    const consultDone = !!visitDay && visitDay < today;
+
+    // Where each person is. Until the shop's server tracks this, it's sample progress, in order.
+    const SAMPLE = [
+      { invite: 'you', meas: 'done', measText: 'At your visit', dep: 'paid' },
+      { invite: 'joined', meas: 'done', measText: 'Online · Nov 20', dep: 'paid' },
+      { invite: 'joined', meas: 'done', measText: 'Online · Nov 24', dep: 'due' },
+      { invite: 'opened', meas: 'todo', measText: 'Not started', dep: 'due' },
+      { invite: 'joined', meas: 'done', measText: 'Online · Nov 27', dep: 'paid' },
+      { invite: 'joined', meas: 'todo', measText: 'At-home guide sent', dep: 'due' },
+      { invite: 'joined', meas: 'done', measText: 'In store · Nov 21', dep: 'paid' },
+      { invite: 'unopened', meas: 'todo', measText: 'Not started', dep: 'due' },
+      { invite: 'parent', meas: 'todo', measText: 'Measure in store', dep: 'due' }
+    ];
+    const members = people.filter((p) => String(p.name || '').trim()).map((p, i) => {
+      const st = p.locked ? SAMPLE[0] : SAMPLE[i] && i > 0 ? SAMPLE[i] : { invite: 'sent', meas: 'todo', measText: 'Not started', dep: 'due' };
+      const groom = !!p.locked || p.role === 'Groom';
+      const child = p.role === 'Ring bearer';
+      let next;
+      if (groom) next = consultDone || !visit ? (visit ? 'Fitting, week of ' + (wed ? mon(add(wed, -9)) : 'TBC') : 'Book your consultation') : 'Your visit, ' + mon(visitAt);
+      else if (st.invite === 'unopened') next = 'Open his invite';
+      else if (child && st.meas === 'todo') next = 'Book a measuring visit';
+      else if (st.meas === 'todo') next = 'Send measurements';
+      else if (st.dep === 'due') next = 'Pay deposit';
+      else next = 'Fitting, week of ' + (wed ? mon(add(wed, -9)) : 'TBC');
+      return Object.assign({}, st, { id: p.id, name: String(p.name).trim(), role: (p.role || 'Guest') + (p.away ? ' · out of town' : '') + (child ? '' : ''), groom: groom, next: next,
+        invite: groom ? 'you' : child && st.invite !== 'sent' ? 'parent' : st.invite });
+    });
+    const parentName = (members.find((m) => m.role.startsWith('Father of the bride')) || members[0] || { name: '' }).name.split(' ')[0];
+    const INVITE = {
+      you: { label: 'You', cls: 'st-cap is-ok' }, joined: { label: 'Joined', cls: 'st-cap is-ok' }, opened: { label: 'Opened', cls: 'st-cap' },
+      unopened: { label: 'Not opened', cls: 'st-cap is-no' }, sent: { label: 'Sent', cls: 'st-cap' }, parent: { label: 'Via ' + parentName, cls: 'st-cap is-dim' }
+    };
+    const needs = (m) => !m.groom && (m.meas === 'todo' || m.dep === 'due');
+    const list = s.filter === 'needs' ? members.filter(needs) : members;
+    const rows = list.map((m) => {
+      const inv = INVITE[m.invite] || INVITE.sent;
+      const reminded = !!s.reminded[m.id] || (s.allSent && m.meas === 'todo');
+      const actionable = needs(m);
+      const first = m.name.split(' ')[0];
+      return {
+        no: String(members.indexOf(m) + 1).padStart(2, '0'),
+        name: m.name + (m.groom ? ' (you)' : ''), role: m.role,
+        invite: inv.label, inviteCls: inv.cls,
+        meas: m.measText, measCls: m.meas === 'done' ? 'st-cap is-ok' : 'st-cap is-no',
+        dep: m.groom ? 'Paid' : m.dep === 'paid' ? 'Paid' : 'Due', depCls: m.groom || m.dep === 'paid' ? 'st-cap is-ok' : 'st-cap is-dim',
+        next: m.next,
+        nextCls: 'st-mark ' + (!actionable ? 'is-ok' : reminded ? 'is-wait' : 'is-no'),
+        canRemind: actionable && !reminded,
+        wasReminded: actionable && reminded,
+        remindLabel: 'Text ' + first + ' a reminder',
+        remind: () => this.setState({ reminded: Object.assign({}, s.reminded, { [m.id]: true }) })
+      };
+    });
+    const needCount = members.filter(needs).length;
+    const filters = [{ id: 'all', label: 'Everyone · ' + members.length }, { id: 'needs', label: 'Needs action · ' + needCount }].map((f) => {
+      const on = s.filter === f.id;
+      return { label: f.label, on: on, cls: on ? 'wf-sel-opt is-on' : 'wf-sel-opt', pick: () => this.setState({ filter: f.id }) };
+    });
+
+    const inCount = members.filter((m) => m.meas === 'done').length;
+    const waiting = members.filter((m) => m.meas === 'todo');
+    const waitNames = waiting.map((m) => m.name.split(' ')[0]);
+    const waitList = waitNames.length > 1 ? waitNames.slice(0, -1).join(', ') + ' and ' + waitNames[waitNames.length - 1] : waitNames[0] || '';
+    const textable = waiting.filter((m) => !s.reminded[m.id]);
+    const meter = members.map((m, i) => ({ cls: 'st-frame' + (i < inCount ? ' is-in' : '') }));
+
+    const STAGES = [
+      { label: 'Registered', date: 'Done', state: 'done' },
+      { label: 'Consultation', date: visit ? (consultDone ? 'Done' : mon(visitAt)) : 'Book it', state: consultDone ? 'done' : 'now' },
+      { label: 'Look set', date: consultDone ? 'Done' : 'At your visit', state: consultDone ? 'done' : 'next' },
+      { label: 'Measurements', date: inCount + ' of ' + members.length + (due ? ' · due ' + mon(due) : ''), state: consultDone ? 'now' : 'next' },
+      { label: 'Order placed', date: due ? 'By ' + mon(add(due, 7)) : 'TBC', state: 'next' },
+      { label: 'Fittings', date: wed ? mon(add(wed, -9)) + '–' + add(wed, -3).getDate() : 'TBC', state: 'next' },
+      { label: 'Pickup', date: wed ? WD[add(wed, -2).getDay()].slice(0, 3) + ', ' + mon(add(wed, -2)) : 'TBC', state: 'next' },
+      { label: 'Return', date: wed ? WD[add(wed, 2).getDay()].slice(0, 3) + ', ' + mon(add(wed, 2)) : 'TBC', state: 'next' }
+    ];
+    const stages = STAGES.map((st, i) => ({
+      label: st.label, date: st.date, no: String(i + 1).padStart(2, '0'),
+      tag: st.state === 'done' ? 'Done' : st.state === 'now' ? 'Now' : '',
+      cls: 'wf-step st-step' + (st.state === 'done' ? ' is-done' : st.state === 'now' ? ' is-now' : ''),
+      current: st.state === 'now' ? 'step' : false,
+      srState: st.state === 'done' ? ', done' : st.state === 'now' ? ', in progress' : ', coming up'
+    }));
+    const nowIdx = STAGES.findIndex((st) => st.state === 'now');
+
+    const activity = [];
+    if (visit) activity.push({ date: stamp(today).replace(/^’\d\d /, ''), text: 'You booked a ' + String(visit.label).toLowerCase() + ' for ' + visit.date + ' at ' + visit.time + '.' });
+    members.filter((m) => !m.groom && m.meas === 'done').slice(0, 4).forEach((m) => {
+      activity.push({ date: m.measText.replace(/^.*· /, '').replace('In store', 'Nov 21'), text: m.name + (m.measText.startsWith('In store') ? ' was measured in store.' : ' sent his measurements' + (m.dep === 'paid' ? ' and paid his deposit.' : '.')) });
+    });
+    activity.push({ date: 'Nov 13', text: 'You registered the wedding and invited the party.' });
+
+    return {
+      partyNo: 'IC-' + (wed ? String(wed.getFullYear()).slice(-2) : '27') + '-0123',
+      title: title,
+      meta: meta,
+      daysLcd: String(days).padStart(3, '0'),
+      daysLabel: days + ' days to go',
+      stages: stages,
+      stageNo: String(nowIdx + 1).padStart(2, '0'),
+      hasVisit: !!visit,
+      noVisit: !visit,
+      visit: visit ? { label: visit.label, stamp: stamp(visitAt) + ' · ' + visit.time, when: visit.date + ' at ' + visit.time + (visit.with ? ' with ' + visit.with : '') + (visit.room ? ' · ' + visit.room : '') } : {},
+      filters: filters,
+      rows: rows,
+      activity: activity.map((x) => ({ date: x.date.replace(/^(\w{3}) (\d+)$/, (q, mo, d) => (MONTHS.findIndex((M) => M.startsWith(mo)) + 1) + ' ' + d), text: x.text })),
+      dueStamp: due ? stamp(due) : '',
+      dueText: due ? WD[due.getDay()] + ', ' + MONTHS[due.getMonth()] + ' ' + due.getDate() + ' · ' + Math.max(0, Math.round((due - today) / DAY)) + ' days' : 'Six weeks before the wedding',
+      meter: meter,
+      meterLabel: inCount + ' of ' + members.length + ' measurements in',
+      inLcd: inCount + '/' + members.length,
+      inText: waiting.length ? 'Still waiting on ' + waitList + '.' : 'Everyone’s in.',
+      canSendAll: textable.length > 0 && !s.allSent,
+      sendAllLabel: 'Text ' + (textable.length === 1 ? textable[0].name.split(' ')[0] : 'all ' + textable.length) + ' a reminder',
+      sent: s.allSent,
+      sendAll: () => this.setState({ allSent: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

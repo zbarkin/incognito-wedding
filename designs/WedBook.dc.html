@@ -452,9 +452,9 @@ textarea.wf-input{height:auto;min-height:104px;padding:14px;resize:vertical;line
 <sc-for list="{{guests}}" as="g" hint-placeholder-count="4"><button type="button" class="{{g.cls}}" aria-pressed="{{g.on}}" onClick="{{g.pick}}">{{g.name}}</button></sc-for>
 </div>
 <sc-if value="{{liveReady}}" hint-placeholder-val="{{false}}"><button type="button" class="hb wf-shutter wb-confirm" disabled="{{busy}}" aria-busy="{{busy}}" onClick="{{confirm}}">{{confirmLabel}} <span aria-hidden="true">→</span></button></sc-if>
-<sc-if value="{{demoReady}}" hint-placeholder-val="{{true}}"><a href="BirchStatus.dc.html" class="hb wf-shutter wb-confirm">Confirm &amp; finish <span aria-hidden="true">→</span></a></sc-if>
+<sc-if value="{{demoReady}}" hint-placeholder-val="{{true}}"><a href="WedStatus.dc.html" class="hb wf-shutter wb-confirm">Confirm &amp; finish <span aria-hidden="true">→</span></a></sc-if>
 <sc-if value="{{notReady}}" hint-placeholder-val="{{false}}"><button type="button" class="hb wf-shutter wb-confirm" disabled>Pick a time to finish</button></sc-if>
-<sc-if value="{{booked}}" hint-placeholder-val="{{false}}"><div class="wb-done" role="status"><span class="wb-done-mark" aria-hidden="true">DEVELOPED</span><span>Booked. See you then.</span></div><a href="BirchStatus.dc.html" class="hb wf-shutter wb-confirm">Go to your party page <span aria-hidden="true">→</span></a></sc-if>
+<sc-if value="{{booked}}" hint-placeholder-val="{{false}}"><div class="wb-done" role="status"><span class="wb-done-mark" aria-hidden="true">DEVELOPED</span><span>Booked. See you then.</span></div><a href="WedStatus.dc.html" class="hb wf-shutter wb-confirm">Go to your party page <span aria-hidden="true">→</span></a></sc-if>
 <sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><p class="wb-err" role="alert">{{bookErr}}</p></sc-if>
 <p class="wf-hint" style="margin:0;">{{confirmNote}}</p>
 </div>
