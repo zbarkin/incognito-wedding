@@ -51,6 +51,7 @@ window.SCREEN_GROUPS = [
     ['prom-kodak', 'PromKodak', 'Prom · Kodak, the squad', 'Prom crew sign-up in the Kodak style: a 1970s city detective, armed with a camera'],
     ['prom-silver-birch', 'PromBirch', 'Prom · Silver Birch, the agent', 'Prom crew sign-up in the Silver Birch style: a secret-agent mission briefing'],
     ['prom-silver-birch-miami', 'PromBirchMiami', 'Prom Night', 'The prom sign-up: neon pink, purple and turquoise, with crews, rides and the mission'],
+    ['prom-look', 'PromLook', 'Prom Night · The look', 'Nine looks with filters, and Create your own; the driver’s pick is the crew’s look'],
     ['prom-join', 'PromJoin', 'Prom Night · Join a crew', 'Riders enter their crew code, see the crew and take a seat'],
     ['prom-tuxedo-park', 'PromPark', 'Prom · Tuxedo Park, the detective', 'Prom crew sign-up in the Tuxedo Park style: a Victorian consulting detective'],
     ['prom-look-kodak', 'PromStyleKodak', 'Prom look · Kodak', 'Browse the inventory and pick the look, matched to your date'],

@@ -308,6 +308,14 @@ await test('a bigger car is worth more points, and the points set the discount',
   assert(m.points === 500 && m.discount === 10 && m.ride.name === 'Roadster' && step(m, 'booked').done, 'after booking: ' + m.points);
 });
 
+await test('a built look keeps its colours, drops anything else, and is called Our own look', async () => {
+  const r = await call('POST', '/api/prom/look', { code: sunDriver, look: { custom: true, name: 'Something rude', kind: 'suit', jacket: '#b38b5d', lapel: 'notch', layer: 'vest', layerColor: '#B38B5D', neck: 'long', neckColor: 'red; drop table', pants: '#B38B5D', extra: 'x' } });
+  assert(r.status === 200, JSON.stringify(r.body));
+  const c = (await call('GET', '/api/prom/crew?code=' + sun.code)).body.crew;
+  assert(c.look === 'Our own look' && c.look_spec.jacket === '#B38B5D' && c.look_spec.neckColor === '#0A0A0B' && !('extra' in c.look_spec), JSON.stringify(c.look_spec));
+  await call('POST', '/api/prom/look', { code: sunDriver, look: { name: 'Flamingo' } });
+});
+
 await test('only the driver can set the look', async () => {
   const notDriver = sun.members.find((m) => m.name === 'Bea').code;
   assert((await call('POST', '/api/prom/look', { code: notDriver, look: { name: 'Vice' } })).status === 403);

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The look · Prom Night · Incognito Menswear</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://use.typekit.net/euq1ofl.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&amp;family=Plaster&amp;display=swap">
+<style>
+
+/* Join a prom crew with its code, in the Miami nights look. */
+body{margin:0;background:#0E0A1A}
+.pj{min-height:100vh;background:#0E0A1A;color:#F7F1FF;font-family:Jost,sans-serif;color-scheme:dark}
+.pj a{color:#2DE2E6}
+.pj-bar{border-bottom:3px solid #FF4FA3;background:#0B0816}
+.pj-bar-in{max-width:1080px;margin:0 auto;box-sizing:border-box;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px}
+.pj-mark{font:600 26px Jost,sans-serif;letter-spacing:.34em;color:#FFE9F5;text-shadow:0 0 6px #FF4FA3,0 0 18px rgba(255,79,163,.6);text-decoration:none}
+.pj-mark small{margin-left:12px;font-size:12px;letter-spacing:.24em;color:#2DE2E6;text-shadow:none}
+.pj-main{max-width:1080px;margin:0 auto;box-sizing:border-box;padding:48px 24px 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.pj-k{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#2DE2E6}
+.pj-h1{margin:12px 0 14px;font-family:cesso,Plaster,Jost,sans-serif;font-weight:400;font-size:clamp(40px,6vw,62px);line-height:1;color:#FF6FB5;text-shadow:0 0 8px rgba(255,79,163,.85),0 0 26px rgba(155,92,255,.55)}
+.pj-lede{margin:0;font-size:18px;line-height:1.55;color:#B7A9D6}
+.pj-codeform{display:flex;gap:8px;margin-top:28px}
+.pj-code{flex:1 1 auto;min-width:0;box-sizing:border-box;height:58px;padding:0 16px;background:#1E1634;border:2px solid #2DE2E6;color:#F7F1FF;font:700 24px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.pj-code::placeholder{color:#5E5180;letter-spacing:.1em}
+.pj-btn{height:58px;padding:0 22px;border:0;cursor:pointer;background:linear-gradient(90deg,#FF4FA3 0%,#B455F5 34%,#FF7A3D 68%,#FFC233 100%);color:#14081F;font:700 14px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 18px rgba(255,79,163,.45)}
+.pj-btn[disabled]{opacity:.55;cursor:default}
+.pj-line{height:58px;padding:0 20px;background:transparent;border:1px solid #2DE2E6;color:#F7F1FF;font:600 14px Jost,sans-serif;cursor:pointer}
+.pj-err{margin:14px 0 0;padding:12px 14px;border-left:3px solid #FF4FA3;background:rgba(255,79,163,.08);font-size:15px;line-height:1.5}
+.pj-ok{margin:14px 0 0;padding:12px 14px;border-left:3px solid #2DE2E6;background:rgba(45,226,230,.08);font-size:15px;line-height:1.5}
+.pj-card{display:flex;flex-direction:column;gap:22px;padding:30px;background:#161026;border:1px solid #2A2145}
+.pj-ticket{display:flex;background:#FFF6FB;color:#1E1630}
+.pj-ticket-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:7px;padding:18px 20px;border-right:2px dashed #E8418F}
+.pj-ticket-k{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#C2257A}
+.pj-ticket-crew{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:600;line-height:1.1}
+.pj-ticket-crew svg{flex:0 0 auto;width:34px;height:34px;color:#E8418F}
+.pj-ticket-line{font-size:14px;line-height:1.4}
+.pj-stub{flex:0 0 96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(180deg,#FFC233,#FF7A3D 55%,#FF4FA3)}
+.pj-stub b{font-size:30px;line-height:1}
+.pj-stub span{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.pj-riders{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.pj-riders li{display:inline-flex;align-items:center;height:36px;padding:0 12px;border:2px solid #2DE2E6;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.pj-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pj-field{display:flex;flex-direction:column;gap:8px}
+.pj-label{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#B7A9D6}
+.pj-input{box-sizing:border-box;width:100%;height:50px;padding:0 14px;background:#1E1634;border:1px solid #3E3166;color:#F7F1FF;font:400 17px Jost,sans-serif}
+.pj-input:focus,.pj-code:focus{outline:none;border-color:#FF4FA3;box-shadow:0 0 0 3px rgba(255,79,163,.25)}
+.pj-note{margin:0;font-size:14px;line-height:1.5;color:#B7A9D6}
+.pj-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:280px;border:2px dashed #3E3166;color:#8A7DAE;text-align:center;padding:24px}
+.pj-empty b{font-size:13px;letter-spacing:.3em;color:#FF6FB5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:860px){.pj-main{grid-template-columns:1fr;padding-top:32px}.pj-fields{grid-template-columns:1fr}.pj-codeform{flex-wrap:wrap}.pj-codeform .pj-btn,.pj-codeform .pj-line{flex:1 1 100%}}
+
+/* The look page: our looks, and one you build yourself. */
+.lk-main{max-width:1180px;margin:0 auto;box-sizing:border-box;padding:44px 24px 72px;display:flex;flex-direction:column;gap:30px}
+.lk-head{display:flex;flex-direction:column;gap:12px;max-width:720px}
+.lk-back{color:#2DE2E6;font-weight:600}
+.lk-msg{margin:0;padding:12px 14px;border-left:3px solid #2DE2E6;background:rgba(45,226,230,.08);font-size:15px;line-height:1.5}
+.lk-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.lk-go{display:inline-flex;align-items:center;height:50px;padding:0 22px;text-decoration:none;background:linear-gradient(90deg,#FF4FA3 0%,#B455F5 34%,#FF7A3D 68%,#FFC233 100%);color:#14081F !important;font:700 13px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;border:0;cursor:pointer;box-shadow:0 0 18px rgba(255,79,163,.45)}
+.lk-ghost{display:inline-flex;align-items:center;height:50px;padding:0 20px;text-decoration:none;background:transparent;border:1px solid #2DE2E6;color:#F7F1FF !important;font:600 13px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.lk-sec{display:flex;flex-direction:column;gap:18px;padding-top:28px;border-top:1px solid #2A2145}
+.lk-sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 30px}
+.lk-h2{margin:0;font-family:cesso,Plaster,Jost,sans-serif;font-weight:400;font-size:34px;line-height:1;color:#F7F1FF}
+.lk-h2 small{display:block;margin-top:8px;font:400 16px/1.5 Jost,sans-serif;color:#B7A9D6}
+.lk-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.lk-tab{height:40px;padding:0 14px;background:#120C22;border:1px solid #3E3166;color:#B7A9D6;font:600 12px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.lk-tab:hover{color:#F7F1FF;border-color:#8A7DAE}
+.lk-tab.is-on{border:2px solid #FF4FA3;color:#FF6FB5;box-shadow:0 0 14px rgba(255,79,163,.35)}
+.lk-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.lk-card{display:flex;flex-direction:column;margin:0;background:#FFF6FB;color:#1E1630;border:2px solid transparent}
+.lk-card.is-on{border-color:#2DE2E6;box-shadow:0 0 20px rgba(45,226,230,.5)}
+.lk-pic{padding:10px 14px 0;background:linear-gradient(180deg,#FFC233 0%,#FF7A3D 55%,#FF4FA3 100%)}
+.lk-cap{flex:1 1 auto;display:flex;flex-direction:column;gap:5px;padding:12px 12px 14px;border-top:2px dashed #E8418F}
+.lk-name{font-size:17px;font-weight:700}
+.lk-tag{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#C2257A}
+.lk-desc{flex:1 1 auto;font-size:13px;line-height:1.45;color:#5A4A6E}
+.lk-btns{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.lk-pick{height:38px;background:transparent;border:1px solid #E8418F;color:#C2257A;font:600 12px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.lk-pick:hover{background:#FFE3F1}
+.lk-pick.is-on{background:#E8418F;color:#FFF6FB}
+.lk-edit{height:34px;background:transparent;border:0;color:#5A4A6E;font:600 12px Jost,sans-serif;text-decoration:underline;cursor:pointer}
+.lk-build{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:34px;align-items:start}
+.lk-ctrls{display:flex;flex-direction:column;gap:22px}
+.lk-set{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;border:0}
+.lk-set legend{padding:0;margin-bottom:10px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#B7A9D6}
+.lk-set legend span{margin-right:10px;font-family:cesso,Plaster,Jost,sans-serif;font-size:20px;letter-spacing:0;text-transform:none;color:#FF6FB5}
+.lk-opts{display:flex;flex-wrap:wrap;gap:8px}
+.lk-opt{height:42px;padding:0 16px;background:#120C22;border:1px solid #3E3166;color:#F7F1FF;font:500 14px Jost,sans-serif;cursor:pointer}
+.lk-opt:hover{border-color:#8A7DAE}
+.lk-opt.is-on{border:2px solid #2DE2E6;box-shadow:0 0 12px rgba(45,226,230,.35)}
+.lk-from{display:flex;flex-wrap:wrap;gap:8px}
+.lk-sws{display:flex;flex-wrap:wrap;gap:10px}
+.lk-sw{display:flex;flex-direction:column;align-items:center;gap:5px;width:62px;padding:0;background:transparent;border:0;color:#B7A9D6;font:500 11px/1.2 Jost,sans-serif;text-align:center;cursor:pointer}
+.lk-sw i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid #3E3166;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.lk-sw.is-on{color:#F7F1FF}
+.lk-sw.is-on i{border-color:#2DE2E6;box-shadow:0 0 0 3px #0E0A1A,0 0 0 5px #2DE2E6}
+.lk-sub{font-size:13px;color:#8A7DAE}
+.lk-preview{position:sticky;top:20px;display:flex;flex-direction:column;gap:14px}
+.lk-preview .lk-card{border-color:#FF4FA3;box-shadow:0 0 24px rgba(255,79,163,.45)}
+.lk-preview .lk-pic{padding:14px 40px 0}
+.lk-note{margin:0;font-size:14px;line-height:1.5;color:#B7A9D6}
+@media (max-width:1080px){.lk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.lk-build{grid-template-columns:1fr}.lk-preview{position:static;order:-1}.lk-preview .lk-pic{padding:12px 70px 0}}
+@media (max-width:620px){.lk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lk-main{padding-top:28px}.lk-preview .lk-pic{padding:10px calc(50% - 70px) 0}.lk-h2{font-size:28px}}
+</style>
+</helmet>
+<div class="pj">
+<header class="pj-bar"><div class="pj-bar-in"><a class="pj-mark" href="Home.dc.html" aria-label="Incognito Menswear, home">INCOGNITO<small>PROM 2027</small></a><span style="font-size:15px; color:#B7A9D6;">Questions? <a href="tel:+15855867846" style="font-weight:600;">(585) 586-7846</a></span></div></header>
+<main class="lk-main">
+<div class="lk-head">
+<a class="lk-back" href="PromBirchMiami.dc.html"><span aria-hidden="true">←</span> Back to your crew</a>
+<span class="pj-k">Prom 2027 · Prom Night</span>
+<h1 class="pj-h1" style="margin:0;">The look</h1>
+<p class="pj-lede">{{intro}}</p>
+<div class="lk-jump"><a class="lk-ghost" href="#presets">Our looks</a><a class="lk-ghost" href="#build">Create your own</a></div>
+</div>
+<sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><p class="lk-msg" role="status">{{msg}} <a class="lk-back" href="PromBirchMiami.dc.html">Back to your crew</a></p></sc-if>
+
+<section id="presets" class="lk-sec" aria-labelledby="lk-presets-h">
+<div class="lk-sec-head"><h2 id="lk-presets-h" class="lk-h2">Our looks<small>Nine looks, fitted in the shop. Wear one as it is, or make it yours.</small></h2>
+<div class="lk-tabs" role="group" aria-label="Show"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div></div>
+<div class="lk-grid">
+<sc-for list="{{presets}}" as="l" hint-placeholder-count="9">
+<figure class="{{l.cls}}">
+<div class="lk-pic"><svg aria-hidden="true" style="display:block; width:100%; height:auto;" viewBox="12 -22 376 852" overflow="hidden"><image href="../art/mannequin.svg" x="62.2" y="0" width="298.9" height="817.28"></image><g><path d="M126 326 L292 326 L297 802 L213 802 L209.5 486 L206 802 L121 802 Z" fill="{{l.pv.pants}}" stroke="{{l.pv.pantsLine}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><path d="M166 420 L163 800 M252 420 L255 800" stroke="{{l.pv.pantsLine}}" stroke-width="1" opacity=".55" vector-effect="non-scaling-stroke"></path><path d="M127 400 L123 800 M291 400 L295 800" stroke="{{l.pv.stripe}}" stroke-width="4" display="{{l.pv.stripeShow}}"></path><path d="M121 801 L206 801 L206 813 Q206 824 195 824 L110 824 Q100 824 104 815 Q109 806 121 801 Z" fill="{{l.pv.shoe}}"></path><path d="M213 801 L297 801 Q309 806 314 815 Q318 824 308 824 L224 824 Q213 824 213 813 Z" fill="{{l.pv.shoe}}"></path><path d="M116 812 Q150 809 196 811 M222 811 Q268 809 302 812" stroke="#FFFFFF" stroke-width="1.4" opacity=".25" fill="none"></path></g><path transform="translate(7.25 18.06)" d="M152.76,15.58S176.33,1.57,197.39.52c23.45-1.17,158.24,50.04,158.24,50.04,4.07,44.8,9.36,45.9,15.22,105.59.33,3.36,8.44,56.74,8.45,56.83,5.78,111.92,2.71,166.92,2.71,166.92h-52.49s-2.66-165.24-3.56-170.22c-3.11-17.23-8.53-84.91-9.77-80.34-10.21,37.61-23.82,162.64-5.23,205.22,15.42,35.3-245.97,25.28-238.12,4.63,21.49-56.53,9.44-185.99,2.6-217.87-.98-4.57-7.01,76.89-7.01,76.89-1.31-3.91-4.25,192.34-5.58,187.57-1.49-5.34-61.13,4.15-62.28,0-1.45-5.25,19.23-210.48,16.95-216.88-1.16-3.27,21.57-107.57,19.56-112.67C69.45,44.79,120.38,27.02,152.76,15.58Z" fill="#FBFAF6" stroke="#C9C2B2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><g transform="translate(204.1 74)"><circle cx="2" cy="1.95" r="2.4" fill="#0B0A09" stroke="#C9C2B2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="2" cy="37.06" r="2.4" fill="#0B0A09" stroke="#C9C2B2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="2" cy="72.18" r="2.4" fill="#0B0A09" stroke="#C9C2B2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle></g><g display="{{l.pv.tieShow}}" transform="translate(184.77 18.51)"><polygon points="15.73 27.33 0 318.43 15.73 334.85 36.67 315.56 26.78 27.33 15.73 27.33" fill="{{l.pv.neck}}"></polygon><polygon points="6.89 18 21.09 0 34.22 18.67 26.78 28.98 14.69 28.39 6.89 18" fill="{{l.pv.neck}}"></polygon></g><g transform="translate(151.1 8.45)"><path d="M37.12,32.71l17.64-22.65c-9.44-.49-19.87-2.09-29.31-2.59-6.39-.33-13.93.1-14.39-3.1C7.09,10.11.5,16.08.5,24.06L37.12,32.71Z" fill="#FBFAF6" stroke="#C9C2B2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><path d="M70.34,32.21l-15.33-22.15c9.15-.48,13.29.49,22.44,0,6.54-.34,14.67-3.83,18.54-9.39,9.13,5.56,8.27,8.18,13.27,15.08L70.34,32.21Z" fill="#FBFAF6" stroke="#C9C2B2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path></g><g display="{{l.pv.vestShow}}" transform="translate(79.58 22.41)"><path d="M233.19,22.59c-10.87,19.57,7.4,153.53,7.4,153.53l.1,157.58-37.39,41.85-79.91-41.85-76.76,37.12-25-18.6L.51,334.84l4.66-148.6s-2.42-18.94-1.31-21.36C21.05,127.55,10.63,29.62,10.63,29.62L69.15,3.98l58.79,125.57L185.82.66l47.37,20.72" fill="{{l.pv.vest}}" stroke="{{l.pv.line}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><circle cx="134.54" cy="148.55" r="3.25" fill="{{l.pv.vestBtn}}" stroke="{{l.pv.line}}" stroke-width=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="134.54" cy="178.65" r="3.25" fill="{{l.pv.vestBtn}}" stroke="{{l.pv.line}}" stroke-width=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="134.54" cy="211.88" r="3.25" fill="{{l.pv.vestBtn}}" stroke="{{l.pv.line}}" stroke-width=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="134.54" cy="247.12" r="3.25" fill="{{l.pv.vestBtn}}" stroke="{{l.pv.line}}" stroke-width=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="134.54" cy="282.36" r="3.25" fill="{{l.pv.vestBtn}}" stroke="{{l.pv.line}}" stroke-width=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle></g><g display="{{l.pv.cumShow}}"><path d="M150 214 L262 214 L258 262 L154 262 Z" fill="{{l.pv.cum}}"></path><path d="M152 226H260M153 238H259M154 250H258" stroke="{{l.pv.cumLine}}" stroke-width="1.2" vector-effect="non-scaling-stroke"></path></g><g display="{{l.pv.bowShow}}" transform="translate(171.1 11.45)"><polyline points="40.45 9.26 70.23 0 70.23 26.56 40.45 18.38" fill="{{l.pv.neck}}"></polyline><polyline points="40.45 9.26 70.23 0 70.23 26.56 40.45 18.38" fill="#000" opacity="{{l.pv.bowShade}}"></polyline><polyline points="29.78 18.51 0 27.77 0 1.21 29.78 9.39" fill="{{l.pv.neck}}"></polyline><polyline points="29.78 18.51 0 27.77 0 1.21 29.78 9.39" fill="#000" opacity="{{l.pv.bowShade}}"></polyline><polyline points="40.72 10.46 70.5 1.21 70.5 27.77 40.72 19.59" fill="{{l.pv.neck}}"></polyline><polyline points="30.05 19.72 .27 28.98 .27 2.41 30.05 10.6" fill="{{l.pv.neck}}"></polyline><circle cx="35.12" cy="15.19" r="8.15" fill="{{l.pv.neck}}"></circle><circle cx="35.12" cy="15.19" r="8.15" fill="#000" opacity="{{l.pv.bowShade}}"></circle></g><g transform="translate(0 17.78)"><path d="M157.04,3.8L42.73,53.97s-8.12,23.88-25.5,118.82c-6.67,36.43-6.43,33.46-7.85,59.05C2.35,357.76.55,376.92.55,376.92l74.23-1.01,2.62-139.91,5.56-105.84s2.01,138.32,1.83,158.56c-.18,21.7-7.85,86.46-7.85,86.46l257.54,1.43s-14.76-59.38-15.58-79.65c-.9-22.3,7.02-166.8,7.02-166.8,0,0,5.3,139.54,6.07,160.07.8,21.28,2.83,84.12,2.83,84.12l58.33,1.85s3.76-115.13-.01-141.36c-7.35-51.08-7.8-70.16-18.74-148.99-2.1-15.17-9.76-38.1-9.76-38.1L254.93.73s-18.52,229.28-49.92,232.36C186.36,234.92,157.04,3.8,157.04,3.8Z" fill="{{l.pv.jacket}}" stroke="{{l.pv.line}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><path d="{{l.pv.vent}}" fill="none" stroke="{{l.pv.line}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><path d="M47.22,56.51c7.01,5.08,22.05,17.48,30.44,39.11,4.98,12.83,5.85,24.36,5.78,32" fill="{{l.pv.jacket}}"></path><path d="M47.82,56.95c7.24,5.34,21.68,17.64,29.84,38.67,4.87,12.56,5.81,23.86,5.78,31.5" fill="none" stroke="{{l.pv.line}}" stroke-width=".8" stroke-dasharray="2.5 2.5" vector-effect="non-scaling-stroke"></path><path d="M325.66,127.62c-.3-8.31.31-20.41,4.89-34,8.18-24.28,24.14-38.79,31.78-44.89" fill="{{l.pv.jacket}}"></path><path d="M325.64,126.88c-.24-8.28.46-20.07,4.91-33.26,8.05-23.87,23.61-38.3,31.39-44.57" fill="none" stroke="{{l.pv.line}}" stroke-width=".8" stroke-dasharray="2.5 2.5" vector-effect="non-scaling-stroke"></path><path d="M277.17 108.16H320.17M245.38 320.51H312.77M100.63 320.51H168.02" fill="none" stroke="{{l.pv.line}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><g display="{{l.pv.btnShow}}"><circle cx="211.87" cy="278.93" r="5.77" fill="{{l.pv.button}}" stroke="{{l.pv.line}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="211.87" cy="324.93" r="5.77" fill="{{l.pv.button}}" stroke="{{l.pv.line}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle></g><circle cx="10.77" cy="345.64" r="2.75" fill="{{l.pv.button}}" stroke="{{l.pv.line}}" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="11.55" cy="336.03" r="2.75" fill="{{l.pv.button}}" stroke="{{l.pv.line}}" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="386.13" cy="345.66" r="2.75" fill="{{l.pv.button}}" stroke="{{l.pv.line}}" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="386.55" cy="336.03" r="2.75" fill="{{l.pv.button}}" stroke="{{l.pv.line}}" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle></g><g transform="{{l.pv.lapelAt}}"><path d="{{l.pv.lapelL}}" fill="{{l.pv.lapel}}" stroke="{{l.pv.lapelStroke}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><path d="{{l.pv.lapelR}}" fill="{{l.pv.lapel}}" stroke="{{l.pv.lapelStroke}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><g display="{{l.pv.shawlShow}}"><circle cx="83.27" cy="265.54" r="4.5" fill="{{l.pv.button}}" stroke="{{l.pv.line}}" stroke-width=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle></g></g><polygon points="281.88 124.62 283.22 120.96 316.86 117.65 317.55 124.62 281.88 124.62" fill="#FBFAF6"></polygon></svg></div>
+<figcaption class="lk-cap"><span class="lk-name">{{l.name}}</span><span class="lk-tag">{{l.tag}}</span><span class="lk-desc">{{l.desc}}</span>
+<span class="lk-btns"><button type="button" class="{{l.btnCls}}" aria-pressed="{{l.on}}" onClick="{{l.wear}}">{{l.label}}</button><button type="button" class="lk-edit" onClick="{{l.edit}}">Customize this look</button></span></figcaption>
+</figure>
+</sc-for>
+</div>
+</section>
+
+<section id="build" class="lk-sec" aria-labelledby="lk-build-h">
+<div class="lk-sec-head"><h2 id="lk-build-h" class="lk-h2">Create your own<small>Start from one of our looks, then change anything. We fit it in the shop like the rest.</small></h2></div>
+<div class="lk-build">
+<div class="lk-ctrls">
+<fieldset class="lk-set"><legend><span>i</span>Start from</legend>
+<div class="lk-opts" role="group" aria-label="Start from"><sc-for list="{{froms}}" as="o" hint-placeholder-count="9"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></div>
+</fieldset>
+<fieldset class="lk-set"><legend><span>ii</span>Tuxedo or suit</legend>
+<div class="lk-opts" role="radiogroup" aria-label="Tuxedo or suit"><sc-for list="{{kinds}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="{{o.cls}}" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></div>
+</fieldset>
+<fieldset class="lk-set"><legend><span>iii</span>Jacket</legend>
+<div class="lk-sws" role="radiogroup" aria-label="Jacket colour"><sc-for list="{{jackets}}" as="c" hint-placeholder-count="12"><button type="button" role="radio" class="{{c.cls}}" aria-checked="{{c.on}}" onClick="{{c.pick}}"><i style="background:{{c.hex}};"></i>{{c.name}}</button></sc-for></div>
+</fieldset>
+<fieldset class="lk-set"><legend><span>iv</span>Lapel</legend>
+<div class="lk-opts" role="radiogroup" aria-label="Lapel"><sc-for list="{{lapels}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="{{o.cls}}" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></div>
+<sc-if value="{{isTux}}" hint-placeholder-val="{{true}}"><span class="lk-sub">Satin lapel colour (the pants get a matching stripe)</span>
+<div class="lk-sws" role="radiogroup" aria-label="Lapel colour"><sc-for list="{{lapelColors}}" as="c" hint-placeholder-count="12"><button type="button" role="radio" class="{{c.cls}}" aria-checked="{{c.on}}" onClick="{{c.pick}}"><i style="background:{{c.hex}};"></i>{{c.name}}</button></sc-for></div></sc-if><sc-if value="{{isSuit}}" hint-placeholder-val="{{false}}"><span class="lk-sub">Suits have lapels in the jacket fabric.</span></sc-if>
+</fieldset>
+<fieldset class="lk-set"><legend><span>v</span>Vest or cummerbund</legend>
+<div class="lk-opts" role="radiogroup" aria-label="Vest or cummerbund"><sc-for list="{{layers}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="{{o.cls}}" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></div>
+<sc-if value="{{hasLayer}}" hint-placeholder-val="{{true}}"><div class="lk-sws" role="radiogroup" aria-label="Vest colour"><sc-for list="{{layerColors}}" as="c" hint-placeholder-count="12"><button type="button" role="radio" class="{{c.cls}}" aria-checked="{{c.on}}" onClick="{{c.pick}}"><i style="background:{{c.hex}};"></i>{{c.name}}</button></sc-for></div></sc-if>
+</fieldset>
+<fieldset class="lk-set"><legend><span>vi</span>Neckwear</legend>
+<div class="lk-opts" role="radiogroup" aria-label="Neckwear"><sc-for list="{{necks}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="{{o.cls}}" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></div>
+<div class="lk-sws" role="radiogroup" aria-label="Neckwear colour"><sc-for list="{{neckColors}}" as="c" hint-placeholder-count="12"><button type="button" role="radio" class="{{c.cls}}" aria-checked="{{c.on}}" onClick="{{c.pick}}"><i style="background:{{c.hex}};"></i>{{c.name}}</button></sc-for></div>
+</fieldset>
+<fieldset class="lk-set"><legend><span>vii</span>Pants</legend>
+<div class="lk-opts" role="radiogroup" aria-label="Pants"><sc-for list="{{pantsOpts}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="{{o.cls}}" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></div>
+</fieldset>
+</div>
+<aside class="lk-preview" aria-label="Your look">
+<figure class="lk-card">
+<div class="lk-pic"><svg aria-hidden="true" style="display:block; width:100%; height:auto;" viewBox="12 -22 376 852" overflow="hidden"><image href="../art/mannequin.svg" x="62.2" y="0" width="298.9" height="817.28"></image><g><path d="M126 326 L292 326 L297 802 L213 802 L209.5 486 L206 802 L121 802 Z" fill="{{b.pv.pants}}" stroke="{{b.pv.pantsLine}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><path d="M166 420 L163 800 M252 420 L255 800" stroke="{{b.pv.pantsLine}}" stroke-width="1" opacity=".55" vector-effect="non-scaling-stroke"></path><path d="M127 400 L123 800 M291 400 L295 800" stroke="{{b.pv.stripe}}" stroke-width="4" display="{{b.pv.stripeShow}}"></path><path d="M121 801 L206 801 L206 813 Q206 824 195 824 L110 824 Q100 824 104 815 Q109 806 121 801 Z" fill="{{b.pv.shoe}}"></path><path d="M213 801 L297 801 Q309 806 314 815 Q318 824 308 824 L224 824 Q213 824 213 813 Z" fill="{{b.pv.shoe}}"></path><path d="M116 812 Q150 809 196 811 M222 811 Q268 809 302 812" stroke="#FFFFFF" stroke-width="1.4" opacity=".25" fill="none"></path></g><path transform="translate(7.25 18.06)" d="M152.76,15.58S176.33,1.57,197.39.52c23.45-1.17,158.24,50.04,158.24,50.04,4.07,44.8,9.36,45.9,15.22,105.59.33,3.36,8.44,56.74,8.45,56.83,5.78,111.92,2.71,166.92,2.71,166.92h-52.49s-2.66-165.24-3.56-170.22c-3.11-17.23-8.53-84.91-9.77-80.34-10.21,37.61-23.82,162.64-5.23,205.22,15.42,35.3-245.97,25.28-238.12,4.63,21.49-56.53,9.44-185.99,2.6-217.87-.98-4.57-7.01,76.89-7.01,76.89-1.31-3.91-4.25,192.34-5.58,187.57-1.49-5.34-61.13,4.15-62.28,0-1.45-5.25,19.23-210.48,16.95-216.88-1.16-3.27,21.57-107.57,19.56-112.67C69.45,44.79,120.38,27.02,152.76,15.58Z" fill="#FBFAF6" stroke="#C9C2B2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><g transform="translate(204.1 74)"><circle cx="2" cy="1.95" r="2.4" fill="#0B0A09" stroke="#C9C2B2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="2" cy="37.06" r="2.4" fill="#0B0A09" stroke="#C9C2B2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="2" cy="72.18" r="2.4" fill="#0B0A09" stroke="#C9C2B2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle></g><g display="{{b.pv.tieShow}}" transform="translate(184.77 18.51)"><polygon points="15.73 27.33 0 318.43 15.73 334.85 36.67 315.56 26.78 27.33 15.73 27.33" fill="{{b.pv.neck}}"></polygon><polygon points="6.89 18 21.09 0 34.22 18.67 26.78 28.98 14.69 28.39 6.89 18" fill="{{b.pv.neck}}"></polygon></g><g transform="translate(151.1 8.45)"><path d="M37.12,32.71l17.64-22.65c-9.44-.49-19.87-2.09-29.31-2.59-6.39-.33-13.93.1-14.39-3.1C7.09,10.11.5,16.08.5,24.06L37.12,32.71Z" fill="#FBFAF6" stroke="#C9C2B2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><path d="M70.34,32.21l-15.33-22.15c9.15-.48,13.29.49,22.44,0,6.54-.34,14.67-3.83,18.54-9.39,9.13,5.56,8.27,8.18,13.27,15.08L70.34,32.21Z" fill="#FBFAF6" stroke="#C9C2B2" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path></g><g display="{{b.pv.vestShow}}" transform="translate(79.58 22.41)"><path d="M233.19,22.59c-10.87,19.57,7.4,153.53,7.4,153.53l.1,157.58-37.39,41.85-79.91-41.85-76.76,37.12-25-18.6L.51,334.84l4.66-148.6s-2.42-18.94-1.31-21.36C21.05,127.55,10.63,29.62,10.63,29.62L69.15,3.98l58.79,125.57L185.82.66l47.37,20.72" fill="{{b.pv.vest}}" stroke="{{b.pv.line}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><circle cx="134.54" cy="148.55" r="3.25" fill="{{b.pv.vestBtn}}" stroke="{{b.pv.line}}" stroke-width=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="134.54" cy="178.65" r="3.25" fill="{{b.pv.vestBtn}}" stroke="{{b.pv.line}}" stroke-width=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="134.54" cy="211.88" r="3.25" fill="{{b.pv.vestBtn}}" stroke="{{b.pv.line}}" stroke-width=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="134.54" cy="247.12" r="3.25" fill="{{b.pv.vestBtn}}" stroke="{{b.pv.line}}" stroke-width=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="134.54" cy="282.36" r="3.25" fill="{{b.pv.vestBtn}}" stroke="{{b.pv.line}}" stroke-width=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle></g><g display="{{b.pv.cumShow}}"><path d="M150 214 L262 214 L258 262 L154 262 Z" fill="{{b.pv.cum}}"></path><path d="M152 226H260M153 238H259M154 250H258" stroke="{{b.pv.cumLine}}" stroke-width="1.2" vector-effect="non-scaling-stroke"></path></g><g display="{{b.pv.bowShow}}" transform="translate(171.1 11.45)"><polyline points="40.45 9.26 70.23 0 70.23 26.56 40.45 18.38" fill="{{b.pv.neck}}"></polyline><polyline points="40.45 9.26 70.23 0 70.23 26.56 40.45 18.38" fill="#000" opacity="{{b.pv.bowShade}}"></polyline><polyline points="29.78 18.51 0 27.77 0 1.21 29.78 9.39" fill="{{b.pv.neck}}"></polyline><polyline points="29.78 18.51 0 27.77 0 1.21 29.78 9.39" fill="#000" opacity="{{b.pv.bowShade}}"></polyline><polyline points="40.72 10.46 70.5 1.21 70.5 27.77 40.72 19.59" fill="{{b.pv.neck}}"></polyline><polyline points="30.05 19.72 .27 28.98 .27 2.41 30.05 10.6" fill="{{b.pv.neck}}"></polyline><circle cx="35.12" cy="15.19" r="8.15" fill="{{b.pv.neck}}"></circle><circle cx="35.12" cy="15.19" r="8.15" fill="#000" opacity="{{b.pv.bowShade}}"></circle></g><g transform="translate(0 17.78)"><path d="M157.04,3.8L42.73,53.97s-8.12,23.88-25.5,118.82c-6.67,36.43-6.43,33.46-7.85,59.05C2.35,357.76.55,376.92.55,376.92l74.23-1.01,2.62-139.91,5.56-105.84s2.01,138.32,1.83,158.56c-.18,21.7-7.85,86.46-7.85,86.46l257.54,1.43s-14.76-59.38-15.58-79.65c-.9-22.3,7.02-166.8,7.02-166.8,0,0,5.3,139.54,6.07,160.07.8,21.28,2.83,84.12,2.83,84.12l58.33,1.85s3.76-115.13-.01-141.36c-7.35-51.08-7.8-70.16-18.74-148.99-2.1-15.17-9.76-38.1-9.76-38.1L254.93.73s-18.52,229.28-49.92,232.36C186.36,234.92,157.04,3.8,157.04,3.8Z" fill="{{b.pv.jacket}}" stroke="{{b.pv.line}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><path d="{{b.pv.vent}}" fill="none" stroke="{{b.pv.line}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><path d="M47.22,56.51c7.01,5.08,22.05,17.48,30.44,39.11,4.98,12.83,5.85,24.36,5.78,32" fill="{{b.pv.jacket}}"></path><path d="M47.82,56.95c7.24,5.34,21.68,17.64,29.84,38.67,4.87,12.56,5.81,23.86,5.78,31.5" fill="none" stroke="{{b.pv.line}}" stroke-width=".8" stroke-dasharray="2.5 2.5" vector-effect="non-scaling-stroke"></path><path d="M325.66,127.62c-.3-8.31.31-20.41,4.89-34,8.18-24.28,24.14-38.79,31.78-44.89" fill="{{b.pv.jacket}}"></path><path d="M325.64,126.88c-.24-8.28.46-20.07,4.91-33.26,8.05-23.87,23.61-38.3,31.39-44.57" fill="none" stroke="{{b.pv.line}}" stroke-width=".8" stroke-dasharray="2.5 2.5" vector-effect="non-scaling-stroke"></path><path d="M277.17 108.16H320.17M245.38 320.51H312.77M100.63 320.51H168.02" fill="none" stroke="{{b.pv.line}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><g display="{{b.pv.btnShow}}"><circle cx="211.87" cy="278.93" r="5.77" fill="{{b.pv.button}}" stroke="{{b.pv.line}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="211.87" cy="324.93" r="5.77" fill="{{b.pv.button}}" stroke="{{b.pv.line}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle></g><circle cx="10.77" cy="345.64" r="2.75" fill="{{b.pv.button}}" stroke="{{b.pv.line}}" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="11.55" cy="336.03" r="2.75" fill="{{b.pv.button}}" stroke="{{b.pv.line}}" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="386.13" cy="345.66" r="2.75" fill="{{b.pv.button}}" stroke="{{b.pv.line}}" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle><circle cx="386.55" cy="336.03" r="2.75" fill="{{b.pv.button}}" stroke="{{b.pv.line}}" stroke-width=".7" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle></g><g transform="{{b.pv.lapelAt}}"><path d="{{b.pv.lapelL}}" fill="{{b.pv.lapel}}" stroke="{{b.pv.lapelStroke}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><path d="{{b.pv.lapelR}}" fill="{{b.pv.lapel}}" stroke="{{b.pv.lapelStroke}}" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"></path><g display="{{b.pv.shawlShow}}"><circle cx="83.27" cy="265.54" r="4.5" fill="{{b.pv.button}}" stroke="{{b.pv.line}}" stroke-width=".8" vector-effect="non-scaling-stroke" stroke-linejoin="round"></circle></g></g><polygon points="281.88 124.62 283.22 120.96 316.86 117.65 317.55 124.62 281.88 124.62" fill="#FBFAF6"></polygon></svg></div>
+<figcaption class="lk-cap"><span class="lk-tag">{{b.tag}}</span><span class="lk-name">Our own look</span><span class="lk-desc">{{b.desc}}</span>
+<span class="lk-btns"><button type="button" class="lk-go" onClick="{{b.wear}}" style="justify-content:center;">{{b.label}}</button></span></figcaption>
+</figure>
+</aside>
+</div>
+</section>
+<p class="lk-note">Every look is fitted in the shop. Your date’s dress colour on the crew page helps us match the vest and tie.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    let player = null, look = null;
+    try { player = JSON.parse(localStorage.getItem('incognito-prom-player')); } catch (e) {}
+    try { look = localStorage.getItem('incognito-prom-look') || ''; } catch (e) {}
+    const L = this.lookFrom(look);
+    const start = L || this.looks()[0];
+    this.state = { filter: 'all', look: L, player: player && player.crewCode ? player : null, msg: '', crew: '', b: this.toBuild(start) };
+  }
+  // <looks> The Prom Night looks, drawn full length. The same code is on the sign-up and look pages.
+  looks() { return [{"id": "flamingo", "name": "Flamingo", "tags": ["colour"], "kind": "tux", "jacket": "#F7A1C8", "lapel": "shawl", "lapelColor": "#0A0A0B", "layer": "vest", "layerColor": "#FFC233", "neck": "bow", "neckColor": "#0A0A0B", "pants": "#0A0A0B", "desc": "Pink dinner jacket, black shawl lapel, sunshine vest, black bow tie, black tux pants."}, {"id": "sunset", "name": "Sunset Strip", "tags": ["white"], "kind": "tux", "jacket": "#FFF3DE", "lapel": "peak", "lapelColor": "#0A0A0B", "layer": "vest", "layerColor": "#FF5FA8", "neck": "bow", "neckColor": "#0A0A0B", "pants": "#0A0A0B", "desc": "Ivory dinner jacket, black peak lapel, flamingo vest, black bow tie, black tux pants."}, {"id": "royal", "name": "Royal", "tags": ["black"], "kind": "tux", "jacket": "#17131F", "lapel": "peak", "lapelColor": "#0A0A0B", "layer": "cummerbund", "layerColor": "#0A0A0B", "neck": "bow", "neckColor": "#0A0A0B", "pants": "#17131F", "desc": "Black tuxedo, black satin peak lapel, black bow tie and cummerbund, satin-stripe pants."}, {"id": "neon", "name": "Neon Palm", "tags": ["black"], "kind": "tux", "jacket": "#17131F", "lapel": "shawl", "lapelColor": "#0A0A0B", "layer": "vest", "layerColor": "#FF5FA8", "neck": "bow", "neckColor": "#FF5FA8", "pants": "#17131F", "desc": "Black tuxedo, satin shawl lapel, hot pink vest and pink bow tie, black pants."}, {"id": "vice", "name": "Vice", "tags": ["white"], "kind": "tux", "jacket": "#FBFAF6", "lapel": "shawl", "lapelColor": "#0A0A0B", "layer": "vest", "layerColor": "#2DE2E6", "neck": "bow", "neckColor": "#0A0A0B", "pants": "#0A0A0B", "desc": "White dinner jacket, black shawl lapel, turquoise vest, black bow tie, black tux pants."}, {"id": "night", "name": "Night Drive", "tags": ["black"], "kind": "tux", "jacket": "#17131F", "lapel": "notch", "lapelColor": "#0A0A0B", "layer": "none", "layerColor": "#17131F", "neck": "long", "neckColor": "#0A0A0B", "pants": "#17131F", "desc": "Black tuxedo, satin notch lapel, no vest, black long tie, black pants."}, {"id": "chico", "name": "The World, Chico", "tags": ["white", "suit"], "kind": "suit", "jacket": "#F6EBD3", "lapel": "peak", "lapelColor": "#F6EBD3", "layer": "none", "layerColor": "#F6EBD3", "neck": "bow", "neckColor": "#7A1F2E", "pants": "#F6EBD3", "line": "#8A7A5C", "button": "#E9DCC0", "desc": "Ivory suit, matching peak lapel, white shirt, burgundy bow tie, ivory pants."}, {"id": "palm", "name": "Palm Beach", "tags": ["white"], "kind": "tux", "jacket": "#FBFAF6", "lapel": "shawl", "lapelColor": "#FFFFFF", "layer": "vest", "layerColor": "#F8BFD6", "neck": "bow", "neckColor": "#F8BFD6", "pants": "#F4F1EA", "line": "#9A8C99", "button": "#E9DDE6", "desc": "White dinner jacket, white shawl lapel, light pink vest and light pink bow tie, white pants."}, {"id": "lucia", "name": "Lucia", "tags": ["colour", "suit"], "kind": "suit", "jacket": "#B38B5D", "lapel": "notch", "lapelColor": "#B38B5D", "layer": "vest", "layerColor": "#B38B5D", "neck": "long", "neckColor": "#5A3B22", "pants": "#B38B5D", "line": "#6E5236", "button": "#8A6A44", "shoe": "#4A2E1A", "desc": "Tan suit, notch lapel, tan vest, brown long tie, tan pants."}]; }
+  lookPalettes() { return { jackets: [["Black", "#17131F"], ["White", "#FBFAF6"], ["Ivory", "#FFF3DE"], ["Cream", "#F6EBD3"], ["Tan", "#B38B5D"], ["Flamingo pink", "#F7A1C8"], ["Light pink", "#F8BFD6"], ["Turquoise", "#2DE2E6"], ["Lilac", "#B79BD6"], ["Royal blue", "#2747A8"], ["Burgundy", "#6B1E2E"], ["Sunshine", "#FFC233"], ["Silver grey", "#9A9EA6"]], accents: [["Black", "#0A0A0B"], ["White", "#FBFAF6"], ["Hot pink", "#FF5FA8"], ["Light pink", "#F8BFD6"], ["Sunshine", "#FFC233"], ["Turquoise", "#2DE2E6"], ["Lilac", "#B79BD6"], ["Burgundy", "#7A1F2E"], ["Royal blue", "#2747A8"], ["Tan", "#B38B5D"], ["Brown", "#5A3B22"], ["Silver", "#C9CCCE"]] }; }
+  // A stored look (a preset's name, or a look built on the look page) as a full look.
+  lookFrom(v) {
+    if (!v) return null;
+    let o = v;
+    if (typeof o === 'string') { try { o = JSON.parse(o); } catch (e) { o = { name: v }; } }
+    if (typeof o === 'string') o = { name: o };
+    if (!o || typeof o !== 'object') return null;
+    const preset = this.looks().find((l) => l.name === o.name);
+    if (!o.custom) return preset || null;
+    const D = { name: 'Our own look', kind: 'tux', jacket: '#17131F', lapel: 'peak', lapelColor: '#0A0A0B', layer: 'none', layerColor: '#0A0A0B', neck: 'bow', neckColor: '#0A0A0B', pants: '#0A0A0B' };
+    const L = Object.assign({}, D);
+    Object.keys(D).forEach((k) => { if (o[k]) L[k] = o[k]; });
+    L.custom = true; L.id = 'custom'; L.tags = [];
+    L.desc = this.lookText(L);
+    return L;
+  }
+  lookName(hex, list) { const f = list.concat([['Cream', '#F6EBD3'], ['White', '#FFFFFF'], ['White', '#F4F1EA'], ['Black', '#17131F'], ['Black', '#0A0A0B']]).find((c) => c[1].toLowerCase() === String(hex).toLowerCase()); return f ? f[0] : 'custom'; }
+  lookText(L) {
+    const P = this.lookPalettes();
+    const jk = this.lookName(L.jacket, P.jackets);
+    const kind = L.kind === 'suit' ? 'suit' : 'tuxedo';
+    const lap = L.lapel + ' lapel' + (L.kind === 'suit' || L.lapelColor === L.jacket ? '' : ' in ' + this.lookName(L.lapelColor, P.accents).toLowerCase() + ' satin');
+    const layer = L.layer === 'none' ? 'no vest' : this.lookName(L.layerColor, P.accents).toLowerCase() + ' ' + L.layer;
+    const neck = this.lookName(L.neckColor, P.accents).toLowerCase() + (L.neck === 'long' ? ' long tie' : ' bow tie');
+    const pants = (L.pants === L.jacket ? 'matching' : this.lookName(L.pants, P.accents.concat(P.jackets)).toLowerCase()) + ' pants';
+    return jk + ' ' + kind + ', ' + lap + ', ' + layer + ', ' + neck + ', ' + pants + '.';
+  }
+  // The drawing's colours for a look.
+  lookPv(L) {
+    const LAPEL = {"shawl": ["M31.71,1L1.29,14.39c-5.52.32,18.11,152.67,63.89,240.25,6.44,12.33,12.25,21.91,15.86,28.08,0-7.89,1.93-20.55-2.27-34.6-17.7-59.18-23.07-91.44-33.03-138.08C31.71,44.39,31.71,1,31.71,1Z", "M128.99.69l23.41,9.26s-12.67,160.44-59.68,244.5c-6.83,12.21-8.08,22.06-11.68,28.27,0-7.94-6.02-20.69-1.84-34.84,17.61-59.58,22.18-92.5,30.53-139.16C121.8,41.39,128.99.69,128.99.69Z", "translate(125.33 13.7)"], "peak": ["M52.32,2.2L17.21,42.65l38.94,5.09L.85,40.76l97.4,202.27s2.1-13.53,1.8-14.95c-2.9-13.85-8.52-31.14-9.31-34.05-9.33-34.67-27.65-102.37-28.43-106.95C53.81,37.74,52.32,2.2,52.32,2.2Z", "M148.6,1.46l28,42.73-30.23,4.11,51.29-6.7-103.18,226.52s6.29-34.42,6.94-35.72c6.03-11.95,12.08-34.32,12.73-37.27,7.98-36,26.91-103.88,27.25-108.52C145.17,35.82,148.6,1.46,148.6,1.46Z", "translate(105.03 12.48)"], "notch": ["M38.05,1.85L2.94,42.3l12.56,1.64L.6,58.81l83.38,183.87s2.1-13.53,1.8-14.95c-2.9-13.85-8.52-31.14-9.3-34.05-9.34-34.67-27.65-102.37-28.44-106.95C39.55,37.39,38.05,1.85,38.05,1.85Z", "M134.33,1.11l40.75,41.08-12.4,1.64,13.38,13.53-95.85,210.41s6.29-34.43,6.94-35.72c6.03-11.96,12.08-34.32,12.73-37.27,7.98-36.01,26.91-103.88,27.26-108.52C130.9,35.47,134.33,1.11,134.33,1.11Z", "translate(118.96 12.83)"]};
+    const rgb = (h) => { const n = parseInt(String(h).slice(1), 16) || 0; return [n >> 16 & 255, n >> 8 & 255, n & 255]; };
+    const lum = (h) => { const c = rgb(h); return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255; };
+    const shade = (h, f) => '#' + rgb(h).map((x) => Math.max(0, Math.min(255, Math.round(x * f))).toString(16).padStart(2, '0')).join('');
+    const lp = LAPEL[L.lapel] || LAPEL.peak;
+    const dark = lum(L.jacket) < 0.3;
+    const line = L.line || (dark ? '#8F86A6' : '#2A1630');
+    const lapel = L.kind === 'suit' ? L.jacket : (dark && lum(L.lapelColor) < 0.1 ? '#26202F' : L.lapelColor);
+    const satin = L.kind !== 'suit' && String(L.lapelColor).toLowerCase() !== String(L.jacket).toLowerCase();
+    const cum = dark && lum(L.layerColor) < 0.1 ? '#4A4258' : L.layerColor;
+    const shawl = L.lapel === 'shawl';
+    return {
+      jacket: L.jacket, lapel: lapel, lapelStroke: lapel === L.jacket ? line : lum(lapel) > 0.75 ? '#B9A9B6' : '#0A0A0B',
+      lapelL: lp[0], lapelR: lp[1], lapelAt: lp[2], shawlShow: shawl ? 'inline' : 'none', btnShow: shawl ? 'none' : 'inline',
+      vent: shawl ? 'M208.04,376.92s-2.33-8.17,0-107.47' : 'M200.5,376.92s-2.33-8.17,0-107.47', line: line,
+      button: L.button || (L.kind === 'suit' ? shade(L.jacket, 0.8) : '#0A0A0B'),
+      vest: L.layerColor, vestShow: L.layer === 'vest' ? 'inline' : 'none', vestBtn: lum(L.layerColor) < 0.15 ? '#3E3550' : '#0A0A0B',
+      cumShow: L.layer === 'cummerbund' ? 'inline' : 'none', cum: cum, cumLine: lum(cum) < 0.35 ? '#6B6280' : shade(cum, 0.75),
+      bowShow: L.neck === 'bow' ? 'inline' : 'none', tieShow: L.neck === 'long' ? 'inline' : 'none', neck: L.neckColor, bowShade: lum(L.neckColor) > 0.55 ? '.12' : '.35',
+      pants: L.pants, pantsLine: lum(L.pants) < 0.3 ? '#4A4258' : shade(L.pants, 0.7), stripe: lapel, stripeShow: satin && L.pants !== '#F4F1EA' ? 'inline' : 'none',
+      shoe: L.shoe || '#0A0A0B'
+    };
+  }
+  // </looks>
+  toBuild(L) { return { from: L.custom ? '' : L.id, kind: L.kind, jacket: L.jacket, lapel: L.lapel, lapelColor: L.kind === 'suit' ? '#0A0A0B' : L.lapelColor, layer: L.layer, layerColor: L.layerColor, neck: L.neck, neckColor: L.neckColor, pants: L.pants }; }
+  built() {
+    const b = this.state.b;
+    const L = { custom: true, name: 'Our own look', kind: b.kind, jacket: b.jacket, lapel: b.lapel, lapelColor: b.kind === 'suit' ? b.jacket : b.lapelColor, layer: b.layer, layerColor: b.layerColor, neck: b.neck, neckColor: b.neckColor, pants: b.pants };
+    if (b.jacket === '#B38B5D' && b.kind === 'suit') L.shoe = '#4A2E1A';
+    L.desc = this.lookText(L);
+    return L;
+  }
+  live() {
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port;
+    return !!local || /\.vercel\.app$/.test(location.hostname);
+  }
+  componentDidMount() {
+    const P = this.state.player;
+    if (!P || !this.live()) return;
+    fetch(location.origin + '/api/prom/crew?code=' + encodeURIComponent(P.crewCode)).then((r) => r.json())
+      .then((d) => { if (!d.ok) return; const L = this.lookFrom(d.crew.look_spec || d.crew.look); this.setState(Object.assign({ crew: d.crew.crew }, L ? { look: L, b: this.toBuild(L) } : {})); }).catch(() => {});
+  }
+  // The driver's pick becomes the crew's look (and earns the points); anyone else's is remembered.
+  wear(L) {
+    const P = this.state.player;
+    const keep = L.custom ? { custom: true, name: L.name, kind: L.kind, jacket: L.jacket, lapel: L.lapel, lapelColor: L.lapelColor, layer: L.layer, layerColor: L.layerColor, neck: L.neck, neckColor: L.neckColor, pants: L.pants } : { name: L.name };
+    this.setState({ look: L });
+    try { localStorage.setItem('incognito-prom-look', JSON.stringify(keep)); } catch (e) {}
+    if (P && P.role === 'Driver' && this.live()) {
+      fetch(location.origin + '/api/prom/look', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: P.code, look: keep }) })
+        .then((r) => r.json())
+        .then((d) => this.setState({ msg: d.ok ? (P.crew || 'Your crew') + ' is wearing ' + L.name + '. Picking a look earns the crew 100 points; changing it later is free.' : (d.message || 'That didn’t save.') }))
+        .catch(() => this.setState({ msg: 'We couldn’t reach the shop, so that didn’t save.' }));
+    } else if (P) {
+      this.setState({ msg: 'Only your driver can set the crew’s look. Tell them you’re into ' + L.name + '.' });
+    } else {
+      this.setState({ msg: L.name + ' it is. Start a crew and it comes with you.' });
+    }
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+  }
+  setB(o) { this.setState({ b: Object.assign({}, this.state.b, { from: '' }, o) }); }
+  renderVals() {
+    const s = this.state, b = s.b;
+    const LOOKS = this.looks();
+    const P = this.lookPalettes();
+    const same = (L) => !!(s.look && (s.look.custom ? false : s.look.name === L.name));
+    const TABS = [['all', 'All'], ['black', 'Black tux'], ['white', 'White and ivory'], ['colour', 'Colour'], ['suit', 'Suits']];
+    const opt = (list, key) => list.map(([id, name]) => ({ name: name, on: b[key] === id, cls: 'lk-opt' + (b[key] === id ? ' is-on' : ''), pick: () => this.setB({ [key]: id }) }));
+    const sw = (list, key) => list.map(([name, hex]) => { const on = String(b[key]).toLowerCase() === hex.toLowerCase(); return { name: name, hex: hex, on: on, cls: 'lk-sw' + (on ? ' is-on' : ''), pick: () => this.setB({ [key]: hex }) }; });
+    const mine = this.built();
+    const wearingOwn = !!(s.look && s.look.custom && this.lookText(s.look) === mine.desc);
+    const driver = s.player && s.player.role === 'Driver';
+    const pantsMatch = b.jacket;
+    return {
+      intro: s.player ? (s.crew || s.player.crew || 'Your crew') + (driver ? ': pick the look and the whole crew wears it. Picking one earns 100 points.' : ': your driver picks the crew’s look. Find one you like and tell them.') : 'Nine looks for Prom Night, or build your own. Pick one and it comes with you when you start a crew.',
+      hasMsg: !!s.msg, msg: s.msg,
+      tabs: TABS.map(([id, label]) => { const on = s.filter === id; const n = id === 'all' ? LOOKS.length : LOOKS.filter((x) => x.tags.indexOf(id) >= 0).length; return { label: label + ' · ' + n, on: on, cls: 'lk-tab' + (on ? ' is-on' : ''), pick: () => this.setState({ filter: id }) }; }),
+      presets: LOOKS.filter((L) => s.filter === 'all' || L.tags.indexOf(s.filter) >= 0).map((L) => { const on = same(L); return {
+        name: L.name, desc: L.desc, pv: this.lookPv(L), on: on, tag: on ? 'Our look' : (L.kind === 'suit' ? 'Suit' : 'Tuxedo'),
+        cls: 'lk-card' + (on ? ' is-on' : ''), btnCls: 'lk-pick' + (on ? ' is-on' : ''), label: on ? '✓ Our look' : 'Wear this look',
+        wear: () => this.wear(L), edit: () => { this.setState({ b: this.toBuild(L) }); try { document.getElementById('build').scrollIntoView({ behavior: 'smooth' }); } catch (e) {} } }; }),
+      froms: LOOKS.map((L) => ({ name: L.name, on: b.from === L.id, cls: 'lk-opt' + (b.from === L.id ? ' is-on' : ''), pick: () => this.setState({ b: this.toBuild(L) }) })),
+      kinds: [['tux', 'Tuxedo'], ['suit', 'Suit']].map(([id, name]) => ({ name: name, on: b.kind === id, cls: 'lk-opt' + (b.kind === id ? ' is-on' : ''), pick: () => this.setB(id === 'suit' ? { kind: 'suit', lapel: b.lapel === 'shawl' ? 'notch' : b.lapel } : { kind: 'tux' }) })),
+      isTux: b.kind !== 'suit', isSuit: b.kind === 'suit',
+      jackets: sw(P.jackets, 'jacket'),
+      lapels: opt(b.kind === 'suit' ? [['notch', 'Notch'], ['peak', 'Peak']] : [['peak', 'Peak'], ['shawl', 'Shawl'], ['notch', 'Notch']], 'lapel'),
+      lapelColors: sw([['Black', '#0A0A0B'], ['White', '#FFFFFF'], ['Match the jacket', b.jacket]], 'lapelColor'),
+      layers: opt([['vest', 'Vest'], ['cummerbund', 'Cummerbund'], ['none', 'Neither']], 'layer'),
+      hasLayer: b.layer !== 'none',
+      layerColors: sw(P.accents.concat([['Match the jacket', b.jacket]]), 'layerColor'),
+      necks: opt([['bow', 'Bow tie'], ['long', 'Long tie']], 'neck'),
+      neckColors: sw(P.accents, 'neckColor'),
+      pantsOpts: [['Black', '#0A0A0B'], ['Match the jacket', pantsMatch], ['White', '#F4F1EA'], ['Tan', '#B38B5D']].filter((x, i, a) => a.findIndex((y) => y[1] === x[1]) === i)
+        .map(([name, hex]) => { const on = String(b.pants).toLowerCase() === hex.toLowerCase(); return { name: name, on: on, cls: 'lk-opt' + (on ? ' is-on' : ''), pick: () => this.setB({ pants: hex }) }; }),
+      b: { pv: this.lookPv(mine), desc: mine.desc, tag: wearingOwn ? 'Our look' : 'Your design', label: wearingOwn ? '✓ Wearing this look' : 'Wear this look', wear: () => this.wear(mine) }
+    };
+  }
+}
+</script>
+</body>
+</html>

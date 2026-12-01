@@ -130,7 +130,7 @@ export function createPromApi({ db, env = process.env }) {
       }
       if (path === '/api/prom/look' && req.method === 'POST') {
         const b = await req.json().catch(() => ({}));
-        const look = b.look && typeof b.look === 'object' ? { name: clean(b.look.name, 40), jacket: clean(b.look.jacket, 40), vest: clean(b.look.vest, 40), lapel: clean(b.look.lapel, 20) } : null;
+        const look = readLook(b.look);
         if (!look || !look.name) return json(400, { ok: false, message: 'Pick a look first.' });
         return json(200, { ok: true, mission: await db.rpc('set_crew_look', { p_code: clean(b.code, 20), p_look: look }) });
       }
@@ -153,6 +153,36 @@ export function createPromApi({ db, env = process.env }) {
       console.error('[prom]', e.message);
       return json(502, { ok: false, message: 'Crew sign-up is having trouble right now. Please try again, or call the shop.' });
     }
+  };
+}
+
+// A look from the page: one of the shop's presets by name, or one built on the look page. Built looks
+// keep only known options and #rrggbb colours, and are always called "Our own look" (no free-text name
+// to moderate).
+const HEX = /^#[0-9a-fA-F]{6}$/;
+function readLook(o) {
+  if (!o || typeof o !== 'object') return null;
+  if (!o.custom) {
+    const name = clean(o.name, 40);
+    if (!name) return null;
+    const out = { name };
+    for (const k of ['jacket', 'vest']) if (o[k]) out[k] = clean(o[k], 40);
+    if (o.lapel) out.lapel = clean(o.lapel, 20);
+    return out;
+  }
+  const pick = (v, list, d) => (list.includes(v) ? v : d);
+  const hex = (v, d) => (HEX.test(String(v || '')) ? String(v).toUpperCase() : d);
+  return {
+    name: 'Our own look', custom: true,
+    kind: pick(o.kind, ['tux', 'suit'], 'tux'),
+    jacket: hex(o.jacket, '#17131F'),
+    lapel: pick(o.lapel, ['peak', 'shawl', 'notch'], 'peak'),
+    lapelColor: hex(o.lapelColor, '#0A0A0B'),
+    layer: pick(o.layer, ['vest', 'cummerbund', 'none'], 'none'),
+    layerColor: hex(o.layerColor, '#0A0A0B'),
+    neck: pick(o.neck, ['bow', 'long'], 'bow'),
+    neckColor: hex(o.neckColor, '#0A0A0B'),
+    pants: hex(o.pants, '#0A0A0B'),
   };
 }
 
