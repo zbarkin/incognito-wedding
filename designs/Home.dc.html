@@ -79,7 +79,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
    with the storefront filling its own column, standing on the band's bottom edge. */
 .hs-welcome{padding:64px 0 80px}
 /* The department strip runs the full width of the window, edge to edge, like a length of film. */
-.hs-film{margin-top:40px;background:#1C1C1E}
+.hs-film{background:#1C1C1E}
+.hs-welcome-text{padding-top:64px;padding-bottom:72px}
+@media (max-width:640px){.hs-welcome-text{padding-top:40px;padding-bottom:48px}}
 .hs-film .hm-sprockets{height:18px;background-size:28px 18px;background-image:radial-gradient(ellipse 7px 5px at 50% 50%,var(--cream) 0 98%,transparent 100%)}
 .hs-film .hm-frame + .hm-frame{border-left:2px solid #1C1C1E}
 .hs-welcome .hm-depts .hm-frame > span:nth-child(2){aspect-ratio:auto !important;height:clamp(300px,27vw,520px)}
@@ -129,20 +131,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 
 <main>
 
-<section id="shop" aria-labelledby="shop-h" class="hs-welcome" style="padding-bottom:0;">
-<div class="hm-wrap" style="display:flex; flex-direction:column; gap:34px;">
-<div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:22px 48px;">
-<div style="display:flex; flex-direction:column; gap:16px;">
-<span class="hm-kicker">Shop online</span>
-<h1 id="shop-h" class="hm-title hm-h1" style="font-size:64px;">Welcome to<br> Incognito Menswear</h1>
-</div>
-<div style="display:flex; flex-direction:column; align-items:flex-start; gap:18px; max-width:420px;">
-<p style="margin:0; font-size:18px; line-height:1.55; color:var(--muted);">A virtual boutique for the whole weekend, in four departments, from the first toast to the getaway. Order online, then pick up in Penfield or have it shipped.</p>
-<a href="ShopBirch.dc.html" class="hb-line">See everything</a>
-</div>
-</div>
-</div>
-
+<section id="shop" aria-labelledby="shop-h" class="hs-welcome" style="padding:0;">
 <div class="hs-film">
 <div class="hm-sprockets" aria-hidden="true"></div>
 <div class="hm-depts">
@@ -163,6 +152,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 </sc-for>
 </div>
 <div class="hm-sprockets" aria-hidden="true"></div>
+</div>
+
+<div class="hm-wrap hs-welcome-text" style="display:flex; flex-direction:column; gap:34px;">
+<div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:22px 48px;">
+<div style="display:flex; flex-direction:column; gap:16px;">
+<span class="hm-kicker">Shop online</span>
+<h1 id="shop-h" class="hm-title hm-h1" style="font-size:64px;">Welcome to<br> Incognito Menswear</h1>
+</div>
+<div style="display:flex; flex-direction:column; align-items:flex-start; gap:18px; max-width:420px;">
+<p style="margin:0; font-size:18px; line-height:1.55; color:var(--muted);">A virtual boutique for the whole weekend, in four departments, from the first toast to the getaway. Order online, then pick up in Penfield or have it shipped.</p>
+<a href="ShopBirch.dc.html" class="hb-line">See everything</a>
+</div>
+</div>
 </div>
 </section>
 
