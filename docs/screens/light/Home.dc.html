@@ -76,6 +76,25 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 @media (prefers-reduced-motion:reduce){.hm-storefront{transition:none}}
 @media (max-width:560px){.hm-depts{grid-template-columns:1fr}.hm-svc{grid-template-columns:1fr}.hm-svc > div:nth-child(even){padding-left:0;border-left:0}.hm-h1{font-size:40px !important}.hm-h1 br{display:none}}
 @media (prefers-reduced-motion:reduce){.hm-fig,.hm-frame{transition:none}}
+/* The reel: one full-bleed band above the departments, the Blender render standing in it at full
+   height on the render's own edge colour, with the shop's line beside it. */
+.hs-reel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(32px,.4fr);align-items:stretch;--reel-h:clamp(440px,44vw,680px);height:var(--reel-h);background:#F5EFE2;color:#1E1A15;overflow:hidden}
+.hs-reel-copy{grid-column:1;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:0 48px 0 max(32px,calc((100vw - 1280px) / 2 + 32px));min-width:0}
+.hs-reel-kick{display:flex;gap:16px;white-space:nowrap;font:600 11px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#6B5D4B}
+.hs-reel-kick span + span{color:#9D7B2F}
+.hs-reel-h{margin:0;font-size:clamp(36px,3.9vw,60px);line-height:1;padding-bottom:.1em}
+.hs-reel-h em{font-style:normal;color:#9D7B2F}
+.hs-reel-p{margin:0;max-width:360px;font-size:17px;line-height:1.55;color:#6B5D4B;border-left:1px solid #C9A24B;padding-left:18px}
+.hs-reel-stage{grid-column:2;position:relative;height:var(--reel-h);width:calc(var(--reel-h) * .75)}
+.hs-reel-stage video{display:block;width:100%;height:100%;object-fit:cover}
+.hs-reel-play{position:absolute;right:20px;bottom:18px;z-index:1;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;background:rgba(243,236,221,0.6);border:1px solid rgba(30,26,21,0.385);color:#1E1A15;font:600 10px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.hs-reel-play:hover{border-color:#C9A24B;color:#9D7B2F}
+.hs-reel-play:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
+@media (max-width:900px){
+  .hs-reel{grid-template-columns:1fr;height:auto}
+  .hs-reel-copy{grid-column:1;padding:44px 24px 8px;align-items:flex-start}
+  .hs-reel-stage{grid-column:1;justify-self:center;height:auto;width:min(100%,520px);aspect-ratio:3 / 4}
+}
 /* Stacked layout: the online welcome and its four departments first, then a full-width visit band
    with the storefront filling its own column, standing on the band's bottom edge. */
 .hs-welcome{padding:64px 0 80px}
@@ -162,6 +181,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 </header>
 
 <main>
+
+<!-- The reel. The video is a stand-in until the final Blender film is on the site; the line is a placeholder slogan. -->
+<section class="hs-reel" aria-labelledby="reel-h">
+<div class="hs-reel-copy">
+<span class="hs-reel-kick"><span>Since 1985</span><span>Penfield, NY</span></span>
+<h2 id="reel-h" class="hm-title hs-reel-h">Arrive incognito.<br><em>Leave unforgettable.</em></h2>
+<p class="hs-reel-p">Every tux is cut, fitted and finished by hand, so the only thing anyone notices is you.</p>
+</div>
+<div class="hs-reel-stage">
+<video autoplay muted loop playsinline preload="metadata" poster="../../mannequin/jacket-kodak.jpg" aria-label="A tuxedo jacket being stitched together on a mannequin">
+<source src="../../mannequin/jacket-kodak.mp4" type="video/mp4">
+</video>
+<button type="button" class="hs-reel-play" aria-label="Pause or play the video" onClick="{{toggleReel}}">❚❚ Pause</button>
+</div>
+</section>
 
 <section id="shop" aria-labelledby="shop-h" class="hs-welcome" style="padding:0;">
 <h1 id="shop-h" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;">Incognito Menswear &amp; Tux Shop: shop online in four departments</h1>
@@ -298,6 +332,28 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
 class Component extends DCLogic {
+  componentDidMount() {
+    // Hold the reel still for anyone who has asked for less motion.
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const v = document.querySelector('.hs-reel video');
+      if (v) { v.removeAttribute('autoplay'); v.pause(); }
+    }
+    this.syncReel();
+  }
+  // The button follows the video itself, so a re-render never puts the two out of step.
+  syncReel() {
+    const v = document.querySelector('.hs-reel video');
+    const btn = document.querySelector('.hs-reel-play');
+    if (!v || !btn) return;
+    const paint = () => { btn.textContent = v.paused ? '▶ Play' : '❚❚ Pause'; btn.setAttribute('aria-pressed', v.paused ? 'true' : 'false'); };
+    if (!v.dataset.synced) { v.dataset.synced = '1'; v.addEventListener('play', paint); v.addEventListener('pause', paint); }
+    paint();
+  }
+  toggleReel(e) {
+    const v = e.currentTarget.closest('.hs-reel-stage').querySelector('video');
+    if (!v) return;
+    if (v.paused) v.play(); else v.pause();
+  }
   renderVals() {
     // Opening hours, Sunday first. Hours are the shop's, in Penfield time.
     const HOURS = [[12, 17], [12, 19], null, [12, 19], [12, 19], [10, 17], [10, 17]];
@@ -408,7 +464,7 @@ class Component extends DCLogic {
       { n: 'v', name: 'Proms', text: 'Crew sign-ups, group measuring and pickups the week of the dance.' },
       { n: 'vi', name: 'Private shopping', text: 'An hour with one of us and the whole store to yourself.' }
     ];
-    return { open: open, hours: hours, depts: depts, services: services, hero: fig('arlan-tux-dinner-jacket-0'), display: display, winL: fig(display.left), winR: fig(display.right),
+    return { toggleReel: (e) => this.toggleReel(e), open: open, hours: hours, depts: depts, services: services, hero: fig('arlan-tux-dinner-jacket-0'), display: display, winL: fig(display.left), winR: fig(display.right),
       sign: { open: isOpen ? 'Open' : 'Closed', color: isOpen ? '#2F6B45' : '#A33A2F', season: display.name } };
   }
 }
