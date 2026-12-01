@@ -73,6 +73,19 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 @media (max-width:820px){.hm-split{grid-template-columns:1fr}.hm-half{min-height:0;padding:40px 22px}.hm-half + .hm-half{border-left:0;border-top:1px solid var(--line)}.hm-wrap{padding-left:20px;padding-right:20px}.hm-nav-links{display:none !important}.hm-hero-fig{display:none}
   .hm-storefront{margin-bottom:-40px}}
 @media (prefers-reduced-motion:reduce){.hm-storefront{transition:none}}
+/* The visit band shows the shop photo; the drawn shopfront, with its seasonal windows, heads the
+   store row beside the hours and the map. */
+.hs-visit-band{position:relative}
+.hs-visit-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 45%;display:block}
+.hs-visit-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,241,234,.97) 0%,rgba(244,241,234,.92) 34%,rgba(244,241,234,.55) 52%,rgba(244,241,234,0) 72%)}
+.hs-visit-band > .hs-visit{position:relative;grid-template-columns:minmax(0,640px);min-height:600px;padding-top:72px;padding-bottom:40px}
+.hs-shopbox{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:420px;padding:24px 20px 0;box-sizing:border-box;border:1px solid var(--line);background:linear-gradient(180deg,#F4F1EA 0%,#ECE5D8 100%);overflow:hidden}
+.hs-shopbox::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:#2B2F33;border-top:3px solid #9AA0A4}
+.hs-shopbox .hm-storefront{position:relative;right:auto;bottom:auto;width:min(100%,330px);margin:0 0 11px;transform:none}
+@media (max-width:1080px){.hs-shopbox{grid-column:1 / -1}}
+@media (max-width:900px){.hs-visit-band > .hs-visit{min-height:0;padding-top:300px}.hs-visit-photo{height:340px;object-position:60% 45%}.hs-visit-shade{background:linear-gradient(180deg,rgba(244,241,234,0) 0,rgba(244,241,234,0) 200px,rgba(244,241,234,1) 340px)}}
+@media (max-width:640px){.hs-shopbox{min-height:0}.hs-shopbox .hm-storefront{width:min(100%,300px)}}
+
 @media (max-width:560px){.hm-depts{grid-template-columns:1fr}.hm-svc{grid-template-columns:1fr}.hm-svc > div:nth-child(even){padding-left:0;border-left:0}.hm-h1{font-size:40px !important}.hm-h1 br{display:none}}
 @media (prefers-reduced-motion:reduce){.hm-fig,.hm-frame{transition:none}}
 /* Stacked layout: the online welcome and its four departments first, then a full-width visit band
@@ -195,6 +208,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 </section>
 
 <section id="visit" aria-labelledby="visit-h" class="hs-visit-band">
+<img src="../art/store-racks.webp" alt="Inside the shop: two long racks of suit jackets in every colour above an old wood floor" class="hs-visit-photo">
+<span class="hs-visit-shade" aria-hidden="true"></span>
 <div class="hm-wrap hs-visit">
 <div class="hs-visit-text">
 <span style="display:flex; gap:18px; font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);"><span>In person</span><span style="color:var(--gold);">1823 Penfield Rd</span></span>
@@ -203,11 +218,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <span style="display:inline-flex; align-self:flex-start; align-items:center; gap:10px; padding:8px 14px; border:1px solid var(--line); background:#FBF9F4; font-size:14px;"><span aria-hidden="true" style="width:8px; height:8px; border-radius:50%; background:{{open.dot}};"></span>{{open.text}}</span>
 <span style="display:flex; flex-wrap:wrap; gap:12px; margin-top:8px;"><a href="Book.dc.html" class="hb">Book a visit</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Incognito%20Menswear%2C%201823%20Penfield%20Rd%2C%20Penfield%2C%20NY%2014526" target="_blank" rel="noopener" class="hb-line">Get directions</a></span>
 </div>
-<span class="hm-storefront" role="img" aria-label="The Incognito shopfront on Penfield Road, a two-storey clapboard building with the Incognito sign over the door and a suit on display in each window, dressed for {{display.name}}">
-<span class="hm-win hm-win-l" aria-hidden="true"><span class="hm-sign hm-sign-l" style="color:{{sign.color}};">{{sign.open}}</span><span class="hm-look"><svg viewBox="{{winL.vb}}" preserveAspectRatio="xMidYMax meet"><image href="{{winL.render}}" x="{{winL.rx}}" y="{{winL.ry}}" width="{{winL.rw}}" height="{{winL.rh}}"></image><image href="{{winL.cut}}" x="0" y="0" width="{{winL.w}}" height="{{winL.h}}" mask="url(#hm-fade)"></image></svg></span></span>
-<span class="hm-win hm-win-r" aria-hidden="true"><span class="hm-sign hm-sign-r">{{sign.season}}</span><span class="hm-look"><svg viewBox="{{winR.vb}}" preserveAspectRatio="xMidYMax meet"><image href="{{winR.render}}" x="{{winR.rx}}" y="{{winR.ry}}" width="{{winR.rw}}" height="{{winR.rh}}"></image><image href="{{winR.cut}}" x="0" y="0" width="{{winR.w}}" height="{{winR.h}}" mask="url(#hm-fade)"></image></svg></span></span>
-<img src="../art/storefront.webp" width="454" height="590" alt="">
-</span>
+
 </div>
 </section>
 
@@ -232,7 +243,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <div class="hm-wrap" style="display:flex; flex-direction:column; gap:64px;">
 
 <div class="hs-info">
-<img src="../art/store-racks.webp" alt="Inside the shop: two long racks of suit jackets in every colour above an old wood floor" loading="lazy" class="hs-racks">
+<div class="hs-shopbox">
+<span class="hm-storefront" role="img" aria-label="The Incognito shopfront on Penfield Road, a two-storey clapboard building with the Incognito sign over the door and a suit on display in each window, dressed for {{display.name}}">
+<span class="hm-win hm-win-l" aria-hidden="true"><span class="hm-sign hm-sign-l" style="color:{{sign.color}};">{{sign.open}}</span><span class="hm-look"><svg viewBox="{{winL.vb}}" preserveAspectRatio="xMidYMax meet"><image href="{{winL.render}}" x="{{winL.rx}}" y="{{winL.ry}}" width="{{winL.rw}}" height="{{winL.rh}}"></image><image href="{{winL.cut}}" x="0" y="0" width="{{winL.w}}" height="{{winL.h}}" mask="url(#hm-fade)"></image></svg></span></span>
+<span class="hm-win hm-win-r" aria-hidden="true"><span class="hm-sign hm-sign-r">{{sign.season}}</span><span class="hm-look"><svg viewBox="{{winR.vb}}" preserveAspectRatio="xMidYMax meet"><image href="{{winR.render}}" x="{{winR.rx}}" y="{{winR.ry}}" width="{{winR.rw}}" height="{{winR.rh}}"></image><image href="{{winR.cut}}" x="0" y="0" width="{{winR.w}}" height="{{winR.h}}" mask="url(#hm-fade)"></image></svg></span></span>
+<img src="../art/storefront.webp" width="454" height="590" alt="">
+</span>
+</div>
 <div style="border:1px solid var(--line); background:#FBF9F4; display:flex; flex-direction:column;">
 <div style="display:flex; justify-content:space-between; align-items:center; padding:16px 20px; border-bottom:1px solid var(--line);">
 <span style="font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);">Hours</span>
