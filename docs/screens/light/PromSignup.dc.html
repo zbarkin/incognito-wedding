@@ -37,6 +37,33 @@
 .mi-ride.is-on .mi-ride-off{color:#FE007B}
 .mi-rides-note{margin:0;font-size:14px;line-height:1.5;color:#675948}
 @media (max-width:700px){.mi-rides-list{grid-template-columns:repeat(3,minmax(0,1fr))}.mi-ticket-stub{flex-basis:78px}.mi-ticket-off{font-size:24px}}
+/* Crew badges, the prom map (lavender land and pink roads, like a retro city map) and the crew code. */
+.mi-logo{display:block;width:100%;height:100%}
+.mi-ticket-crew{display:flex;align-items:center;gap:10px}
+.mi-ticket-logo{flex:0 0 auto;width:34px;height:34px;color:#E7388A}
+.mi-logos{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.mi-logo-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;background:#120C22;border:1px solid #DBD1BC;color:#8477AA;cursor:pointer;font:600 11px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.mi-logo-btn svg{width:40px;height:40px}
+.mi-logo-btn:hover{color:#A058FF;border-color:#8A7DAE}
+.mi-logo-btn.is-on{color:#FE007B;border:2px solid #FF4FA3;box-shadow:0 0 14px rgba(255,79,163,.45);text-shadow:0 0 8px rgba(255,79,163,.6)}
+.mi-logo-btn.is-on svg{filter:drop-shadow(0 0 4px rgba(255,79,163,.8))}
+.mi-map{margin:0;display:flex;flex-direction:column;border:2px solid #FF4FA3;box-shadow:0 0 18px rgba(255,79,163,.3)}
+.mi-map-frame{position:relative;height:260px;overflow:hidden;background:#E7C6F2}
+.mi-map-frame iframe{display:block;width:100%;height:100%;border:0;filter:grayscale(1) sepia(1) saturate(4) hue-rotate(250deg) brightness(.9) contrast(1.05)}
+.mi-map-tint{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,111,181,.28),rgba(155,92,255,.18) 60%,rgba(255,194,51,.12));mix-blend-mode:soft-light}
+.mi-map-title{position:absolute;left:16px;bottom:14px;max-width:70%;pointer-events:none;font-family:cesso,Plaster,Jost,sans-serif;font-size:30px;line-height:1;color:#F60089;text-shadow:0 0 8px rgba(255,79,163,.9),0 0 22px rgba(155,92,255,.7),0 2px 0 #7A2A8F}
+.mi-map-stamp{position:absolute;right:12px;top:12px;pointer-events:none;padding:6px 10px;background:#F5F0E4;color:#118F91;font:600 11px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;border:1px solid #2DE2E6}
+.mi-map-cap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 14px;background:#120C22;font-size:14px;color:#F3ECDD}
+.mi-map-cap b{display:block;margin-bottom:2px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#FE007B}
+.mi-map-cap a{color:#118F91;font-weight:600}
+.mi-code{flex:1 1 100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 16px;padding:16px 18px;border:2px dashed #2DE2E6;background:#120C22}
+.mi-code-k{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#118F91}
+.mi-code-v{grid-column:1;font:700 32px/1 Jost,sans-serif;letter-spacing:.12em;color:#A058FF;text-shadow:0 0 10px rgba(45,226,230,.6)}
+.mi-code-hint{grid-column:1 / -1;font-size:14px;line-height:1.5;color:#675948}
+.mi-code-hint a{color:#FE007B}
+.mi-code-copy{grid-column:2;grid-row:1 / span 2;height:44px;padding:0 16px;background:transparent;border:1px solid #2DE2E6;color:#A058FF;font:600 14px Jost,sans-serif;cursor:pointer}
+.mi-code-copy:hover{background:#2DE2E6;color:#0E0A1A}
+@media (max-width:700px){.mi-logos{grid-template-columns:repeat(3,minmax(0,1fr))}.mi-map-frame{height:220px}.mi-map-title{font-size:24px}.mi-code{grid-template-columns:1fr}.mi-code-copy{grid-column:1;grid-row:auto}}
 /* Miami: the photos Incognito is tagged in, rolling up a bar on the left like a strip of prints. */
 .mi-rail{flex:0 0 140px;position:sticky;top:24px;display:flex;flex-direction:column;gap:12px;height:min(760px,calc(100vh - 48px));min-width:0}
 .mi-rail-h{display:flex;flex-direction:column;gap:6px;margin:0;font:600 12px/1.2 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#118F91}
@@ -191,7 +218,7 @@
 <div class="mi-ticket">
 <div class="mi-ticket-main">
 <span class="mi-ticket-k">Valet · Prom 2027</span>
-<span class="mi-ticket-crew">{{crew}}</span>
+<span class="mi-ticket-crew"><span class="mi-ticket-logo"><svg viewBox="0 0 48 48" aria-hidden="true" class="mi-logo"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="{{logo.d1}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{logo.d2}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>{{crew}}</span>
 <span class="mi-ticket-line">Driver: <strong>{{f.name}}</strong> · {{dayLine}}</span>
 <span class="mi-ticket-line">Ride: <strong>{{ride.name}}</strong> · {{ride.seatsText}}</span>
 <span class="mi-ticket-line" style="display:flex; align-items:center; gap:10px;"><span aria-hidden="true" style="flex:0 0 auto; width:18px; height:18px; border-radius:50%; background:{{dress.hex}}; border:1px solid #E5DECF;"></span>Paint code: {{dress.name}}. We match the vest and tie.</span>
@@ -236,7 +263,24 @@
 <label for="p-phone" style="font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:{{t.cardMuted}};">Mobile</label>
 <input id="p-phone" type="tel" autocomplete="tel" value="{{f.phone}}" onChange="{{set.phone}}" style="box-sizing:border-box; width:100%; height:50px; padding:0 14px; background:{{t.field}}; border:1px solid {{t.fieldLine}}; border-radius:{{t.radius}}; color:{{t.cardText}}; font-family:{{t.body}}; font-size:17px;">
 </div>
+<sc-if value="{{is.miami}}" hint-placeholder-val="{{true}}">
+<div style="display:flex; flex-direction:column; gap:8px; grid-column:1 / -1;">
+<label for="p-venue" style="font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:{{t.cardMuted}};">Prom venue</label>
+<input id="p-venue" type="text" placeholder="Where’s prom? e.g. Woodcliff Hotel &amp; Spa, Fairport" value="{{f.venue}}" onChange="{{setVenue}}" style="box-sizing:border-box; width:100%; height:50px; padding:0 14px; background:{{t.field}}; border:1px solid {{t.fieldLine}}; border-radius:{{t.radius}}; color:{{t.cardText}}; font:400 17px {{t.body}}; color-scheme:{{t.scheme}};">
 </div>
+</sc-if>
+</div>
+<sc-if value="{{is.miami}}" hint-placeholder-val="{{true}}">
+<figure class="mi-map">
+<div class="mi-map-frame">
+<iframe src="{{mapSrc}}" title="{{mapTitle}}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+<span class="mi-map-tint" aria-hidden="true"></span>
+<span class="mi-map-title" aria-hidden="true">{{mapLabel}}</span>
+<span class="mi-map-stamp" aria-hidden="true">Prom night · {{mapDate}}</span>
+</div>
+<figcaption class="mi-map-cap"><span><b>Where the night ends</b> {{f.venue}}</span><a href="{{mapDir}}" target="_blank" rel="noopener">Directions</a></figcaption>
+</figure>
+</sc-if>
 
 <div style="display:flex; flex-direction:column; gap:10px;">
 <span style="font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:{{t.cardMuted}};">{{t.crewLabel}}</span>
@@ -245,6 +289,14 @@
 <button type="button" onClick="{{reroll}}" style="height:44px; padding:0 16px; background:transparent; color:{{t.cardText}}; border:1px solid {{t.fieldLine}}; border-radius:{{t.radius}}; font-family:{{t.body}}; font-weight:600; font-size:14px; cursor:pointer;">{{t.rerollLabel}}</button>
 </div>
 </div>
+<sc-if value="{{is.miami}}" hint-placeholder-val="{{true}}">
+<div style="display:flex; flex-direction:column; gap:10px;">
+<span id="p-logo" style="font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:{{t.cardMuted}};">Crew badge</span>
+<div class="mi-logos" role="radiogroup" aria-labelledby="p-logo">
+<sc-for list="{{logos}}" as="l" hint-placeholder-count="6"><button type="button" role="radio" class="{{l.cls}}" aria-checked="{{l.on}}" aria-label="{{l.name}}" onClick="{{l.pick}}"><svg viewBox="0 0 48 48" aria-hidden="true" class="mi-logo"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="{{l.d1}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{l.d2}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>{{l.name}}</span></button></sc-for>
+</div>
+</div>
+</sc-if>
 
 <div style="display:flex; flex-direction:column; gap:12px;">
 <span id="p-crew" style="font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:{{t.cardMuted}};">{{t.inviteLabel}}</span>
@@ -294,12 +346,20 @@
 <li style="display:flex; justify-content:space-between; gap:12px; font-size:15px; color:{{g.color}};"><span>{{g.mark}} {{g.label}}</span><span style="font-variant-numeric:tabular-nums;">+{{g.pts}}</span></li>
 </sc-for>
 </ul>
-<span style="font-size:14px; color:{{t.cardMuted}};">Hit 1,000 and the crew leader’s tux is on us. [OFFER TERMS SET BY THE SHOP]</span>
+<span style="font-size:14px; color:{{t.cardMuted}};">{{rewardLine}}</span>
 </div>
 
 <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; padding-top:22px; border-top:1px solid {{t.fieldLine}};">
 <span style="font-size:14px; color:{{t.cardMuted}};">Under 18? We’ll also ask for a parent’s number before your fitting.</span>
 <sc-if value="{{liveCta}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{startCrew}}" disabled="{{busy}}" style="height:54px; padding:0 28px; box-sizing:border-box; display:inline-flex; align-items:center; background:{{t.ctaBg}}; color:{{t.onAccent}}; border:0; cursor:pointer; box-shadow:{{t.ctaGlow}}; border-radius:{{t.radius}}; font-family:{{t.body}}; font-weight:700; font-size:14px; letter-spacing:.12em; text-transform:uppercase;">{{ctaLabel}}</button></sc-if><sc-if value="{{linkCta}}" hint-placeholder-val="{{true}}"><a href="{{t.styleHref}}" style="height:54px; padding:0 28px; box-sizing:border-box; display:inline-flex; align-items:center; background:{{t.ctaBg}}; color:{{t.onAccent}}; text-decoration:none; box-shadow:{{t.ctaGlow}}; border-radius:{{t.radius}}; font-family:{{t.body}}; font-weight:700; font-size:14px; letter-spacing:.12em; text-transform:uppercase;">{{t.cta}}</a></sc-if>
+<sc-if value="{{hasCode}}" hint-placeholder-val="{{false}}">
+<div class="mi-code" role="status">
+<span class="mi-code-k">Your crew code</span>
+<span class="mi-code-v">{{crewCode}}</span>
+<span class="mi-code-hint">Share it in the group chat. Riders enter it at <a href="{{joinHref}}">{{joinText}}</a> to take a seat. Each person can ride in one crew.</span>
+<button type="button" class="mi-code-copy" onClick="{{copyCode}}">{{copyLabel}}</button>
+</div>
+</sc-if>
 <sc-if value="{{hasCrewMsg}}" hint-placeholder-val="{{false}}"><p role="status" style="flex:1 1 100%; margin:0; padding:12px 14px; border-left:3px solid {{crewMsgColor}}; background:rgba(30,26,21,0.024); font-size:15px; line-height:1.5;">{{crewMsg}}</p></sc-if>
 </div>
 </section>
@@ -318,7 +378,7 @@
 class Component extends DCLogic {
   constructor(...args) {
     super(...args);
-    this.state = { name: 'Marcus', school: 'Penfield High School', date: '2027-05-15', phone: '(585) 555-0190', crewIdx: 0, members: ['Jayden', 'Tyler', 'Andre'], draft: '', dress: 'burgundy', lookOpen: -1, film: 0, feed: null, busy: false, crewMsg: '', crewOk: false, liveApi: false };
+    this.state = { name: 'Marcus', school: 'Penfield High School', date: '2027-05-15', phone: '(585) 555-0190', crewIdx: 0, members: ['Jayden', 'Tyler', 'Andre'], draft: '', dress: 'burgundy', lookOpen: -1, film: 0, feed: null, busy: false, crewMsg: '', crewOk: false, liveApi: false, logo: 'flamingo', venue: 'Woodcliff Hotel & Spa, Fairport, NY', made: null, copied: false };
   }
   componentDidMount() {
     // The Tagged bar: approved Instagram posts from the shop's server, once there are a few.
@@ -402,10 +462,21 @@ class Component extends DCLogic {
     const crew = this.themes().miami.crews[s.crewIdx % this.themes().miami.crews.length];
     this.setState({ busy: true, crewMsg: '' });
     fetch(location.origin + '/api/prom/crew', { method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ school: s.school, prom_date: s.date, crew_name: crew, dress: s.dress, leader: { first_name: s.name, phone: s.phone }, riders: s.members }) })
+      body: JSON.stringify({ school: s.school, prom_date: s.date, venue: s.venue, logo: s.logo, crew_name: crew, dress: s.dress, leader: { first_name: s.name, phone: s.phone }, riders: s.members }) })
       .then((r) => r.json())
-      .then((d) => this.setState({ busy: false, crewOk: !!d.ok, crewMsg: d.ok ? crew + ' is on the road with ' + (d.crew.size - 1) + ' rider' + (d.crew.size === 2 ? '' : 's') + ' invited. Each gets a private link to join.' : (d.message || 'That didn’t work. Please try again.') }))
+      .then((d) => this.setState({ busy: false, crewOk: !!d.ok, made: d.ok ? d.crew : null, crewMsg: d.ok ? crew + ' is on the road with ' + (d.crew.size - 1) + ' rider' + (d.crew.size === 2 ? '' : 's') + ' invited. Each gets a private link to join.' : (d.message || 'That didn’t work. Please try again.') }))
       .catch(() => this.setState({ busy: false, crewOk: false, crewMsg: 'We couldn’t reach the shop. Please try again, or call (585) 586-7846.' }));
+  }
+  // Crew badges, drawn as neon line art (two strokes each, inside a ring).
+  logos() {
+    return [
+      { id: 'flamingo', name: 'Flamingo', d1: 'M29 13c-3-3-8-1-7 3 1 3 5 4 5 8 0 4-4 6-8 6', d2: 'M15 31c3-5 12-5 15 0M24 31v9M24 36l4 3' },
+      { id: 'palm', name: 'Palm', d1: 'M23 41c0-8 1-14 4-20', d2: 'M27 21c-3-5-10-5-13-2M27 21c3-5 10-5 13-2M27 21c-1-5 0-9 4-11M27 21c-5 0-9 3-10 7' },
+      { id: 'sun', name: 'Sunset', d1: 'M12 27a12 12 0 0 1 24 0', d2: 'M9 31h30M13 35h22M17 39h14' },
+      { id: 'wave', name: 'Wave', d1: 'M8 22c4-5 8-5 12 0s8 5 12 0 8-5 10-2', d2: 'M8 30c4-5 8-5 12 0s8 5 12 0 8-5 10-2' },
+      { id: 'star', name: 'Star', d1: 'M24 10l4 8.6 9.4 1.3-6.8 6.6 1.6 9.3L24 31.4l-8.2 4.4 1.6-9.3-6.8-6.6 9.4-1.3z', d2: 'M24 22v0' },
+      { id: 'dice', name: 'Dice', d1: 'M14 14h20v20H14z', d2: 'M19 19h.01M29 19h.01M24 24h.01M19 29h.01M29 29h.01' }
+    ];
   }
   // The rides, by how many are in the car (driver included). DRAFT discounts: the shop sets the real ones.
   rides() {
@@ -452,6 +523,23 @@ class Component extends DCLogic {
       is: { kodak: key === 'kodak', birch: key === 'birch', park: key === 'park', miami: key === 'miami' },
       showBar: key !== 'miami',
       showIntro: key !== 'miami',
+      // The venue box updates as you type; the map waits until you pause, so it doesn't reload on every key.
+      setVenue: (e) => { const v = e.target.value; this.setState({ venue: v }); clearTimeout(this._mapT); this._mapT = setTimeout(() => this.setState({ mapVenue: v }), 700); },
+      // Miami crews share one discount, so the points reward is for the whole crew, not the leader.
+      rewardLine: key === 'miami' ? 'Hit 1,000 and the whole crew unlocks an extra reward. [OFFER TERMS SET BY THE SHOP]' : 'Hit 1,000 and the crew leader’s tux is on us. [OFFER TERMS SET BY THE SHOP]',
+      logos: this.logos().map((l) => ({ name: l.name, d1: l.d1, d2: l.d2, on: s.logo === l.id, cls: 'mi-logo-btn' + (s.logo === l.id ? ' is-on' : ''), pick: () => this.setState({ logo: l.id }) })),
+      logo: this.logos().find((l) => l.id === s.logo) || this.logos()[0],
+      mapSrc: 'https://maps.google.com/maps?q=' + encodeURIComponent((s.mapVenue !== undefined ? s.mapVenue : s.venue) || s.school || 'Penfield, NY') + '&z=13&output=embed',
+      mapDir: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent((s.mapVenue !== undefined ? s.mapVenue : s.venue) || s.school || 'Penfield, NY'),
+      mapTitle: 'Map: ' + ((s.mapVenue !== undefined ? s.mapVenue : s.venue) || s.school),
+      mapLabel: String((s.mapVenue !== undefined ? s.mapVenue : s.venue) || s.school || '').split(',')[0],
+      mapDate: (() => { const d = new Date(s.date + 'T12:00:00'); return isNaN(d) ? '' : (d.getMonth() + 1) + '.' + d.getDate() + '.' + String(d.getFullYear()).slice(-2); })(),
+      hasCode: !!(s.made && s.made.code),
+      crewCode: s.made ? s.made.code : '',
+      joinHref: s.made ? 'PromJoin.dc.html?code=' + encodeURIComponent(s.made.code) : 'PromJoin.dc.html',
+      joinText: 'incognitomenswear.com/crew',
+      copyLabel: s.copied ? 'Copied' : 'Copy code',
+      copyCode: () => { try { navigator.clipboard.writeText(s.made.code); } catch (e) {} this.setState({ copied: true }); },
       ...(() => {
         const R = this.rides();
         const size = 1 + s.members.length;

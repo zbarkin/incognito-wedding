@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Join your crew · Prom 2027 · Incognito</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://use.typekit.net/euq1ofl.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&amp;family=Plaster&amp;display=swap">
+<style>
+/* Join a prom crew with its code, in the Miami nights look. */
+body{margin:0;background:#0E0A1A}
+.pj{min-height:100vh;background:#0E0A1A;color:#F7F1FF;font-family:Jost,sans-serif;color-scheme:dark}
+.pj a{color:#2DE2E6}
+.pj-bar{border-bottom:3px solid #FF4FA3;background:#0B0816}
+.pj-bar-in{max-width:1080px;margin:0 auto;box-sizing:border-box;padding:16px 24px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 24px}
+.pj-mark{font:600 26px Jost,sans-serif;letter-spacing:.34em;color:#FFE9F5;text-shadow:0 0 6px #FF4FA3,0 0 18px rgba(255,79,163,.6);text-decoration:none}
+.pj-mark small{margin-left:12px;font-size:12px;letter-spacing:.24em;color:#2DE2E6;text-shadow:none}
+.pj-main{max-width:1080px;margin:0 auto;box-sizing:border-box;padding:48px 24px 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.pj-k{font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:#2DE2E6}
+.pj-h1{margin:12px 0 14px;font-family:cesso,Plaster,Jost,sans-serif;font-weight:400;font-size:clamp(40px,6vw,62px);line-height:1;color:#FF6FB5;text-shadow:0 0 8px rgba(255,79,163,.85),0 0 26px rgba(155,92,255,.55)}
+.pj-lede{margin:0;font-size:18px;line-height:1.55;color:#B7A9D6}
+.pj-codeform{display:flex;gap:8px;margin-top:28px}
+.pj-code{flex:1 1 auto;min-width:0;box-sizing:border-box;height:58px;padding:0 16px;background:#1E1634;border:2px solid #2DE2E6;color:#F7F1FF;font:700 24px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.pj-code::placeholder{color:#5E5180;letter-spacing:.1em}
+.pj-btn{height:58px;padding:0 22px;border:0;cursor:pointer;background:linear-gradient(90deg,#FF4FA3 0%,#B455F5 34%,#FF7A3D 68%,#FFC233 100%);color:#14081F;font:700 14px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 18px rgba(255,79,163,.45)}
+.pj-btn[disabled]{opacity:.55;cursor:default}
+.pj-line{height:58px;padding:0 20px;background:transparent;border:1px solid #2DE2E6;color:#F7F1FF;font:600 14px Jost,sans-serif;cursor:pointer}
+.pj-err{margin:14px 0 0;padding:12px 14px;border-left:3px solid #FF4FA3;background:rgba(255,79,163,.08);font-size:15px;line-height:1.5}
+.pj-ok{margin:14px 0 0;padding:12px 14px;border-left:3px solid #2DE2E6;background:rgba(45,226,230,.08);font-size:15px;line-height:1.5}
+.pj-card{display:flex;flex-direction:column;gap:22px;padding:30px;background:#161026;border:1px solid #2A2145}
+.pj-ticket{display:flex;background:#FFF6FB;color:#1E1630}
+.pj-ticket-main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:7px;padding:18px 20px;border-right:2px dashed #E8418F}
+.pj-ticket-k{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#C2257A}
+.pj-ticket-crew{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:600;line-height:1.1}
+.pj-ticket-crew svg{flex:0 0 auto;width:34px;height:34px;color:#E8418F}
+.pj-ticket-line{font-size:14px;line-height:1.4}
+.pj-stub{flex:0 0 96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:linear-gradient(180deg,#FFC233,#FF7A3D 55%,#FF4FA3)}
+.pj-stub b{font-size:30px;line-height:1}
+.pj-stub span{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.pj-riders{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.pj-riders li{display:inline-flex;align-items:center;height:36px;padding:0 12px;border:2px solid #2DE2E6;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.pj-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pj-field{display:flex;flex-direction:column;gap:8px}
+.pj-label{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#B7A9D6}
+.pj-input{box-sizing:border-box;width:100%;height:50px;padding:0 14px;background:#1E1634;border:1px solid #3E3166;color:#F7F1FF;font:400 17px Jost,sans-serif}
+.pj-input:focus,.pj-code:focus{outline:none;border-color:#FF4FA3;box-shadow:0 0 0 3px rgba(255,79,163,.25)}
+.pj-note{margin:0;font-size:14px;line-height:1.5;color:#B7A9D6}
+.pj-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:280px;border:2px dashed #3E3166;color:#8A7DAE;text-align:center;padding:24px}
+.pj-empty b{font-size:13px;letter-spacing:.3em;color:#FF6FB5}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:860px){.pj-main{grid-template-columns:1fr;padding-top:32px}.pj-fields{grid-template-columns:1fr}.pj-codeform{flex-wrap:wrap}.pj-codeform .pj-btn,.pj-codeform .pj-line{flex:1 1 100%}}
+</style>
+</helmet>
+<div class="pj">
+<header class="pj-bar"><div class="pj-bar-in"><a class="pj-mark" href="PromBirchMiami.dc.html">INCOGNITO<small>PROM 2027</small></a><span style="font-size:15px; color:#B7A9D6;">Questions? <a href="tel:+15855867846" style="font-weight:600;">(585) 586-7846</a></span></div></header>
+<main class="pj-main">
+<section aria-labelledby="pj-h">
+<span class="pj-k">Prom 2027 · Miami nights</span>
+<h1 id="pj-h" class="pj-h1">Get in the car.</h1>
+<p class="pj-lede">Your driver sent you a crew code. Enter it to see the crew, then take your seat. You can ride with one crew per prom.</p>
+<div class="pj-codeform">
+<label for="pj-code" class="sr">Crew code</label>
+<input id="pj-code" class="pj-code" type="text" autocomplete="off" spellcheck="false" placeholder="FLMG-4827" value="{{code}}" onChange="{{setCode}}">
+<button type="button" class="pj-line" disabled="{{busy}}" onClick="{{lookUp}}">Find my crew</button>
+</div>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><p class="pj-err" role="alert">{{err}}</p></sc-if>
+<p class="pj-note" style="margin-top:20px;">No code? <a href="PromBirchMiami.dc.html">Start your own crew</a>.</p>
+</section>
+
+<section class="pj-card" aria-label="Your crew">
+<sc-if value="{{noCrew}}" hint-placeholder-val="{{false}}"><div class="pj-empty"><b>NO CREW YET</b><span>Enter a crew code to see who’s riding.</span></div></sc-if>
+<sc-if value="{{hasCrew}}" hint-placeholder-val="{{true}}">
+<div class="pj-ticket">
+<div class="pj-ticket-main">
+<span class="pj-ticket-k">Valet · {{c.code}}</span>
+<span class="pj-ticket-crew"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="{{logo.d1}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{logo.d2}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{c.crew}}</span>
+<span class="pj-ticket-line">Driver: <strong>{{c.driver}}</strong> · {{c.school}}</span>
+<span class="pj-ticket-line">{{whenWhere}}</span>
+<span class="pj-ticket-line">Ride: <strong>{{ride.name}}</strong> · {{ride.size}} in the car</span>
+</div>
+<div class="pj-stub" aria-label="{{ride.offLabel}}"><span>Crew</span><b>{{ride.off}}</b><span>off</span></div>
+</div>
+<div style="display:flex; flex-direction:column; gap:10px;">
+<span class="pj-label">Riding already</span>
+<ul class="pj-riders"><sc-for list="{{riders}}" as="r" hint-placeholder-count="3"><li>{{r.name}}</li></sc-for></ul>
+<span class="pj-note">{{ride.nextText}}</span>
+</div>
+<sc-if value="{{canJoin}}" hint-placeholder-val="{{true}}">
+<div style="display:flex; flex-direction:column; gap:16px;">
+<div class="pj-fields">
+<div class="pj-field"><label for="pj-name" class="pj-label">First name</label><input id="pj-name" class="pj-input" type="text" autocomplete="given-name" value="{{f.name}}" onChange="{{setName}}"></div>
+<div class="pj-field"><label for="pj-phone" class="pj-label">Mobile</label><input id="pj-phone" class="pj-input" type="tel" autocomplete="tel" value="{{f.phone}}" onChange="{{setPhone}}"></div>
+</div>
+<button type="button" class="pj-btn" disabled="{{busy}}" onClick="{{join}}">{{joinLabel}}</button>
+<p class="pj-note">Only your first name shows to the crew. We’ll text you your fitting details.</p>
+</div>
+</sc-if>
+<sc-if value="{{joined}}" hint-placeholder-val="{{false}}"><p class="pj-ok" role="status">{{okText}}</p></sc-if>
+</sc-if>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    let code = '';
+    try { code = (new URLSearchParams(location.search).get('code') || '').toUpperCase(); } catch (e) {}
+    this.state = { code: code, crew: null, err: '', busy: false, joined: false, f: { name: '', phone: '' } };
+  }
+  base() {
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port;
+    return local || /\.vercel\.app$/.test(location.hostname) ? location.origin + '/api/prom' : '';
+  }
+  componentDidMount() { if (this.state.code) this.find(); }
+  find() {
+    const code = String(this.state.code).trim().toUpperCase();
+    if (!code) { this.setState({ err: 'Enter the crew code your driver sent you.' }); return; }
+    if (!this.base()) { this.setState({ err: 'Joining runs on the shop’s server. Open this page on the test site.' }); return; }
+    this.setState({ busy: true, err: '', joined: false });
+    fetch(this.base() + '/crew?code=' + encodeURIComponent(code)).then((r) => r.json())
+      .then((d) => this.setState({ busy: false, crew: d.ok ? d.crew : null, err: d.ok ? '' : (d.message || 'We can’t find that crew.') }))
+      .catch(() => this.setState({ busy: false, err: 'We couldn’t reach the shop. Please try again.' }));
+  }
+  join() {
+    const s = this.state;
+    if (s.busy || !s.crew) return;
+    if (!String(s.f.name).trim() || String(s.f.phone).replace(/\D/g, '').length < 10) { this.setState({ err: 'Add your first name and mobile.' }); return; }
+    this.setState({ busy: true, err: '' });
+    fetch(this.base() + '/join', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ crew_code: s.crew.code, first_name: s.f.name, phone: s.f.phone }) })
+      .then((r) => r.json())
+      .then((d) => {
+        if (!d.ok) { this.setState({ busy: false, err: d.message || 'That didn’t work.' }); return; }
+        const riders = (d.crew.members || []).filter((m) => m.joined).map((m) => m.name);
+        this.setState({ busy: false, joined: true, crew: Object.assign({}, s.crew, { size: d.crew.size, riding: d.crew.riding, riders: riders }) });
+      })
+      .catch(() => this.setState({ busy: false, err: 'We couldn’t reach the shop. Please try again.' }));
+  }
+  renderVals() {
+    const s = this.state;
+    const c = s.crew || {};
+    const LOGOS = {
+      flamingo: ['M29 13c-3-3-8-1-7 3 1 3 5 4 5 8 0 4-4 6-8 6', 'M15 31c3-5 12-5 15 0M24 31v9M24 36l4 3'],
+      palm: ['M23 41c0-8 1-14 4-20', 'M27 21c-3-5-10-5-13-2M27 21c3-5 10-5 13-2M27 21c-1-5 0-9 4-11M27 21c-5 0-9 3-10 7'],
+      sun: ['M12 27a12 12 0 0 1 24 0', 'M9 31h30M13 35h22M17 39h14'],
+      wave: ['M8 22c4-5 8-5 12 0s8 5 12 0 8-5 10-2', 'M8 30c4-5 8-5 12 0s8 5 12 0 8-5 10-2'],
+      star: ['M24 10l4 8.6 9.4 1.3-6.8 6.6 1.6 9.3L24 31.4l-8.2 4.4 1.6-9.3-6.8-6.6 9.4-1.3z', 'M24 22v0'],
+      dice: ['M14 14h20v20H14z', 'M19 19h.01M29 19h.01M24 24h.01M19 29h.01M29 29h.01']
+    };
+    const lg = LOGOS[c.logo] || LOGOS.flamingo;
+    // Same rides and DRAFT discounts as the sign-up page.
+    const R = [['The Bug', 1, 2, 0], ['Roadster', 3, 4, 5], ['Luxury SUV', 5, 6, 10], ['Limo', 7, 9, 15], ['Stretch Limo', 10, 13, 20], ['Party Bus', 14, 99, 25]];
+    const size = c.size || 1;
+    const i = Math.max(0, R.findIndex((r) => size >= r[1] && size <= r[2]));
+    const cur = R[i], nxt = R[i + 1];
+    const d = c.prom_date ? new Date(String(c.prom_date).slice(0, 10) + 'T12:00:00') : null;
+    const when = d && !isNaN(d) ? d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : '';
+    return {
+      code: s.code,
+      setCode: (e) => this.setState({ code: e.target.value.toUpperCase() }),
+      lookUp: (e) => { if (e && e.preventDefault) e.preventDefault(); this.find(); },
+      busy: s.busy,
+      hasErr: !!s.err, err: s.err,
+      hasCrew: !!s.crew, noCrew: !s.crew,
+      c: c,
+      logo: { d1: lg[0], d2: lg[1] },
+      whenWhere: [when, c.venue].filter(Boolean).join(' · ') || 'Prom 2027',
+      ride: { name: cur[0], size: size, off: cur[3] + '%', offLabel: 'Crew discount: ' + cur[3] + ' percent off for everyone in the crew',
+        nextText: nxt ? (nxt[1] - size) + ' more to upgrade to the ' + nxt[0] + ' (' + nxt[3] + '% off for everyone).' : 'Top of the line: everyone gets ' + cur[3] + '% off.' },
+      riders: (c.riders || []).map((n) => ({ name: n })),
+      canJoin: !!s.crew && !s.joined,
+      joined: s.joined,
+      f: s.f,
+      setName: (e) => this.setState({ f: Object.assign({}, this.state.f, { name: e.target.value }) }),
+      setPhone: (e) => this.setState({ f: Object.assign({}, this.state.f, { phone: e.target.value }) }),
+      join: (e) => { if (e && e.preventDefault) e.preventDefault(); this.join(); },
+      joinLabel: s.busy ? 'Joining…' : 'Take my seat',
+      okText: 'You’re in ' + (c.crew || 'the crew') + '. ' + size + ' in the car now: the ' + cur[0] + ', ' + cur[3] + '% off for everyone.'
+    };
+  }
+}
+</script>
+</body>
+</html>

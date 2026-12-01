@@ -249,6 +249,39 @@ await test('two links opened at once for the same person still give one seat', a
   assert([x.status, y.status].sort().join() === '200,409', x.status + ' ' + y.status);
 });
 
+console.log('Prom crew codes');
+
+let neon;
+await test('a new crew gets a shareable code from its name, plus its logo and venue', async () => {
+  const r = await call('POST', '/api/prom/crew', { school: 'Brighton High School', prom_date: '2027-05-22', venue: 'Oak Hill Country Club', crew_name: 'Crew Neon Palm', logo: 'palm', leader: { first_name: 'Rico', phone: '585-555-0161' }, riders: ['Leo'] });
+  assert(r.status === 200, JSON.stringify(r.body));
+  neon = r.body.crew;
+  assert(/^NNPL-\d{4}$/.test(neon.code), 'code ' + neon.code);
+  assert(neon.logo === 'palm' && neon.venue === 'Oak Hill Country Club');
+});
+
+await test('the code shows the crew before joining, with first names only', async () => {
+  const r = await call('GET', '/api/prom/crew?code=' + neon.code.toLowerCase());
+  assert(r.status === 200 && r.body.crew.crew === 'Crew Neon Palm' && r.body.crew.driver === 'Rico', JSON.stringify(r.body));
+  assert(!JSON.stringify(r.body).includes('555'), 'phone numbers in the preview');
+  assert((await call('GET', '/api/prom/crew?code=NOPE-0000')).status === 404);
+});
+
+await test('joining with the code takes the seat the driver listed, or adds one', async () => {
+  const a = await call('POST', '/api/prom/join', { crew_code: neon.code, first_name: 'Leo', phone: '585-555-0162' });
+  assert(a.status === 200 && a.body.crew.size === 2 && a.body.crew.riding === 2, JSON.stringify(a.body));
+  const b = await call('POST', '/api/prom/join', { crew_code: neon.code, first_name: 'Max', phone: '585-555-0163' });
+  assert(b.status === 200 && b.body.crew.size === 3 && b.body.crew.riding === 3, JSON.stringify(b.body));
+  const again = await call('POST', '/api/prom/join', { crew_code: neon.code, first_name: 'Max', phone: '5855550163' });
+  assert(again.status === 200 && again.body.crew.size === 3, 'joining twice added a seat');
+});
+
+await test('the one-crew rule holds for codes too', async () => {
+  const other = await call('POST', '/api/prom/crew', { school: 'Brighton High School', prom_date: '2027-05-22', crew_name: 'Crew Vice', leader: { first_name: 'Tess', phone: '585-555-0164' } });
+  const r = await call('POST', '/api/prom/join', { crew_code: other.body.crew.code, first_name: 'Max', phone: '585-555-0163' });
+  assert(r.status === 409 && r.body.code === 'already_in_crew' && /Crew Neon Palm/.test(r.body.message), JSON.stringify(r.body));
+});
+
 await test('the sync can\'t be triggered from outside without the secret', async () => {
   const strict = await apiFromEnv({ ...process.env, LOCAL_DB_DIR: 'memory', CRON_SECRET: 's3cret' });
   const r1 = await strict(new Request('https://shop.example/api/sync/run'));
