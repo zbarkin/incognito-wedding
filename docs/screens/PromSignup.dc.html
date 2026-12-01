@@ -37,6 +37,31 @@
 .mi-ride.is-on .mi-ride-off{color:#FF6FB5}
 .mi-rides-note{margin:0;font-size:14px;line-height:1.5;color:#B7A9D6}
 @media (max-width:700px){.mi-rides-list{grid-template-columns:repeat(3,minmax(0,1fr))}.mi-ticket-stub{flex-basis:78px}.mi-ticket-off{font-size:24px}}
+/* Start or join. */
+.mi-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mi-choice-btn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 18px;background:#120C22;border:1px solid #3E3166;color:#B7A9D6;text-align:left;cursor:pointer;font:400 14px/1.4 Jost,sans-serif}
+.mi-choice-btn b{font-size:17px;font-weight:600;color:#F7F1FF}
+.mi-choice-btn:hover{border-color:#8A7DAE}
+.mi-choice-btn.is-on{border:2px solid #FF4FA3;background:#1A1232;box-shadow:0 0 16px rgba(255,79,163,.35)}
+.mi-choice-btn.is-on b{color:#FF6FB5}
+.mi-join,.mi-mine{display:flex;flex-direction:column;gap:14px}
+.mi-k{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#B7A9D6}
+.mi-join-row{display:flex;gap:8px}
+.mi-code-in{flex:1 1 auto;min-width:0;box-sizing:border-box;height:56px;padding:0 16px;background:#1E1634;border:2px solid #2DE2E6;color:#F7F1FF;font:700 22px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.mi-code-in::placeholder{color:#5E5180}
+.mi-join-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mi-field{display:flex;flex-direction:column;gap:8px}
+.mi-input{box-sizing:border-box;width:100%;height:50px;padding:0 14px;background:#1E1634;border:1px solid #3E3166;color:#F7F1FF;font:400 17px Jost,sans-serif}
+.mi-input:focus,.mi-code-in:focus{outline:none;border-color:#FF4FA3;box-shadow:0 0 0 3px rgba(255,79,163,.25)}
+.mi-go{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;height:54px;padding:0 26px;border:0;cursor:pointer;text-decoration:none;background:linear-gradient(90deg,#FF4FA3 0%,#B455F5 34%,#FF7A3D 68%,#FFC233 100%);color:#14081F;font:700 14px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 18px rgba(255,79,163,.45)}
+.mi-go[disabled]{opacity:.55;cursor:default}
+.mi-line{height:56px;padding:0 20px;background:transparent;border:1px solid #2DE2E6;color:#F7F1FF;font:600 14px Jost,sans-serif;cursor:pointer}
+.mi-mine-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.mi-mine-acts .mi-line{height:54px}
+.mi-link{background:none;border:0;padding:0 6px;color:#B7A9D6;font:400 14px Jost,sans-serif;text-decoration:underline;cursor:pointer}
+.mi-note{font-size:14px;color:#B7A9D6}
+.mi-err{margin:0;padding:12px 14px;border-left:3px solid #FF4FA3;background:rgba(255,79,163,.08);font-size:15px;line-height:1.5}
+@media (max-width:700px){.mi-choice,.mi-join-fields{grid-template-columns:1fr}.mi-join-row{flex-wrap:wrap}.mi-join-row .mi-line{flex:1 1 100%}.mi-go{align-self:stretch}}
 /* The mission board. */
 .mi-mission{display:flex;flex-direction:column;gap:14px;padding:22px;background:#120C22;border:1px solid #3E3166}
 .mi-mission-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
@@ -235,12 +260,93 @@
 <h2 id="crew-title" style="margin:0; font-family:{{t.head}}; font-weight:{{t.headWeight}}; font-size:36px; line-height:1.05;">{{t.formTitle}}</h2>
 </div>
 
+<sc-if value="{{showChoice}}" hint-placeholder-val="{{true}}">
+<div class="mi-choice" role="tablist" aria-label="Start or join a crew">
+<button type="button" role="tab" class="{{choice.start.cls}}" aria-selected="{{choice.start.on}}" onClick="{{choice.start.pick}}"><b>Start a crew</b><span>You’re driving. Name the crew, invite your riders.</span></button>
+<button type="button" role="tab" class="{{choice.join.cls}}" aria-selected="{{choice.join.on}}" onClick="{{choice.join.pick}}"><b>I have a crew code</b><span>Your driver sent you a code. Take your seat.</span></button>
+</div>
+</sc-if>
+
+<sc-if value="{{showJoin}}" hint-placeholder-val="{{false}}">
+<div class="mi-join">
+<label for="mi-code-in" class="mi-k">Crew code</label>
+<div class="mi-join-row">
+<input id="mi-code-in" class="mi-code-in" type="text" autocomplete="off" spellcheck="false" placeholder="FLMN-9252" value="{{join.code}}" onChange="{{join.setCode}}">
+<button type="button" class="mi-line" disabled="{{join.busy}}" onClick="{{join.find}}">Find my crew</button>
+</div>
+<sc-if value="{{join.hasCrew}}" hint-placeholder-val="{{false}}">
+<div class="mi-ticket">
+<div class="mi-ticket-main">
+<span class="mi-ticket-k">Valet · {{join.crew.code}}</span>
+<span class="mi-ticket-crew"><span class="mi-ticket-logo"><svg viewBox="0 0 48 48" aria-hidden="true" class="mi-logo"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="{{join.logo.d1}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{join.logo.d2}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>{{join.crew.crew}}</span>
+<span class="mi-ticket-line">Driver: <strong>{{join.crew.driver}}</strong> · {{join.crew.school}}</span>
+<span class="mi-ticket-line">{{join.when}}</span>
+<span class="mi-ticket-line">Riding: {{join.riders}}</span>
+</div>
+<div class="mi-ticket-stub"><span class="mi-ticket-stub-k">Crew</span><span class="mi-ticket-off">{{join.off}}</span><span class="mi-ticket-stub-k">off</span></div>
+</div>
+<div class="mi-join-fields">
+<div class="mi-field"><label for="mi-j-name" class="mi-k">First name</label><input id="mi-j-name" class="mi-input" type="text" autocomplete="given-name" value="{{join.name}}" onChange="{{join.setName}}"></div>
+<div class="mi-field"><label for="mi-j-phone" class="mi-k">Mobile</label><input id="mi-j-phone" class="mi-input" type="tel" autocomplete="tel" value="{{join.phone}}" onChange="{{join.setPhone}}"></div>
+</div>
+<button type="button" class="mi-go" disabled="{{join.busy}}" onClick="{{join.take}}">{{join.takeLabel}}</button>
+<span class="mi-note">Only your first name shows to the crew. You can ride with one crew per prom.</span>
+</sc-if>
+<sc-if value="{{join.hasErr}}" hint-placeholder-val="{{false}}"><p class="mi-err" role="alert">{{join.err}}</p></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{showMine}}" hint-placeholder-val="{{false}}">
+<div class="mi-mine">
+<div class="mi-ticket">
+<div class="mi-ticket-main">
+<span class="mi-ticket-k">Your crew · {{mine.code}}</span>
+<span class="mi-ticket-crew"><span class="mi-ticket-logo"><svg viewBox="0 0 48 48" aria-hidden="true" class="mi-logo"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="{{mine.d1}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{mine.d2}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>{{mine.crew}}</span>
+<span class="mi-ticket-line">{{mine.role}} · {{mine.school}}</span>
+<span class="mi-ticket-line">{{mine.when}}</span>
+<span class="mi-ticket-line">Ride: <strong>{{ride.name}}</strong> · {{ride.seatsText}} · {{mine.riding}}</span>
+</div>
+<div class="mi-ticket-stub"><span class="mi-ticket-stub-k">Crew</span><span class="mi-ticket-off">{{ride.off}}</span><span class="mi-ticket-stub-k">off</span></div>
+</div>
+<div class="mi-code" role="group" aria-label="Crew code">
+<span class="mi-code-k">Crew code to share</span>
+<span class="mi-code-v">{{mine.code}}</span>
+<span class="mi-code-hint">Riders enter it here under “I have a crew code”, or open <a href="{{mine.joinHref}}">this link</a> with it filled in.</span>
+<button type="button" class="mi-code-copy" onClick="{{mine.copy}}">{{mine.copyLabel}}</button>
+</div>
+<div class="mi-mine-acts"><a class="mi-go" href="{{t.gameHref}}">Play Suit Up</a><button type="button" class="mi-line" onClick="{{mine.refresh}}">Refresh points</button><button type="button" class="mi-link" onClick="{{mine.leave}}">Not you? Switch crew</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{showBoard}}" hint-placeholder-val="{{false}}">
+<section class="mi-rides" aria-labelledby="mi-rides-h2">
+<div class="mi-rides-head"><span id="mi-rides-h2" class="mi-rides-k">Your ride</span><span class="mi-rides-next" aria-live="polite">{{ride.nextText}}</span></div>
+<ol class="mi-rides-list">
+<sc-for list="{{rides}}" as="r" hint-placeholder-count="6">
+<li class="{{r.cls}}" aria-current="{{r.current}}">
+<svg class="mi-car" viewBox="0 0 120 44" aria-hidden="true"><path d="{{r.body}}" fill="currentColor"></path><circle cx="{{r.w1}}" cy="36" r="6" fill="#0E0A1A" stroke="currentColor" stroke-width="2.5"></circle><circle cx="{{r.w2}}" cy="36" r="6" fill="#0E0A1A" stroke="currentColor" stroke-width="2.5"></circle></svg>
+<span class="mi-ride-name">{{r.name}}</span><span class="mi-ride-seats">{{r.seats}}</span><span class="mi-ride-off">{{r.off}}</span>
+</li>
+</sc-for>
+</ol>
+</section>
+<section class="mi-mission" aria-labelledby="mi-mission-h2">
+<div class="mi-mission-head"><h3 id="mi-mission-h2" class="mi-mission-h">The mission</h3><span class="mi-mission-pts" aria-live="polite">{{missionText}}</span></div>
+<ol class="mi-steps">
+<sc-for list="{{missionSteps}}" as="g" hint-placeholder-count="7"><li class="{{g.cls}}"><span><span aria-hidden="true">{{g.mark}}</span> {{g.label}}</span><span class="mi-step-pts">{{g.pts}}</span></li></sc-for>
+</ol>
+<div class="mi-top10"><span class="mi-top10-k">Suit Up top 10 · every crew, every order</span><span>1st +300 · 2nd +250 · 3rd +200 · 4th–5th +150 · 6th–10th +100</span></div>
+</section>
+</sc-if>
+
+<sc-if value="{{showStart}}" hint-placeholder-val="{{true}}">
+
 <sc-if value="{{is.miami}}" hint-placeholder-val="{{true}}">
 <div class="mi-ticket">
 <div class="mi-ticket-main">
 <span class="mi-ticket-k">Valet · Prom 2027</span>
 <span class="mi-ticket-crew"><span class="mi-ticket-logo"><svg viewBox="0 0 48 48" aria-hidden="true" class="mi-logo"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="{{logo.d1}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{logo.d2}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>{{crew}}</span>
-<span class="mi-ticket-line">Driver: <strong>{{f.name}}</strong> · {{dayLine}}</span>
+<span class="mi-ticket-line">Driver: <strong>{{driverName}}</strong>{{dayLineSep}}</span>
 <span class="mi-ticket-line">Ride: <strong>{{ride.name}}</strong> · {{ride.seatsText}} · {{ridersText}}</span>
 <span class="mi-ticket-line" style="display:flex; align-items:center; gap:10px;"><span aria-hidden="true" style="flex:0 0 auto; width:18px; height:18px; border-radius:50%; background:{{dress.hex}}; border:1px solid #1E1630;"></span>Paint code: {{dress.name}}. We match the vest and tie.</span>
 </div>
@@ -404,6 +510,7 @@
 </sc-if>
 <sc-if value="{{hasCrewMsg}}" hint-placeholder-val="{{false}}"><p role="status" style="flex:1 1 100%; margin:0; padding:12px 14px; border-left:3px solid {{crewMsgColor}}; background:rgba(255,255,255,.04); font-size:15px; line-height:1.5;">{{crewMsg}}</p></sc-if>
 </div>
+</sc-if>
 </section>
 <sc-if value="{{showBar}}" hint-placeholder-val="{{true}}"><div style="flex:1 1 100%; min-width:0;"><dc-import name="Lookbook" theme="{{themeKey}}" hint-size="100%,640px"></dc-import></div></sc-if>
 </main>
@@ -420,12 +527,19 @@
 class Component extends DCLogic {
   constructor(...args) {
     super(...args);
-    this.state = { name: 'Marcus', school: 'Penfield High School', date: '2027-05-15', phone: '(585) 555-0190', crewIdx: 0, members: ['Jayden', 'Tyler', 'Andre'], draft: '', dress: 'burgundy', lookOpen: -1, film: 0, feed: null, busy: false, crewMsg: '', crewOk: false, liveApi: false, logo: 'flamingo', venue: 'Woodcliff Hotel & Spa, Fairport, NY', made: null, copied: false, look: '', mission: null };
+    this.state = { name: 'Marcus', school: 'Penfield High School', date: '2027-05-15', phone: '(585) 555-0190', crewIdx: 0, members: ['Jayden', 'Tyler', 'Andre'], draft: '', dress: 'burgundy', lookOpen: -1, film: 0, feed: null, busy: false, crewMsg: '', crewOk: false, liveApi: false, logo: 'flamingo', venue: 'Woodcliff Hotel & Spa, Fairport, NY', made: null, copied: false, look: '', mission: null, mode: 'start', jcode: '', jcrew: null, jname: '', jphone: '', jerr: '', jbusy: false, minePrev: null };
   }
   componentDidMount() {
     // The Tagged bar: approved Instagram posts from the shop's server, once there are a few.
     // Until then (or with no server, as on GitHub Pages) it shows the placeholder photos.
     if (this.props.theme !== 'miami') return;
+    // Miami starts empty (the sample crew is for the other themes' demos), and comes back to your crew.
+    let player = null;
+    try { player = JSON.parse(localStorage.getItem('incognito-prom-player')); } catch (e) {}
+    let qcode = '';
+    try { qcode = (new URLSearchParams(location.search).get('code') || '').toUpperCase(); } catch (e) {}
+    this.setState({ name: '', school: '', date: '', phone: '', venue: '', members: [], mode: player && player.crewCode ? 'mine' : qcode ? 'join' : 'start', jcode: qcode });
+    setTimeout(() => { if (player && player.crewCode) this.loadMine(); else if (qcode) this.findCrew(); }, 0);
     const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port;
     if (isLocal || /\.vercel\.app$/.test(location.hostname)) this.setState({ liveApi: true });
     const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port;
@@ -506,10 +620,47 @@ class Component extends DCLogic {
     fetch(location.origin + '/api/prom/crew', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ school: s.school, prom_date: s.date, venue: s.venue, logo: s.logo, crew_name: crew, dress: s.dress, leader: { first_name: s.name, phone: s.phone }, riders: s.members }) })
       .then((r) => r.json())
-      .then((d) => { if (d.ok) { const dr = (d.crew.members || []).find((m) => m.role === 'Driver'); if (dr) { const P = { code: dr.code, crew: d.crew.crew, name: s.name }; try { localStorage.setItem('incognito-prom-player', JSON.stringify(P)); } catch (e) {} } } return d; })
-      .then((d) => { if (d.ok) setTimeout(() => { if (this.state.look) this.pickLook(this.state.look); else this.loadMission(); }, 0); return d; })
+      .then((d) => { if (d.ok) { const dr = (d.crew.members || []).find((m) => m.role === 'Driver'); if (dr) { const P = { code: dr.code, crew: d.crew.crew, crewCode: d.crew.code, name: s.name, role: 'Driver' }; try { localStorage.setItem('incognito-prom-player', JSON.stringify(P)); } catch (e) {} } } return d; })
+      .then((d) => { if (d.ok) setTimeout(() => { if (this.state.look) this.pickLook(this.state.look); this.setState({ mode: 'mine' }); this.loadMine(); }, 0); return d; })
       .then((d) => this.setState({ busy: false, crewOk: !!d.ok, made: d.ok ? d.crew : null, crewMsg: d.ok ? crew + ' is on the road with ' + (d.crew.size - 1) + ' rider' + (d.crew.size === 2 ? '' : 's') + ' invited. Each gets a private link to join.' : (d.message || 'That didn’t work. Please try again.') }))
       .catch(() => this.setState({ busy: false, crewOk: false, crewMsg: 'We couldn’t reach the shop. Please try again, or call (585) 586-7846.' }));
+  }
+  // Join with a crew code, right here.
+  findCrew() {
+    const code = String(this.state.jcode || '').trim().toUpperCase();
+    if (!code) { this.setState({ jerr: 'Enter the crew code your driver sent you.' }); return; }
+    if (!this.state.liveApi && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !/\.vercel\.app$/.test(location.hostname)) { this.setState({ jerr: 'Joining runs on the shop’s server. Open this page on the test site.' }); return; }
+    this.setState({ jbusy: true, jerr: '' });
+    fetch(location.origin + '/api/prom/crew?code=' + encodeURIComponent(code)).then((r) => r.json())
+      .then((d) => { this.setState({ jbusy: false, jcrew: d.ok ? d.crew : null, jmission: null, jerr: d.ok ? '' : (d.message || 'We can’t find that crew.') });
+        if (d.ok) fetch(location.origin + '/api/prom/mission?code=' + encodeURIComponent(code)).then((r) => r.json()).then((m) => { if (m.ok) this.setState({ jmission: m.mission }); }).catch(() => {}); })
+      .catch(() => this.setState({ jbusy: false, jerr: 'We couldn’t reach the shop. Please try again.' }));
+  }
+  takeSeat() {
+    const s = this.state;
+    if (s.jbusy || !s.jcrew) return;
+    if (!String(s.jname).trim() || String(s.jphone).replace(/\D/g, '').length < 10) { this.setState({ jerr: 'Add your first name and mobile.' }); return; }
+    this.setState({ jbusy: true, jerr: '' });
+    fetch(location.origin + '/api/prom/join', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ crew_code: s.jcrew.code, first_name: s.jname, phone: s.jphone }) })
+      .then((r) => r.json())
+      .then((d) => {
+        if (!d.ok) { this.setState({ jbusy: false, jerr: d.message || 'That didn’t work.' }); return; }
+        const P = { code: d.you && d.you.code, crew: s.jcrew.crew, crewCode: s.jcrew.code, name: s.jname, role: 'Rider' };
+        try { localStorage.setItem('incognito-prom-player', JSON.stringify(P)); } catch (e) {}
+        this.setState({ jbusy: false, mode: 'mine' });
+        this.loadMine();
+      })
+      .catch(() => this.setState({ jbusy: false, jerr: 'We couldn’t reach the shop. Please try again.' }));
+  }
+  // Your crew, as the server has it now.
+  loadMine() {
+    let P = null;
+    try { P = JSON.parse(localStorage.getItem('incognito-prom-player')); } catch (e) {}
+    if (!P || !P.crewCode) { this.setState({ mode: 'start' }); return; }
+    fetch(location.origin + '/api/prom/crew?code=' + encodeURIComponent(P.crewCode)).then((r) => r.json())
+      .then((d) => { if (d.ok) this.setState({ minePrev: Object.assign({ role: P.role || 'Rider', name: P.name }, d.crew) }); else this.setState({ mode: 'start' }); }).catch(() => {});
+    fetch(location.origin + '/api/prom/mission?code=' + encodeURIComponent(P.crewCode)).then((r) => r.json())
+      .then((d) => { if (d.ok) this.setState({ mission: d.mission }); }).catch(() => {});
   }
   loadMission() {
     const s = this.state;
@@ -582,6 +733,43 @@ class Component extends DCLogic {
       is: { kodak: key === 'kodak', birch: key === 'birch', park: key === 'park', miami: key === 'miami' },
       showBar: key !== 'miami',
       showIntro: key !== 'miami',
+      driverName: String(s.name || '').trim() || 'you',
+      ...(() => {
+        const miami = key === 'miami';
+        const mode = miami ? s.mode : 'start';
+        const LG = {}; this.logos().forEach((l) => { LG[l.id] = l; });
+        const lg = (id) => { const l = LG[id] || LG.flamingo; return { d1: l.d1, d2: l.d2 }; };
+        const fmtDate = (v) => { const d = v ? new Date(String(v).slice(0, 10) + 'T12:00:00') : null; return d && !isNaN(d) ? d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : ''; };
+        const jc = s.jcrew || {};
+        const mp = s.minePrev || {};
+        const tier = s.mission && s.mission.tier ? s.mission.tier : null;
+        const ch = (id) => ({ on: mode === id, cls: 'mi-choice-btn' + (mode === id ? ' is-on' : ''), pick: () => this.setState({ mode: id, jerr: '' }) });
+        return {
+          showChoice: miami && mode !== 'mine',
+          showStart: !miami || mode === 'start',
+          showJoin: miami && mode === 'join',
+          showMine: miami && mode === 'mine',
+          showBoard: miami && mode === 'mine',
+          choice: { start: ch('start'), join: ch('join') },
+          join: {
+            code: s.jcode, setCode: (e) => this.setState({ jcode: e.target.value.toUpperCase() }), find: () => this.findCrew(), busy: s.jbusy,
+            hasCrew: !!s.jcrew, crew: jc, logo: lg(jc.logo), when: [fmtDate(jc.prom_date), jc.venue].filter(Boolean).join(' · ') || 'Prom 2027',
+            riders: (jc.riders && jc.riders.length ? jc.riders.join(', ') : 'just the driver so far'), off: s.jmission && s.jmission.tier ? s.jmission.tier.off + '%' : '…',
+            name: s.jname, phone: s.jphone, setName: (e) => this.setState({ jname: e.target.value }), setPhone: (e) => this.setState({ jphone: e.target.value }),
+            take: () => this.takeSeat(), takeLabel: s.jbusy ? 'Taking your seat…' : 'Take my seat',
+            hasErr: !!s.jerr, err: s.jerr
+          },
+          mine: {
+            code: mp.code || '', crew: mp.crew || 'Your crew', d1: lg(mp.logo).d1, d2: lg(mp.logo).d2,
+            role: (mp.role === 'Driver' ? 'Driver: ' : 'Riding with ') + (mp.role === 'Driver' ? (mp.name || mp.driver || '') : (mp.driver || '')), school: mp.school || '',
+            when: [fmtDate(mp.prom_date), mp.venue].filter(Boolean).join(' · '),
+            riding: (mp.size || 1) + ' in the car', joinHref: 'PromBirchMiami.dc.html?code=' + encodeURIComponent(mp.code || ''),
+            copyLabel: s.copied ? 'Copied' : 'Copy code', copy: () => { try { navigator.clipboard.writeText(mp.code); } catch (e) {} this.setState({ copied: true }); },
+            refresh: () => this.loadMine(),
+            leave: () => { try { localStorage.removeItem('incognito-prom-player'); } catch (e) {} this.setState({ mode: 'start', minePrev: null, mission: null, made: null }); }
+          }
+        };
+      })(),
       notMiami: key !== 'miami',
       ridersText: (1 + s.members.length) + ' in the car',
       // The venue box updates as you type; the map waits until you pause, so it doesn't reload on every key.
@@ -597,7 +785,7 @@ class Component extends DCLogic {
       mapDate: (() => { const d = new Date(s.date + 'T12:00:00'); return isNaN(d) ? '' : (d.getMonth() + 1) + '.' + d.getDate() + '.' + String(d.getFullYear()).slice(-2); })(),
       hasCode: !!(s.made && s.made.code),
       crewCode: s.made ? s.made.code : '',
-      joinHref: s.made ? 'PromJoin.dc.html?code=' + encodeURIComponent(s.made.code) : 'PromJoin.dc.html',
+      joinHref: s.made ? 'PromBirchMiami.dc.html?code=' + encodeURIComponent(s.made.code) : 'PromBirchMiami.dc.html',
       joinText: 'incognitomenswear.com/crew',
       copyLabel: s.copied ? 'Copied' : 'Copy code',
       copyCode: () => { try { navigator.clipboard.writeText(s.made.code); } catch (e) {} this.setState({ copied: true }); },
@@ -677,6 +865,7 @@ class Component extends DCLogic {
       pointsText: total + ' of 1,000 points',
       pointsPct: Math.min(100, Math.round(total / 10)) + '%',
       dayLine: dayLine,
+      dayLineSep: dayLine ? ' · ' + dayLine : '',
       looks: t.look.map((lk, i) => { const open = s.lookOpen === i; return Object.assign({}, lk, { open: open, capId: 'look-cap-' + i, mark: open ? '×' : 'i', btnLabel: (open ? 'Hide' : 'Show') + ' caption and source', btnBg: open ? '#F4F1EA' : 'rgba(10,10,11,.6)', btnFg: open ? '#0A0A0B' : '#F4F1EA', toggle: () => this.setState({ lookOpen: open ? -1 : i }), current: i === s.film, outline: i === s.film ? '2px solid #F2B11A' : 'none' }); }),
       film: { n: s.film + 1, total: t.look.length, x: -s.film * 322, edgeA: String(s.film * 2 + 1), edgeB: String(s.film * 2 + 1) + 'A', edgeC: String(s.film * 2 + 2), prev: () => this.setState({ film: (s.film - 1 + t.look.length) % t.look.length, lookOpen: -1 }), next: () => this.setState({ film: (s.film + 1) % t.look.length, lookOpen: -1 }) },
       badgeLabel: 'Squad badge for ' + t.crews[s.crewIdx % t.crews.length]
