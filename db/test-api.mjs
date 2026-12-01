@@ -302,6 +302,7 @@ await test('a bigger car is worth more points, and the points set the discount',
   assert(m.size === 3 && m.ride.name === 'Roadster' && m.points === 250 && m.discount === 5, 'after riders: ' + m.points + ' ' + m.ride.name);
   const look = await call('POST', '/api/prom/look', { code: sunDriver, look: { name: 'Flamingo', jacket: 'pink', vest: 'yellow', lapel: 'shawl' } });
   assert(look.status === 200 && look.body.mission.points === 350 && look.body.mission.discount === 7, JSON.stringify(look.body));
+  assert((await call('GET', '/api/prom/crew?code=' + sun.code)).body.crew.look === 'Flamingo', 'the preview should show the crew’s look');
   await sql(`insert into appointments (appt_kind, event_id, starts_at, minutes) values ('group_measure', $1, now() + interval '20 days', 60)`, [sun.event_id]);
   m = await missionOf(sun.code);
   assert(m.points === 500 && m.discount === 10 && m.ride.name === 'Roadster' && step(m, 'booked').done, 'after booking: ' + m.points);
