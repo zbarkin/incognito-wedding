@@ -88,8 +88,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 .hs-welcome .hm-depts .hm-frame > span:nth-child(2){aspect-ratio:auto !important;height:clamp(380px,34vw,620px)}
 /* Just the pictures until you point at one: then its name, words and button rise over the lower
    part of the frame. Touch screens can't hover, so there the words stay under each picture. */
-/* Black banner under the department strip, joined to the strip's bottom band. */
-.hs-banner{background:#F4EEE1;color:#1E1A15}
+/* Black banner under the department strip, set apart by a cream gap so the strip still reads as film. */
+.hs-banner{margin-top:56px;background:#F4EEE1;color:#1E1A15}
+@media (max-width:640px){.hs-banner{margin-top:36px}}
 .hs-banner-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;gap:20px 56px;padding-top:52px;padding-bottom:56px}
 .hs-banner-h{font-size:44px;line-height:1.02}
 .hs-banner-p{margin:0;max-width:440px;font-size:17px;line-height:1.55;color:#6B5D4B;border-left:1px solid #C9A24B;padding-left:20px}
