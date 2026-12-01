@@ -32,7 +32,7 @@ const URL1 = 'postgres://postgres:postgres@127.0.0.1:55432/postgres?sslmode=disa
 await test('the migration runner applies every file and the seed, then reports up to date', async () => {
   const logs = [];
   const n = await migrate(URL1, { seed: true, log: (m) => logs.push(m) });
-  assert(n === 6, 'applied ' + n + ': ' + logs.join(' | '));
+  assert(n === 7, 'applied ' + n + ': ' + logs.join(' | '));
   assert(logs.includes('loaded seed.sql'));
   assert((await migrate(URL1, { log: () => {} })) === 0, 'not idempotent');
 });

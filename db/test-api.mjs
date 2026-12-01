@@ -110,6 +110,24 @@ await test('a counter booking that clashes is kept and flagged for the shop, not
   assert(t.length === 1 && t[0].title === 'Double booking to sort out');
 });
 
+await test('a counter booking made since the last sync still stops the website booking over it', async () => {
+  const three = (await call('GET', `/api/schedule/slots?kind=fitting&date=${sat}`)).body.slots.find((s) => s.time === '3:00 PM');
+  assert(three, '3 PM should be open');
+  // Both fitting staff get a 3 PM fitting at BridalLive's counter, and no sync runs.
+  await bl._counterBooking({ typeId: 303, appointmentType: { id: 303 }, startDateTime: sat + 'T15:00:00', duration: 30, employeeId: 11, fittingRoomId: 42, status: 'Booked', contactName: 'Counter One' });
+  await bl._counterBooking({ typeId: 303, appointmentType: { id: 303 }, startDateTime: sat + 'T15:00:00', duration: 30, employeeId: 12, fittingRoomId: 43, status: 'Booked', contactName: 'Counter Two' });
+  const r = await call('POST', '/api/schedule/book', { kind: 'fitting', starts_at: three.starts_at, customer: { first_name: 'Late', phone: '585-555-0199' } });
+  assert(r.status === 409 && r.body.code === 'slot_taken', JSON.stringify(r.body));
+});
+
+await test('pressing Confirm twice makes one booking, not two', async () => {
+  const four = (await call('GET', `/api/schedule/slots?kind=fitting&date=${sat}`)).body.slots.find((s) => s.time === '4:00 PM');
+  const req = { kind: 'fitting', starts_at: four.starts_at, customer: { first_name: 'Theo', email: 'theo@example.com' } };
+  const a = await call('POST', '/api/schedule/book', req);
+  const b = await call('POST', '/api/schedule/book', req);
+  assert(a.status === 200 && b.status === 200 && a.body.booking.id === b.body.booking.id, JSON.stringify([a.body, b.body]));
+});
+
 await test('cancelling needs the booking\'s email, then cancels in BridalLive too', async () => {
   assert((await call('POST', '/api/schedule/cancel', { id: booking.id, email: 'someone@else.com' })).status === 404);
   const r = await call('POST', '/api/schedule/cancel', { id: booking.id, email: 'daniel@example.com' });

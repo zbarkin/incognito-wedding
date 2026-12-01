@@ -157,6 +157,54 @@ await test('claiming hands each job out once, failures back off, success finishe
   assert(r[1].status === 'done');
 });
 
+console.log('Double booking');
+
+const nina = { first_name: 'Nina', last_name: 'Park', email: 'nina@example.com', phone: '+15855550177' };
+await test('the same booking sent twice (a double click) gives back the first one', async () => {
+  const req = { kind: 'fitting', starts_at: await local(sat, '15:30'), customer: nina };
+  const first = await book(req);
+  const n = (await one(`select count(*)::int n from appointments where appt_status = 'booked'`)).n;
+  const again = await book(req);
+  assert(again.id === first.id, 'made a second booking ' + again.id);
+  assert((await one(`select count(*)::int n from appointments where appt_status = 'booked'`)).n === n, 'count changed');
+});
+
+await test('one customer can\'t hold two visits that overlap', async () => {
+  await rejects(book({ kind: 'consult', starts_at: await local(sat, '15:30'), customer: nina }), /already_booked/);
+  const after = await one(`select starts_at from available_slots('consult', $1, $1) where starts_at >= $2 order by starts_at limit 1`, [sat, await local(sat, '16:00')]);
+  assert(after, 'no consult open after 4 PM');
+  await book({ kind: 'consult', starts_at: after.starts_at.toISOString(), customer: nina });   // once the fitting is over is fine
+});
+
+await test('nobody in a wedding party can be booked into two overlapping visits', async () => {
+  const ev = (await one(`insert into events (event_kind, title) values ('wedding', 'Test & Party') returning id`)).id;
+  const m = (await one(`insert into party_members (event_id, display_name, party_role) values ($1, 'Sam Lee', 'Groomsman') returning id`, [ev])).id;
+  await book({ kind: 'fitting', starts_at: await local(sat, '12:30'), customer: { first_name: 'Groom', email: 'groom@example.com' }, event_id: ev, attendee_member_ids: [m] });
+  await rejects(book({ kind: 'fitting', starts_at: await local(sat, '12:30'), customer: { first_name: 'Best', email: 'best@example.com' }, event_id: ev, attendee_member_ids: [m] }), /already_booked/);
+});
+
+await test('a counter booking with no staff member is given a free one, so it blocks that time', async () => {
+  const at = await local(mon, '14:00');
+  const open = async () => ((await one(`select options from available_slots('fitting', $1, $1) where starts_at = $2`, [mon, at])) || {}).options || 0;
+  const before = await open();
+  assert(before > 0, 'nobody free at 2:00 to begin with');
+  const r = (await one(`select import_external_appointment($1::jsonb) r`, [JSON.stringify({ external_id: 'T-1', kind: 'fitting', starts_at: at, minutes: 30 })])).r;
+  assert(r.action === 'imported', JSON.stringify(r));
+  const a = await one(`select staff_id from appointments where id = $1`, [r.id]);
+  assert(a.staff_id, 'no staff member given');
+  assert(await open() === before - 1, 'the website can still book everyone at 2:00');
+});
+
+await test('a counter booking when everyone is busy is flagged for the shop', async () => {
+  const at = await local(mon, '14:00');
+  let last;
+  for (let i = 2; i <= 8 && (!last || last.action !== 'clash'); i++)
+    last = (await one(`select import_external_appointment($1::jsonb) r`, [JSON.stringify({ external_id: 'T-' + i, kind: 'fitting', starts_at: at, minutes: 30 })])).r;
+  assert(last.action === 'clash', 'never flagged: ' + JSON.stringify(last));
+  assert(!(await one(`select 1 x from available_slots('fitting', $1, $1) where starts_at = $2`, [mon, at])), '2:00 still offered');
+  assert((await all(`select 1 from tasks where title = 'Double booking to sort out' and done_at is null`)).length >= 1);
+});
+
 await test('tomorrow\'s reminders queue once', async () => {
   const t = (await one(`select date_trunc('hour', now() + interval '24 hours') t`)).t;
   const c = (await one(`select upsert_customer('{"first_name":"Ravi","email":"ravi@example.com"}') id`)).id;

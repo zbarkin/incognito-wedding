@@ -14,7 +14,7 @@
 //                      pulled back in so they block the same times here.
 //   'bridallive'       BridalLive's own scheduler gives the open times and takes the booking;
 //                      we keep a linked copy for wedding-party tracking.
-import { processOutbox, runSync } from './sync.mjs';
+import { processOutbox, pullAppointments, runSync } from './sync.mjs';
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -58,6 +58,13 @@ export function createScheduleApi({ db, bl, map = {}, env = process.env }) {
 
     let booking;
     if (mode === 'local') {
+      // Bring in anything booked at BridalLive's counter that day since the last sync, so the
+      // database's double-booking rules see it. If BridalLive doesn't answer, book anyway: the
+      // sync flags any clash for the shop.
+      if (bl) {
+        const day = new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(startsAt);
+        try { await pullAppointments(db, bl, env, { from: day, to: day }); } catch (e) { console.error('[schedule] fresh BridalLive check failed:', e.message); }
+      }
       booking = await db.rpc('book_appointment', { p });
       // Push it to BridalLive and send the confirmation now, rather than waiting for the next sync.
       // If that fails, the outbox keeps it and the scheduled sync retries.
@@ -131,7 +138,7 @@ export function createScheduleApi({ db, bl, map = {}, env = process.env }) {
       }
       return fail(404, 'Not found.');
     } catch (e) {
-      const known = { slot_taken: 409, too_many_people: 400, unknown_kind: 400, missing_time: 400, not_cancellable: 409, not_movable: 409 };
+      const known = { slot_taken: 409, already_booked: 409, too_many_people: 400, unknown_kind: 400, missing_time: 400, not_cancellable: 409, not_movable: 409 };
       if (known[e.code]) return fail(known[e.code], e.hint || friendly[e.code] || 'That didn’t work. Please try another time.', { code: e.code });
       console.error('[schedule]', e);
       return fail(e.status === 503 ? 503 : 502, 'Booking is having trouble right now. Please try again, or call the shop.');

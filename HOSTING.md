@@ -74,8 +74,9 @@ The database is plain Postgres, written so the move is a copy, not a rewrite:
 
 ## What's tested
 
-`npm test` runs 48 tests:
+`npm test` runs 55 tests:
 - the database rules
+- double booking: a double click makes one booking, one person or one wedding-party member can't be in two visits at once, and a BridalLive counter booking with no staff member still blocks someone's time (or is flagged if everyone is busy)
 - booking and the BridalLive sync, end to end
 - the same over a real Postgres connection, the way Neon and Supabase are used
 - a Supabase rehearsal: the migrations on a database with Supabase's auth set up, checking that a groomsman sees only his own measurements and his own wedding, can't read others' invite links, and can't add people to the party

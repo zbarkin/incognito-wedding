@@ -129,11 +129,12 @@ async function linkCustomer(db, bl, c) {
   return contact && contact.id;
 }
 
-// Pulls BridalLive's calendar from yesterday to SYNC_DAYS_AHEAD (default 120) days out.
-export async function pullAppointments(db, bl, env = process.env) {
+// Pulls BridalLive's calendar from yesterday to SYNC_DAYS_AHEAD (default 120) days out, or just
+// the days given ({ from, to } as YYYY-MM-DD, shop-local), e.g. the day someone is booking.
+export async function pullAppointments(db, bl, env = process.env, range = {}) {
   const ahead = Number(env.SYNC_DAYS_AHEAD || 120);
   const day = (n) => { const d = new Date(Date.now() + n * 864e5); return d.toISOString().slice(0, 10); };
-  const list = await bl.listAppointments(day(-1) + 'T00:00:00', day(ahead) + 'T23:59:59');
+  const list = await bl.listAppointments((range.from || day(-1)) + 'T00:00:00', (range.to || day(ahead)) + 'T23:59:59');
   const out = { seen: list.length, imported: 0, clashes: 0, ours: 0 };
   for (const a of list) {
     const r = await db.rpc('import_external_appointment', { p: {
