@@ -165,8 +165,8 @@ class Component extends DCLogic {
     const size = c.size || 1;
     const m = s.mission;
     const pts = m ? m.points : 0;
-    const cur = m && m.tier ? [m.tier.name, 0, 0, m.tier.off] : ['The Bug', 0, 0, 0];
-    const nxt = m && m.next ? [m.next.name, m.next.min, 0, m.next.off] : null;
+    const cur = m && m.ride ? [m.ride.name, 0, 0, m.discount] : ['The Bug', 0, 0, 0];
+    const nxt = m && m.next_ride ? [m.next_ride.name, m.next_ride.min, m.next_ride.points, null] : null;
     const d = c.prom_date ? new Date(String(c.prom_date).slice(0, 10) + 'T12:00:00') : null;
     const when = d && !isNaN(d) ? d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : '';
     return {
@@ -180,7 +180,7 @@ class Component extends DCLogic {
       logo: { d1: lg[0], d2: lg[1] },
       whenWhere: [when, c.venue].filter(Boolean).join(' · ') || 'Prom 2027',
       ride: { name: cur[0], size: size, pts: pts, off: cur[3] + '%', offLabel: 'Crew discount: ' + cur[3] + ' percent off for everyone in the crew',
-        nextText: pts + ' mission points. ' + (nxt ? (nxt[1] - pts) + ' more to upgrade to the ' + nxt[0] + ' (' + nxt[3] + '% off for everyone). Joining adds 50.' : 'Top of the line: everyone gets ' + cur[3] + '% off.') },
+        nextText: pts + ' points: ' + cur[3] + '% off for everyone. ' + (nxt ? (nxt[1] - size) + ' more in the car for the ' + nxt[0] + '. ' : '') + 'Every 50 points is 1% off, up to 25%.' },
       riders: (c.riders || []).map((n) => ({ name: n })),
       canJoin: !!s.crew && !s.joined,
       joined: s.joined,

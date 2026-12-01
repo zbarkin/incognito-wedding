@@ -338,6 +338,16 @@
 </section>
 <section class="mi-mission" aria-labelledby="mi-mission-h2">
 <div class="mi-mission-head"><h3 id="mi-mission-h2" class="mi-mission-h">The mission</h3><span class="mi-mission-pts" aria-live="polite">{{missionText}}</span></div>
+<svg role="img" aria-label="Mission points: {{missionText}}" viewBox="0 0 220 120" style="display:block; width:220px; max-width:100%; height:auto; align-self:center;">
+<defs><linearGradient id="mi-tach3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4FA3"></stop><stop offset=".35" stop-color="#B455F5"></stop><stop offset=".7" stop-color="#FF7A3D"></stop><stop offset="1" stop-color="#FFC233"></stop></linearGradient></defs>
+<path d="M24 108 A86 86 0 0 1 196 108" fill="none" stroke="#2A2145" stroke-width="12" stroke-linecap="round"></path>
+<path d="M24 108 A86 86 0 0 1 196 108" fill="none" stroke="url(#mi-tach3)" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{missionGauge.dash}} 300"></path>
+<line x1="110" y1="108" x2="{{missionGauge.x}}" y2="{{missionGauge.y}}" stroke="#F7F1FF" stroke-width="3" stroke-linecap="round"></line>
+<circle cx="110" cy="108" r="6" fill="#F7F1FF"></circle>
+<text x="110" y="74" text-anchor="middle" font-family="Jost, sans-serif" font-size="24" font-weight="700" fill="#F7F1FF">{{missionPct}}</text>
+<text x="110" y="90" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="2" fill="#B7A9D6">OFF · {{missionPoints}} PTS</text>
+</svg>
+<p class="mi-mission-note">{{missionNote}}</p>
 <ol class="mi-steps">
 <sc-for list="{{missionSteps}}" as="g" hint-placeholder-count="7"><li class="{{g.cls}}"><span><span aria-hidden="true">{{g.mark}}</span> {{g.label}}</span><span class="mi-step-pts">{{g.pts}}</span></li></sc-for>
 </ol>
@@ -375,7 +385,7 @@
 </li>
 </sc-for>
 </ol>
-<p class="mi-rides-note">One mission: every step your crew completes earns points, the points upgrade your ride, and the ride sets the discount for everyone in the car, not just the driver. Each person can ride in one crew.</p>
+<p class="mi-rides-note">The bigger the car, the more points. Points rev the crew’s discount: every 50 is 1% off for everyone in the car, up to 25%. Each person can ride in one crew.</p>
 </section>
 </sc-if>
 
@@ -475,8 +485,8 @@
 <path d="M24 108 A86 86 0 0 1 196 108" fill="none" stroke="url(#mi-tach2)" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{missionGauge.dash}} 300"></path>
 <line x1="110" y1="108" x2="{{missionGauge.x}}" y2="{{missionGauge.y}}" stroke="#F7F1FF" stroke-width="3" stroke-linecap="round"></line>
 <circle cx="110" cy="108" r="6" fill="#F7F1FF"></circle>
-<text x="110" y="74" text-anchor="middle" font-family="Jost, sans-serif" font-size="22" font-weight="700" fill="#F7F1FF">{{missionPoints}}</text>
-<text x="110" y="90" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="2" fill="#B7A9D6">POINTS</text>
+<text x="110" y="74" text-anchor="middle" font-family="Jost, sans-serif" font-size="24" font-weight="700" fill="#F7F1FF">{{missionPct}}</text>
+<text x="110" y="90" text-anchor="middle" font-family="Jost, sans-serif" font-size="10" letter-spacing="2" fill="#B7A9D6">OFF · {{missionPoints}} PTS</text>
 </svg>
 <ol class="mi-steps">
 <sc-for list="{{missionSteps}}" as="g" hint-placeholder-count="7"><li class="{{g.cls}}"><span><span aria-hidden="true">{{g.mark}}</span> {{g.label}}</span><span class="mi-step-pts">{{g.pts}}</span></li></sc-for>
@@ -716,15 +726,15 @@ class Component extends DCLogic {
       { id: 'dice', name: 'Dice', d1: 'M14 14h20v20H14z', d2: 'M19 19h.01M29 19h.01M24 24h.01M19 29h.01M29 29h.01' }
     ];
   }
-  // The rides, by mission points. DRAFT thresholds and discounts (the server's mission_rules() has the same).
+  // The rides, by people in the car; a bigger car is worth more points. DRAFT (the server's mission_rules() has the same).
   rides() {
     return [
-      { name: 'The Bug', min: 0, off: 0, w1: 30, w2: 88, body: 'M14 34 C14 22 30 8 58 8 C86 8 104 22 106 34 Z' },
-      { name: 'Roadster', min: 200, off: 5, w1: 26, w2: 94, body: 'M6 34 L10 26 L44 24 L56 16 L74 16 L82 24 L112 26 L114 34 Z' },
-      { name: 'Luxury SUV', min: 400, off: 10, w1: 26, w2: 94, body: 'M4 34 L4 22 L14 20 L26 8 L100 8 Q108 8 110 14 L116 22 L116 34 Z M32 12 L26 19 L58 19 L58 12 Z M64 12 L64 19 L92 19 L92 12 Z' },
-      { name: 'Limo', min: 600, off: 15, w1: 20, w2: 100, body: 'M2 34 L4 22 L24 20 L32 12 L92 12 L100 20 L116 22 L118 34 Z' },
-      { name: 'Stretch Limo', min: 850, off: 20, w1: 16, w2: 104, body: 'M1 34 L2 24 L14 22 L20 14 L104 14 L110 22 L118 24 L119 34 Z' },
-      { name: 'Party Bus', min: 1100, off: 25, w1: 22, w2: 98, body: 'M4 34 L4 8 Q4 4 8 4 L112 4 Q116 4 116 10 L116 34 Z M12 10 L12 20 L28 20 L28 10 Z M34 10 L34 20 L50 20 L50 10 Z M56 10 L56 20 L72 20 L72 10 Z M78 10 L78 20 L94 20 L94 10 Z' }
+      { name: 'The Bug', min: 1, max: 2, pts: 50, w1: 30, w2: 88, body: 'M14 34 C14 22 30 8 58 8 C86 8 104 22 106 34 Z' },
+      { name: 'Roadster', min: 3, max: 4, pts: 150, w1: 26, w2: 94, body: 'M6 34 L10 26 L44 24 L56 16 L74 16 L82 24 L112 26 L114 34 Z' },
+      { name: 'Luxury SUV', min: 5, max: 6, pts: 250, w1: 26, w2: 94, body: 'M4 34 L4 22 L14 20 L26 8 L100 8 Q108 8 110 14 L116 22 L116 34 Z M32 12 L26 19 L58 19 L58 12 Z M64 12 L64 19 L92 19 L92 12 Z' },
+      { name: 'Limo', min: 7, max: 9, pts: 400, w1: 20, w2: 100, body: 'M2 34 L4 22 L24 20 L32 12 L92 12 L100 20 L116 22 L118 34 Z' },
+      { name: 'Stretch Limo', min: 10, max: 13, pts: 550, w1: 16, w2: 104, body: 'M1 34 L2 24 L14 22 L20 14 L104 14 L110 22 L118 24 L119 34 Z' },
+      { name: 'Party Bus', min: 14, max: 999, pts: 750, w1: 22, w2: 98, body: 'M4 34 L4 8 Q4 4 8 4 L112 4 Q116 4 116 10 L116 34 Z M12 10 L12 20 L28 20 L28 10 Z M34 10 L34 20 L50 20 L50 10 Z M56 10 L56 20 L72 20 L72 10 Z M78 10 L78 20 L94 20 L94 10 Z' }
     ];
   }
   renderVals() {
@@ -819,34 +829,37 @@ class Component extends DCLogic {
       copyCode: () => { try { navigator.clipboard.writeText(s.made.code); } catch (e) {} this.setState({ copied: true }); },
       ...(() => {
         const R = this.rides();
+        const PER = 50, MAX = 25;                                     // every 50 points is 1% off, up to 25%
         const m = s.mission;
-        const pts = m ? m.points : 0;
-        let idx = 0; R.forEach((r, i) => { if (pts >= r.min) idx = i; });
+        const size = m ? m.size : 1 + s.members.length;               // live: who's really in; before starting: who's invited
+        let idx = 0; R.forEach((r, i) => { if (size >= r.min) idx = i; });
         const cur = R[idx], nxt = R[idx + 1];
-        const need = nxt ? nxt.min - pts : 0;
-        const riders = s.members.length;
+        const pts = m ? m.points : 0;
+        const pct = m ? m.discount : 0;
         const step = (id) => (m ? m.steps.find((x) => x.id === id) : null);
-        const sr = step('riders'), sl = step('look'), sb = step('booked'), sm = step('measured'), sp = step('played'), st = step('top10');
+        const sl = step('look'), sb = step('booked'), sm = step('measured'), sp = step('played'), st = step('top10');
         const steps = [
           { label: 'Start the crew', done: !!m, pts: m ? 100 : 0, worth: '+100' },
-          { label: 'Riders in the car' + (sr ? ' · ' + sr.count + ' joined' : ' · ' + riders + ' invited'), done: !!(sr && sr.count), pts: sr ? sr.points : 0, worth: '+50 each' },
+          { label: 'Your ride · ' + cur.name + ', ' + size + ' in the car', done: !!m, pts: m ? cur.pts : 0, worth: '+' + cur.pts },
           { label: 'Pick your look' + (s.look ? ' · ' + s.look : ''), done: !!(sl && sl.done), pts: sl ? sl.points : 0, worth: '+100' },
           { label: 'Book the group measuring', done: !!(sb && sb.done), pts: sb ? sb.points : 0, worth: '+150' },
           { label: 'Riders measured' + (sm ? ' · ' + sm.count : ''), done: !!(sm && sm.count), pts: sm ? sm.points : 0, worth: '+25 each' },
           { label: 'Riders who played Suit Up' + (sp ? ' · ' + sp.count : ''), done: !!(sp && sp.count), pts: sp ? sp.points : 0, worth: '+25 each' },
           { label: 'Suit Up top 10, across every crew' + (st && st.players.length ? ' · ' + st.players.map((x) => x.name + ' #' + x.rank).join(', ') : ''), done: !!(st && st.points), pts: st ? st.points : 0, worth: 'up to +300' }
         ];
+        const toNext = pct >= MAX ? 0 : (pct + 1) * PER - pts;
         return {
           missionSteps: steps.map((x) => ({ label: x.label, mark: x.done ? '✓' : '○', cls: 'mi-step' + (x.done ? ' is-done' : ''), pts: x.done ? '+' + x.pts : x.worth })),
           missionPoints: pts,
-          missionText: pts + ' points · ' + cur.name + (cur.off ? ', ' + cur.off + '% off' : ''),
-          missionGauge: (() => { const f = Math.min(1, pts / 1100), a = Math.PI * (1 - f); return { dash: (f * Math.PI * 86).toFixed(1), x: (110 + 62 * Math.cos(a)).toFixed(1), y: (108 - 62 * Math.sin(a)).toFixed(1) }; })(),
-          missionNote: m ? 'Points come from what’s done: riders who joined, bookings, measurements and Suit Up scores. If a rider leaves, their points go too.' : 'Start the engine to put your crew on the board. Every step from there earns points for the whole crew.',
-          rides: R.map((r, i) => ({ name: r.name, body: r.body, w1: r.w1, w2: r.w2, seats: r.min ? r.min + ' pts' : 'Start', off: r.off ? r.off + '% off' : '—',
+          missionPct: pct + '%',
+          missionText: pts + ' points · ' + pct + '% off',
+          missionGauge: (() => { const f = Math.min(1, pct / MAX), a = Math.PI * (1 - f); return { dash: (f * Math.PI * 86).toFixed(1), x: (110 + 62 * Math.cos(a)).toFixed(1), y: (108 - 62 * Math.sin(a)).toFixed(1) }; })(),
+          missionNote: m ? (pct >= MAX ? 'Redline: the whole crew has the top discount.' : toNext + ' more points to ' + (pct + 1) + '% off.') + ' Every 50 points is 1% off for everyone in the car, up to 25%. If a rider leaves, their points go too.' : 'Start the engine to put your crew on the board. Every 50 points is 1% off for the whole crew, up to 25%.',
+          rides: R.map((r, i) => ({ name: r.name, body: r.body, w1: r.w1, w2: r.w2, seats: r.max >= 999 ? r.min + '+ in the car' : r.min + '–' + r.max + ' in the car', off: '+' + r.pts + ' pts',
             cls: 'mi-ride' + (i === idx ? ' is-on' : i < idx ? ' is-past' : ''), current: i === idx ? 'step' : false })),
-          ride: { name: cur.name, off: cur.off + '%', offLabel: 'Crew discount: ' + cur.off + ' percent off for everyone in the crew',
+          ride: { name: cur.name, off: pct + '%', offLabel: 'Crew discount: ' + pct + ' percent off for everyone in the crew',
             seatsText: pts + ' points',
-            nextText: nxt ? need + ' more points to upgrade to the ' + nxt.name + ' (' + nxt.off + '% off)' : 'Top of the line: everyone gets ' + cur.off + '% off' },
+            nextText: nxt ? 'Add ' + (nxt.min - size) + ' more rider' + (nxt.min - size === 1 ? '' : 's') + ' for the ' + nxt.name + ' (+' + (nxt.pts - cur.pts) + ' points)' : 'The biggest ride there is' },
           ...Object.fromEntries(['Flamingo', 'Sunset Strip', 'Biscayne', 'Neon Palm', 'Vice', 'Night Drive', 'The World, Chico'].map((n, i) => ['lp' + i, { on: s.look === n, cls: 'mi-pick' + (s.look === n ? ' is-on' : ''), label: s.look === n ? '✓ Our look' : 'Pick this look', pick: () => this.pickLook(n) }]))
         };
       })(),

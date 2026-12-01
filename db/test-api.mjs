@@ -287,24 +287,24 @@ console.log('Prom mission (points, ride, discount, Suit Up top 10)');
 let sun, sunDriver;
 const missionOf = async (code) => (await call('GET', '/api/prom/mission?code=' + code)).body.mission;
 const step = (m, id) => m.steps.find((x) => x.id === id);
-await test('a new crew starts with 100 points, in the Bug, no discount', async () => {
+await test('a new crew starts in the Bug: 100 for starting + 50 for the ride = 3% off', async () => {
   const r = await call('POST', '/api/prom/crew', { school: 'Webster High School', prom_date: '2027-05-29', crew_name: 'Crew Sunset Dolphins', logo: 'sun', leader: { first_name: 'Ana', phone: '585-555-0170' }, riders: ['Bea', 'Cal'] });
   sun = r.body.crew;
   sunDriver = sun.members.find((m) => m.role === 'Driver').code;
   const m = await missionOf(sun.code);
-  assert(m.points === 100 && m.tier.name === 'The Bug' && m.tier.off === 0 && m.next.name === 'Roadster', JSON.stringify(m));
+  assert(m.points === 150 && m.ride.name === 'The Bug' && m.discount === 3 && m.next_ride.name === 'Roadster' && m.next_percent_at === 200, JSON.stringify(m));
 });
 
-await test('riders joining, the look and a booking add points and move the crew up a ride', async () => {
+await test('a bigger car is worth more points, and the points set the discount', async () => {
   await call('POST', '/api/prom/join', { crew_code: sun.code, first_name: 'Bea', phone: '585-555-0171' });
   await call('POST', '/api/prom/join', { crew_code: sun.code, first_name: 'Cal', phone: '585-555-0172' });
   let m = await missionOf(sun.code);
-  assert(m.points === 200 && m.tier.name === 'Roadster' && m.tier.off === 5, 'after riders: ' + m.points + ' ' + m.tier.name);
+  assert(m.size === 3 && m.ride.name === 'Roadster' && m.points === 250 && m.discount === 5, 'after riders: ' + m.points + ' ' + m.ride.name);
   const look = await call('POST', '/api/prom/look', { code: sunDriver, look: { name: 'Flamingo', jacket: 'pink', vest: 'yellow', lapel: 'shawl' } });
-  assert(look.status === 200 && look.body.mission.points === 300, JSON.stringify(look.body));
+  assert(look.status === 200 && look.body.mission.points === 350 && look.body.mission.discount === 7, JSON.stringify(look.body));
   await sql(`insert into appointments (appt_kind, event_id, starts_at, minutes) values ('group_measure', $1, now() + interval '20 days', 60)`, [sun.event_id]);
   m = await missionOf(sun.code);
-  assert(m.points === 450 && m.tier.name === 'Luxury SUV' && step(m, 'booked').done, 'after booking: ' + m.points);
+  assert(m.points === 500 && m.discount === 10 && m.ride.name === 'Roadster' && step(m, 'booked').done, 'after booking: ' + m.points);
 });
 
 await test('only the driver can set the look', async () => {
@@ -320,8 +320,8 @@ await test('Suit Up scores count once per player, and the top 10 is across every
   await call('POST', '/api/prom/suitup', { code: bea, score: 4000 });          // a worse game doesn't count twice
   await call('POST', '/api/prom/suitup', { code: cal, score: 7000 });
   const m = await missionOf(sun.code);
-  // 450 + two players (2 × 25) + 1st (300) + 2nd (250)
-  assert(step(m, 'played').count === 2 && step(m, 'top10').points === 550 && m.points === 1050 && m.tier.name === 'Stretch Limo', JSON.stringify(m.points) + ' ' + m.tier.name);
+  // 500 + two players (2 × 25) + 1st (300) + 2nd (250) = 1,100 points = 22% off
+  assert(step(m, 'played').count === 2 && step(m, 'top10').points === 550 && m.points === 1100 && m.discount === 22, JSON.stringify(m.points) + ' ' + m.discount);
   const top = (await call('GET', '/api/prom/suitup/top')).body.top;
   assert(top[0].name === 'Bea' && top[0].crew === 'Crew Sunset Dolphins' && top[0].bonus === 300 && !JSON.stringify(top).includes('555'), JSON.stringify(top));
 });
@@ -405,8 +405,8 @@ await test('when a rider leaves, their points go with them', async () => {
   const cal = sun.members.find((m) => m.name === 'Cal').code;
   await call('POST', '/api/prom/leave', { code: cal });
   const m = await missionOf(sun.code);
-  // loses 50 (rider) + 25 (player) + 250 (2nd place)
-  assert(m.points === 725 && m.tier.name === 'Limo', m.points + ' ' + m.tier.name);
+  // down to 2 in the car (the Bug, 50 instead of 150), and loses 25 (player) + 250 (2nd place)
+  assert(m.points === 725 && m.ride.name === 'The Bug' && m.discount === 14, m.points + ' ' + m.ride.name + ' ' + m.discount);
 });
 
 await test('the sync can\'t be triggered from outside without the secret', async () => {

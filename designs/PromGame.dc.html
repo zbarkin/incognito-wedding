@@ -275,7 +275,7 @@ class Component extends DCLogic {
     this.setState({ sent: { pending: true } });
     fetch(location.origin + '/api/prom/suitup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: s.player.code, score: Math.max(0, 100000 - ms) }) })
       .then((r) => r.json())
-      .then((d) => { this.setState({ sent: d.ok ? { rank: d.rank, points: d.mission ? d.mission.points : null, tier: d.mission && d.mission.tier ? d.mission.tier : null } : { err: d.message || 'Your time didn’t save.' } }); this.loadTop(); })
+      .then((d) => { this.setState({ sent: d.ok ? { rank: d.rank, points: d.mission ? d.mission.points : null, tier: d.mission && d.mission.tier ? d.mission.tier : null, discount: d.mission ? d.mission.discount : null } : { err: d.message || 'Your time didn’t save.' } }); this.loadTop(); })
       .catch(() => this.setState({ sent: { err: 'Couldn’t reach the shop, so this time didn’t save.' } }));
   }
   pick(id) {
@@ -344,7 +344,7 @@ class Component extends DCLogic {
     const sent = s.sent;
     const sentText = !s.live ? '' : !s.player ? 'Join a crew to put your time on the board and earn points for your crew.'
       : !sent ? '' : sent.pending ? 'Saving your time for ' + s.player.crew + '…' : sent.err ? sent.err
-      : 'Saved for ' + s.player.crew + '.' + (sent.rank ? ' Your best is #' + sent.rank + ' across every crew' + (sent.rank <= 10 ? ', in the top 10' : '') + '.' : '') + ' Crew total ' + sent.points + ' points' + (sent.tier ? ', the ' + sent.tier.name + (sent.tier.off ? ' at ' + sent.tier.off + '% off' : '') : '') + '.';
+      : 'Saved for ' + s.player.crew + '.' + (sent.rank ? ' Your best is #' + sent.rank + ' across every crew' + (sent.rank <= 10 ? ', in the top 10' : '') + '.' : '') + ' Crew total ' + sent.points + ' points' + (sent.discount !== null && sent.discount !== undefined ? ': ' + sent.discount + '% off for everyone in the car' : '') + '.';
     const next = pieces[s.placed];
     return {
       t: t,
