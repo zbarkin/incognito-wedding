@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rehearsal · The night before · Incognito Menswear</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://use.typekit.net/euq1ofl.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&amp;family=Plaster&amp;display=swap">
+<style>
+/* Rehearsal, the second department: Silver Birch type and buttons in Tuxedo Park's colours (bottle
+   green, gilt, cream stages, a burgundy double rule), like its frame on the home page. A lookbook,
+   the shop, and the dress codes for the night before. */
+:root{--ink:#0A0A0B;--cream:#F4F1EA;--line:#D8D2C6;--muted:#5E5A52;--gold:#8A6F33;--gold-hi:#C9A24B;
+  --k-bg:#13241D;--k-bar:#0E1B16;--k-text:#F2EAD8;--k-muted:#B8BFAE;--k-brass:#C6A867;--k-btn:#F2EAD8;--k-on:#13241D;--k-red:#C6A867;--k-line:#2F463A;--k-panel:#1A2F26;--k-rule:#5E1F2A}
+body{margin:0;background:var(--cream)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.hm-wrap{max-width:1280px;margin:0 auto;box-sizing:border-box;padding-left:32px;padding-right:32px}
+.hm-edge{display:flex;justify-content:space-between;gap:16px;overflow:hidden;white-space:nowrap;font:600 10px/1 Jost,sans-serif;letter-spacing:.32em}
+.hm-title{margin:0;font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-weight:400;line-height:.98}
+.hm-link{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--gold-hi);text-decoration-thickness:1px;text-underline-offset:5px}
+.hm-link:hover{text-decoration-color:var(--ink)}
+.hb{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;border:0;border-radius:0;cursor:pointer;text-decoration:none;
+  font:600 13px/1.15 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;background:var(--b-bg,#0A0A0B);color:var(--b-fg,#F4F1EA);transition:background .2s,color .2s}
+.hb:hover{background:var(--b-hov,#C9A24B);color:var(--b-hfg,#0A0A0B)}
+.hb.is-small{min-height:44px;padding:0 18px;font-size:12px;letter-spacing:.18em}
+.hb-line{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;box-sizing:border-box;border:1px solid var(--l-c,#0A0A0B);text-decoration:none;
+  font:600 12px/1.1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--l-c,#0A0A0B);background:transparent;transition:background .2s,color .2s}
+.hb-line:hover{background:var(--l-c,#0A0A0B);color:var(--l-h,#F4F1EA)}
+/* The department itself is Tuxedo Park: cream buttons that turn gilt, cream outlines. */
+main{display:block;background:var(--k-bg);color:var(--k-text);--b-bg:var(--k-btn);--b-fg:var(--k-on);--b-hov:var(--k-brass);--b-hfg:var(--k-on);--l-c:var(--k-text);--l-h:var(--k-bg)}
+.ap-kicker{display:flex;align-items:center;gap:12px;font:600 11px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--k-brass)}
+.ap-h2{font-size:48px;line-height:1.02}
+.ap-h3{font-size:32px}
+.ap-intro{margin:0;max-width:440px;font-size:17px;line-height:1.55;color:var(--k-muted)}
+.ap-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 48px;padding-bottom:36px}
+.ap-section{padding:88px 0 96px;border-top:1px solid var(--k-line)}
+#looks{padding-bottom:0}
+/* Hero: the department photo, full bleed, darkened toward the words. */
+.ap-hero{position:relative;min-height:600px;display:flex;align-items:flex-end;overflow:hidden;background:var(--k-bar)}
+.ap-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 45%;filter:sepia(.25)}
+.ap-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,36,29,.94) 0%,rgba(19,36,29,.76) 38%,rgba(19,36,29,.12) 75%),linear-gradient(0deg,rgba(19,36,29,.85) 0%,rgba(19,36,29,0) 45%)}
+.ap-hero-in{position:relative;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-top:120px;padding-bottom:72px}
+.ap-h1{font-size:120px;line-height:1;padding-bottom:.18em;color:var(--k-text)}
+.ap-sub{font:600 13px/1 Jost,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--k-brass)}
+.ap-lede{margin:6px 0 0;max-width:470px;font-size:19px;line-height:1.55;color:#D9D2C2}
+/* Lookbook: four frames on black film, like the home page. */
+.ap-film{background:#0A0A0B}
+.ap-band{height:14px;background:#0A0A0B}
+.ap-looks{display:grid;grid-template-columns:repeat(4,1fr)}
+.ap-look{display:flex;flex-direction:column;text-decoration:none;background:var(--k-bg);transition:filter .25s}
+.ap-look + .ap-look{border-left:2px solid #0A0A0B}
+.ap-look:hover{filter:brightness(1.07)}
+.ap-edge{padding:10px 16px;border-bottom:1px solid var(--k-line);color:var(--k-brass);text-transform:uppercase}
+.ap-stage{position:relative;display:block;height:clamp(340px,30vw,520px);overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#F4ECDA 0%,#E5D9BE 60%,#D2C3A2 100%)}
+.ap-fig{position:absolute;inset:6% 4% 0;transition:transform .5s}
+.ap-fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ap-look:hover .ap-fig{transform:scale(1.03)}
+.ap-num{position:absolute;left:16px;top:14px;font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:40px;line-height:1;color:#8C6F3A}
+.ap-look-text{display:flex;flex-direction:column;gap:8px;flex:1 0 auto;padding:22px 20px 24px;border-top:3px double var(--k-rule)}
+.ap-look-name{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:28px;line-height:1}
+.ap-look-suit{font:600 11px/1.3 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--k-brass)}
+.ap-look-note{font-size:15px;line-height:1.55;color:var(--k-muted)}
+/* Shop grid. */
+.ap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+.ap-card{display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.ap-card-img{display:block;aspect-ratio:4 / 5;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#F4ECDA 0%,#E5D9BE 60%,#D2C3A2 100%);border:1px solid var(--k-line);margin-bottom:8px}
+.ap-card-img img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 70%;padding:8% 6% 0;box-sizing:border-box;transition:transform .5s}
+.ap-card:hover .ap-card-img img{transform:scale(1.03)}
+.ap-card-line{font:600 10px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--k-brass)}
+.ap-card-name{font-size:17px;font-weight:500}
+.ap-card-price{font-size:15px;color:var(--k-muted)}
+/* Around the lakes: placeholder guide cards until the shop's own picks are in. */
+.ap-placeholder-note{margin:-12px 0 0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--k-muted)}
+.ap-placeholder-note span{color:var(--k-red);font-size:10px}
+.ap-guide{display:flex;flex-direction:column;gap:22px;padding-top:28px;border-top:1px solid var(--k-line)}
+.ap-guide-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.ap-guide-sub{font-size:15px;color:var(--k-muted)}
+.ap-places{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ap-place{display:flex;flex-direction:column;gap:8px;padding:0 0 18px}
+.ap-place-img{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4 / 3;margin-bottom:8px;border:1px dashed #4A4237;color:#6E665A;
+  background:repeating-linear-gradient(135deg,#1A1816 0 12px,#161412 12px 24px);font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:30px}
+.ap-place-tag{position:absolute;left:10px;bottom:10px;font:600 9px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--k-muted)}
+.ap-place-lake{font:600 10px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--k-brass)}
+.ap-place-name{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:22px;line-height:1.05;color:var(--k-text)}
+.ap-place-text{font-size:14px;line-height:1.55;color:var(--k-muted)}
+.ap-place-wear{font-size:13px;line-height:1.5;color:#D9D2C2;padding-top:8px;border-top:1px solid var(--k-line)}
+.ap-place-wear span{font:600 10px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--k-brass);margin-right:6px}
+.ap-foot{background:var(--k-bar);color:var(--k-muted);border-top:1px solid var(--k-line)}
+.ap-foot-link{color:var(--k-text);text-decoration:none}
+@media (max-width:1080px){.ap-looks,.ap-grid,.ap-places{grid-template-columns:repeat(2,1fr)}.ap-look:nth-child(odd){border-left:0}.ap-look:nth-child(n+3){border-top:2px solid #0A0A0B}}
+@media (max-width:820px){.hm-wrap{padding-left:20px;padding-right:20px}.hm-nav-links{display:none !important}.ap-h1{font-size:min(76px,16vw)}.ap-h2{font-size:38px}.ap-section{padding:60px 0 68px}.ap-hero{min-height:520px}
+  .ap-hero-shade{background:linear-gradient(0deg,rgba(19,36,29,.96) 0%,rgba(19,36,29,.78) 50%,rgba(19,36,29,.22) 100%)}}
+@media (max-width:560px){.ap-looks,.ap-places{grid-template-columns:1fr}.ap-look + .ap-look{border-left:0;border-top:2px solid #0A0A0B}.ap-grid{gap:22px 14px}}
+@media (prefers-reduced-motion:reduce){.ap-fig,.ap-card-img img,.ap-look{transition:none}}
+.ap-kicker-n{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:18px;letter-spacing:0;color:var(--k-brass)}
+/* Dress codes: four ruled cards. */
+.ap-codes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ap-code{display:flex;flex-direction:column;gap:10px;padding:22px 20px 20px;background:var(--k-panel);border:1px solid var(--k-line);border-top:3px double var(--k-rule)}
+.ap-code-n{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:18px;color:var(--k-brass)}
+.ap-code-h{font-size:28px;line-height:1.02}
+.ap-code-text{margin:0 0 auto;font-size:15px;line-height:1.55;color:var(--k-muted)}
+@media (max-width:1080px){.ap-codes{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.ap-codes{grid-template-columns:1fr}}
+</style>
+</helmet>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="ap-fadegrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"></stop><stop offset=".955" stop-color="#fff"></stop><stop offset="1" stop-color="#000"></stop></linearGradient><mask id="ap-fade" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#ap-fadegrad)"></rect></mask></defs></svg>
+<div style="min-height:100vh; background:var(--cream); color:var(--ink); font-family:Jost, 'Century Gothic', sans-serif;">
+<div style="border-bottom:1px solid var(--line);">
+<div class="hm-wrap hm-edge" style="padding-top:9px; padding-bottom:9px; justify-content:center; color:var(--gold);"><span>SINCE 1985</span></div>
+</div>
+
+<header style="border-bottom:1px solid var(--line);">
+<div class="hm-wrap" style="padding-top:18px; padding-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 28px;">
+<a href="Home.dc.html" aria-label="Incognito Menswear and Tux Shop, home" style="display:flex; align-items:stretch; text-decoration:none;">
+<span style="display:flex; align-items:center; padding:6px 0;"><svg role="img" aria-label="Incognito Menswear and Tux Shop" viewBox="-4 0 539 141.51" style="display:block; height:52px; width:auto; overflow:visible; --lg-bg:#F4F1EA;"><text transform="translate(0 69.19) scale(1.14 1)" style="fill:#0A0A0B; font-family:cesso, Plaster, Jost, sans-serif; font-size:79.08px; letter-spacing:-.04em; white-space:pre;" xml:space="preserve">INCOGN   TO</text><polygon fill="#7A1318" points="357.86 10.51 383.03 10.51 370.44 22.7 357.86 10.51"></polygon><polygon fill="#7A1318" points="368.54 134.86 357.86 96.53 370.57 22.7 380.23 99.97 368.54 134.86"></polygon><polygon style="fill:#0A0A0B;" points="335.31 9.94 321.65 31.46 321.83 9.94 335.31 9.94"></polygon><polygon style="fill:var(--lg-bg);" points="412.79 7.11 391.56 33.58 392.7 6.76 412.79 7.11"></polygon><polygon style="fill:#0A0A0B;" points="399.94 9.94 410.51 30.21 423.55 9.94 399.94 9.94"></polygon><text transform="translate(237.19 102.61)" style="fill:#0A0A0B; font-family:cesso, Plaster, Jost, sans-serif; font-size:24px;"><tspan x="0" y="0">Mens</tspan><tspan x="63.29" y="0" style="letter-spacing:-.05em;">w</tspan><tspan x="80.28" y="0">ear</tspan><tspan x="152.16" y="0" style="letter-spacing:-.05em;">T</tspan><tspan x="165.07" y="0">ux Shop</tspan></text><text transform="translate(362.4 101.36)" fill="#FFFFFF" font-family="cesso, Plaster, Jost, sans-serif" font-size="18">&amp;</text></svg></span>
+</a>
+<nav aria-label="Main" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 26px;">
+<span class="hm-nav-links" style="display:flex; gap:26px;">
+<a href="Home.dc.html#visit" class="hm-link" style="font-size:15px;">The store</a>
+<a href="Home.dc.html#shop" class="hm-link" style="font-size:15px;">Shop online</a>
+<a href="Main.dc.html" class="hm-link" style="font-size:15px;">Wedding parties</a>
+</span>
+<a href="Book.dc.html" class="hb is-small">Book a visit</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="ap-hero" aria-labelledby="ap-h">
+<img class="ap-hero-img" src="../art/dept-rehearsal.webp" alt="Groomsmen in suits seated among rows of chairs in a brick hall before the ceremony">
+<span class="ap-hero-shade" aria-hidden="true"></span>
+<div class="hm-wrap ap-hero-in">
+<span class="ap-kicker"><span class="ap-kicker-n">02</span> The wedding weekend · The night before</span>
+<h1 id="ap-h" class="hm-title ap-h1">Rehearsal</h1>
+<span class="ap-sub">The night before</span>
+<p class="ap-lede">You have to look good, just not quite as good as you’ll look tomorrow. Elevate your style for the rehearsal.</p>
+<span style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px;"><a href="#looks" class="hb">See the lookbook</a><a href="#codes" class="hb-line ap-line">Dress codes, decoded</a></span>
+</div>
+</section>
+
+<section id="looks" aria-labelledby="looks-h" class="ap-section">
+<div class="hm-wrap ap-head">
+<div style="display:flex; flex-direction:column; gap:12px;">
+<span class="ap-kicker">The lookbook</span>
+<h2 id="looks-h" class="hm-title ap-h2">Four looks for the night before</h2>
+</div>
+<p class="ap-intro">One step below the wedding: colour instead of black, a softer tie, and room to enjoy the evening. From the walk-through to the last round.</p>
+</div>
+<div class="ap-film">
+<div class="ap-band" aria-hidden="true"></div>
+<div class="ap-looks">
+<sc-for list="{{looks}}" as="l" hint-placeholder-count="4">
+<a class="ap-look" href="{{l.href}}" aria-label="{{l.aria}}">
+<span class="hm-edge ap-edge" aria-hidden="true"><span>{{l.label}}</span><span>▶ {{l.n}}</span></span>
+<span class="ap-stage">
+<span class="ap-fig" role="img" aria-label="{{l.alt}}"><svg viewBox="{{l.fig.vb}}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><image href="{{l.fig.render}}" x="{{l.fig.rx}}" y="{{l.fig.ry}}" width="{{l.fig.rw}}" height="{{l.fig.rh}}"></image><image href="{{l.fig.cut}}" x="0" y="0" width="{{l.fig.w}}" height="{{l.fig.h}}" mask="url(#ap-fade)"></image></svg></span>
+<span class="ap-num" aria-hidden="true">{{l.n}}</span>
+</span>
+<span class="ap-look-text">
+<span class="ap-look-name">{{l.name}}</span>
+<span class="ap-look-suit">{{l.suit}}</span>
+<span class="ap-look-note">{{l.note}}</span>
+<span style="margin-top:auto; padding-top:8px;"><span class="hb is-small">Shop this look</span></span>
+</span>
+</a>
+</sc-for>
+</div>
+<div class="ap-band" aria-hidden="true"></div>
+</div>
+</section>
+
+<section id="shop" aria-labelledby="shop-h" class="ap-section ap-shop">
+<div class="hm-wrap" style="display:flex; flex-direction:column; gap:34px;">
+<div class="ap-head" style="padding:0;">
+<div style="display:flex; flex-direction:column; gap:12px;">
+<span class="ap-kicker">Shop Rehearsal</span>
+<h2 id="shop-h" class="hm-title ap-h2">Suits for the night before</h2>
+</div>
+<p class="ap-intro">Order online, then come in to Penfield and we’ll tailor it to you before the weekend. Rentals for the whole party are arranged in the store.</p>
+</div>
+<div class="ap-grid">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="8">
+<a class="ap-card" href="{{p.href}}">
+<span class="ap-card-img"><img src="{{p.img}}" alt="{{p.alt}}" loading="lazy"></span>
+<span class="ap-card-line">{{p.line}}</span>
+<span class="ap-card-name">{{p.name}}</span>
+<span class="ap-card-price">{{p.price}}</span>
+</a>
+</sc-for>
+</div>
+<span><a href="Shop.dc.html" class="hb-line ap-line">See the whole shop</a></span>
+</div>
+</section>
+
+<section id="codes" aria-labelledby="codes-h" class="ap-section">
+<div class="hm-wrap" style="display:flex; flex-direction:column; gap:40px;">
+<div class="ap-head" style="padding:0;">
+<div style="display:flex; flex-direction:column; gap:12px;">
+<span class="ap-kicker">Dress codes, decoded</span>
+<h2 id="codes-h" class="hm-title ap-h2">What the invitation means</h2>
+</div>
+<p class="ap-intro">Rehearsal dinner invitations say a lot in two words. Here’s what each usually asks of you, and what we’d put you in.</p>
+</div>
+<div class="ap-codes">
+<sc-for list="{{codes}}" as="c" hint-placeholder-count="4">
+<article class="ap-code">
+<span class="ap-code-n">{{c.n}}</span>
+<h3 class="hm-title ap-code-h">{{c.name}}</h3>
+<p class="ap-code-text">{{c.text}}</p>
+<span class="ap-place-wear"><span>Wear</span> {{c.wear}}</span>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="ap-foot">
+<div class="hm-wrap" style="padding-top:28px; padding-bottom:28px; display:flex; flex-wrap:wrap; gap:12px 40px; justify-content:space-between; font-size:13px; line-height:1.6;">
+<span>Incognito Menswear &amp; Tux Shop · 1823 Penfield Rd, Penfield, NY 14526</span>
+<span><a href="Home.dc.html" class="ap-foot-link">All four departments</a></span>
+<a href="tel:+15855867846" class="ap-foot-link" style="font-weight:600;">(585) 586-7846</a>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // The suit photo laid over its Tuxedo Park mannequin (render frame from docs/shop/render/manifest.json).
+    const FIG = {
+      'french-blue-suit-0': [-100.78, -220.25, 697.56, 871.95],
+      'hunter-green-suit-0': [-97.21, -222.9, 694.42, 868.02],
+      'sterling-gray-suit-0': [-104.82, -219.2, 699.65, 874.56],
+      'blue-sharkskin-suit-0': [-101.54, -225.3, 701.07, 876.34]
+    };
+    const fig = (k) => { const f = FIG[k]; return { vb: f.join(' '), render: '../shop/render/park/' + k + '.webp', rx: f[0], ry: f[1], rw: f[2], rh: f[3], cut: '../shop/img/' + k + '-cut.webp', w: 500, h: 500 }; };
+    // Each suit opens straight to its page in the shop.
+    const shop = (handle) => 'Shop.dc.html?item=' + handle;
+
+    const looks = [
+      { n: '01', label: 'The walk-through', name: 'The walk-through', suit: 'French blue Madison', note: 'The run-through at the venue. Light, easy and a little bright, so you look the part without looking like tomorrow.', key: 'french-blue-suit-0', handle: 'french-blue-suit', alt: 'A French blue suit on a stand' },
+      { n: '02', label: 'The dinner', name: 'The rehearsal dinner', suit: 'Hunter green Madison', note: 'The colour of the night before. Rich enough for a long table and candlelight, never mistaken for the wedding suit.', key: 'hunter-green-suit-0', handle: 'hunter-green-suit', alt: 'A hunter green suit on a stand' },
+      { n: '03', label: 'The toasts', name: 'The toasts', suit: 'Sterling gray Madison', note: 'Sharp for the speeches and the photos, a step softer than black. Add a patterned tie and you’re set.', key: 'sterling-gray-suit-0', handle: 'sterling-gray-suit', alt: 'A sterling gray suit on a stand' },
+      { n: '04', label: 'The last round', name: 'The last round', suit: 'Blue sharkskin Madison', note: 'A little sheen for when the dinner turns into a night out. Lose the tie when the bar opens.', key: 'blue-sharkskin-suit-0', handle: 'blue-sharkskin-suit', alt: 'A blue sharkskin suit on a stand' }
+    ].map((l) => Object.assign(l, { fig: fig(l.key), href: shop(l.handle), aria: 'Look ' + l.n + ', ' + l.name + ': ' + l.suit + '. Shop this look.' }));
+
+    // Picked from docs/shop/catalog.json for the night before: greens, blues and lighter greys.
+    const products = [{"handle": "hunter-green-suit", "name": "Hunter Green suit", "line": "Madison line", "price": 399, "img": "../shop/img/hunter-green-suit-0-cut.webp", "alt": {"photo": "Hunter Green Madison Wedding Suit, shown on a form", "swatch": "Close-up of the hunter green fabric"}}, {"handle": "french-blue-suit", "name": "French Blue suit", "line": "Madison line", "price": 399, "img": "../shop/img/french-blue-suit-0-cut.webp", "alt": {"photo": "French Blue Madison Wedding Suit, shown on a form", "swatch": "Close-up of the French blue fabric"}}, {"handle": "solid-navy-suit", "name": "Navy suit", "line": "Madison line", "price": 399, "img": "../shop/img/solid-navy-suit-0-cut.webp", "alt": {"photo": "Navy Madison Wedding Suit, shown on a form", "swatch": "Close-up of the navy fabric"}}, {"handle": "sterling-gray-suit", "name": "Sterling Gray suit", "line": "Madison line", "price": 399, "img": "../shop/img/sterling-gray-suit-0-cut.webp", "alt": {"photo": "Sterling Gray Madison Wedding Suit, shown on a form", "swatch": "Close-up of the sterling gray fabric"}}, {"handle": "blue-sharkskin-suit", "name": "Blue Sharkskin suit", "line": "Madison line", "price": 399, "img": "../shop/img/blue-sharkskin-suit-0-cut.webp", "alt": {"photo": "Blue Sharkskin Madison Wedding Suit, shown on a form", "swatch": "Close-up of the blue fabric"}}, {"handle": "gray-madison-suit", "name": "Gray suit", "line": "Madison line", "price": 399, "img": "../shop/img/product-3-2za6w-0-cut.webp", "alt": {"photo": "Gray Madison Wedding Suit, shown on a form", "swatch": "Close-up of the gray fabric"}}, {"handle": "medium-gray-hampton-suit", "name": "Medium Gray suit", "line": "Hampton line", "price": 499, "img": "../shop/img/medium-gray-suit-0-cut.webp", "alt": {"photo": "Medium Gray Hampton Wedding Suit, shown on a form", "swatch": "Close-up of the medium gray fabric"}}, {"handle": "light-blue-sharkskin-madison-suit", "name": "Light Blue Sharkskin suit", "line": "Madison line", "price": 399, "img": "../shop/img/product-6-3xgh6-0-cut.webp", "alt": {"photo": "Light Blue Sharkskin Madison Wedding Suit, shown on a form", "swatch": "Close-up of the light blue fabric"}}].map((p) => ({ name: p.name, line: p.line, price: '$' + p.price, img: p.img, alt: p.alt, href: shop(p.handle) }));
+
+    const codes = [
+      { n: 'i', name: 'Cocktail', text: 'A suit and tie, dressed up but not formal. The most common rehearsal dinner code.', wear: 'Hunter green or French blue, a silk tie' },
+      { n: 'ii', name: 'Smart casual', text: 'A jacket is expected, a tie usually isn’t. Think restaurant patio or a family dinner.', wear: 'Sterling gray, open collar, loafers' },
+      { n: 'iii', name: 'Black tie optional', text: 'A tuxedo is welcome but a dark suit is fine. Rare the night before, but it happens.', wear: 'Navy or charcoal suit, a bow tie' },
+      { n: 'iv', name: 'Outdoor or daytime', text: 'Lighter colours and fabrics, and shoes that can handle grass.', wear: 'Light gray or beige, no waistcoat' }
+    ];
+    return { looks: looks, products: products, codes: codes };
+  }
+}
+</script>
+</body>
+</html>

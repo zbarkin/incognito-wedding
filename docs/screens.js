@@ -5,6 +5,7 @@ window.SCREEN_GROUPS = [
   ['The website', [
     ['home', 'Home', 'Home page', 'The welcome and the four online departments, then a visit band with the storefront, then the store'],
     ['aperitif', 'ShopAperitif', 'Aperitif · lookbook and shop', 'The first department: four looks for day one, the suits to buy, and the Finger Lakes guide (placeholders)'],
+    ['rehearsal', 'ShopRehearsal', 'Rehearsal · lookbook and shop', 'The second department: four looks for the night before, the suits to buy, and the dress codes decoded'],
     ['home-split', 'HomeSplit', 'Home page · side by side (earlier)', 'The earlier layout: store and online shop as two halves']
   ]],
   ['For the client', [
