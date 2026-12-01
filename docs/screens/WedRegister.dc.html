@@ -425,9 +425,12 @@ class Component extends DCLogic {
       siteKind: 'The Knot',
       site: 'theknot.com/us/claire-whitman-and-daniel-okafor'
     };
+    // Pick up where they left off: the booking step reads these details too.
+    try { Object.assign(this.state, JSON.parse(localStorage.getItem('incognito-registration')) || {}); } catch (e) {}
   }
   renderVals() {
     const s = this.state;
+    try { localStorage.setItem('incognito-registration', JSON.stringify(s)); } catch (e) {}
     const set = {};
     ['name', 'role', 'partner', 'email', 'phone', 'date', 'time', 'venue', 'city', 'heard', 'notes', 'site'].forEach((k) => {
       set[k] = (e) => this.setState({ [k]: e.target.value });

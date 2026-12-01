@@ -5,6 +5,7 @@
 <title>Book a visit · Step 4 of 4 · Incognito Menswear</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../dc-lite.js"></script>
+<script src="../../schedule.js"></script>
 </head>
 <body>
 <x-dc>
@@ -320,6 +321,12 @@ textarea.wf-input{height:auto;min-height:104px;padding:14px;resize:vertical;line
 @media (max-width:1180px){.wb-when{grid-template-columns:1fr}}
 @media (max-width:1080px){.wb-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wb-side > dc-import{grid-column:1 / -1;order:3}.wb-side .wf-side-foot{grid-column:1 / -1}}
 @media (max-width:620px){.wb-side{display:flex}.wb-day{height:40px;font-size:14px}.wb-cal{padding:12px}}
+
+/* After booking: the frame comes back developed. */
+.wb-done{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--k-brass);background:#F6F0E5;color:var(--k-text);font-size:15px}
+.wb-done-mark{font:12px/1 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.2em;color:var(--k-brass);text-shadow:0 0 6px rgba(201,162,75,.5)}
+.wb-err{margin:0;padding:10px 12px;border-left:2px solid #D9734A;background:rgba(217,115,74,.08);color:#1E1A15;font-size:15px}
+.wb-confirm[aria-busy="true"]{opacity:.7;cursor:progress}
 </style>
 </helmet>
 <div style="min-height:100vh; background:var(--cream); color:var(--ink); font-family:Jost, 'Century Gothic', sans-serif;">
@@ -442,12 +449,15 @@ textarea.wf-input{height:auto;min-height:104px;padding:14px;resize:vertical;line
 <div class="wf-side-in">
 <span id="g-who" class="wf-label">Who’s coming</span>
 <div class="wb-whos" role="group" aria-labelledby="g-who">
-<span class="wb-who is-you">Daniel (you)</span>
+<span class="wb-who is-you">{{youName}}</span>
 <sc-for list="{{guests}}" as="g" hint-placeholder-count="4"><button type="button" class="{{g.cls}}" aria-pressed="{{g.on}}" onClick="{{g.pick}}">{{g.name}}</button></sc-for>
 </div>
-<sc-if value="{{ready}}" hint-placeholder-val="{{true}}"><a href="BirchStatus.dc.html" class="hb wf-shutter wb-confirm">Confirm &amp; finish <span aria-hidden="true">→</span></a></sc-if>
+<sc-if value="{{liveReady}}" hint-placeholder-val="{{false}}"><button type="button" class="hb wf-shutter wb-confirm" disabled="{{busy}}" aria-busy="{{busy}}" onClick="{{confirm}}">{{confirmLabel}} <span aria-hidden="true">→</span></button></sc-if>
+<sc-if value="{{demoReady}}" hint-placeholder-val="{{true}}"><a href="BirchStatus.dc.html" class="hb wf-shutter wb-confirm">Confirm &amp; finish <span aria-hidden="true">→</span></a></sc-if>
 <sc-if value="{{notReady}}" hint-placeholder-val="{{false}}"><button type="button" class="hb wf-shutter wb-confirm" disabled>Pick a time to finish</button></sc-if>
-<p class="wf-hint" style="margin:0;">We’ll text a confirmation to (585) 555-0142. You can move the visit anytime from your party page.</p>
+<sc-if value="{{booked}}" hint-placeholder-val="{{false}}"><div class="wb-done" role="status"><span class="wb-done-mark" aria-hidden="true">DEVELOPED</span><span>Booked. See you then.</span></div><a href="BirchStatus.dc.html" class="hb wf-shutter wb-confirm">Go to your party page <span aria-hidden="true">→</span></a></sc-if>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><p class="wb-err" role="alert">{{bookErr}}</p></sc-if>
+<p class="wf-hint" style="margin:0;">{{confirmNote}}</p>
 </div>
 </aside>
 
@@ -467,9 +477,84 @@ textarea.wf-input{height:auto;min-height:104px;padding:14px;resize:vertical;line
 class Component extends DCLogic {
   constructor(...args) {
     super(...args);
-    this.state = { visit: 'consult', y: 2026, m: 10, day: 18, time: 17, who: { claire: true, james: false, victor: false, richard: false } };
+    // live: open days and times come from the shop's scheduler (window.IncognitoSchedule) and
+    // Confirm books for real. Otherwise (a preview with no server) the page shows sample times.
+    this.state = { visit: 'consult', y: 2026, m: 10, day: 18, time: 17, who: {},
+      live: false, days: null, liveSlots: null, slotAt: null, loadErr: '', busy: false, booked: null, bookErr: '' };
+  }
+  componentDidMount() {
+    const S = window.IncognitoSchedule;
+    if (!S || !S.live) return;
+    // Go live only once the scheduler answers (a site with no database keeps the sample times).
+    S.types().then(() => {
+      const now = new Date();
+      this.setState({ live: true, y: now.getFullYear(), m: now.getMonth(), day: null, time: null });
+      this.loadMonth(now.getFullYear(), now.getMonth(), this.state.visit, this.state.who);
+    }).catch(() => {});
+  }
+  saved(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
+  // Step 1 (about you), or the sample groom when the page is opened on its own.
+  registrant() {
+    const r = this.saved('incognito-registration') || { name: 'Daniel Okafor', email: 'daniel.okafor@example.com', phone: '(585) 555-0142', partner: 'Claire Whitman', contact: 'Text' };
+    const parts = String(r.name || '').trim().split(/\s+/);
+    return { first_name: parts[0] || 'Guest', last_name: parts.slice(1).join(' '), email: r.email || '', phone: r.phone || '', partner: r.partner || '', contact: r.contact || 'Text' };
+  }
+  // Who could come along: the partner from step 1 and the party from step 2 (not the groom himself).
+  people() {
+    const r = this.registrant();
+    const out = [];
+    if (r.partner) out.push({ id: 'partner', name: r.partner.split(/\s+/)[0], full: r.partner });
+    const party = this.saved('incognito-party');
+    const rows = party && Array.isArray(party.rows) ? party.rows : [
+      { id: 2, name: 'James Okafor', role: 'Best man' }, { id: 3, name: 'Victor Hale', role: 'Groomsman' }, { id: 4, name: 'Richard Okafor', role: 'Father of the groom' }];
+    rows.filter((p) => p.name && String(p.name).trim() && p.role !== 'Groom').forEach((p) => {
+      const first = String(p.name).trim().split(/\s+/)[0];
+      out.push({ id: 'p' + p.id, name: first + (p.role === 'Best man' ? ' · best man' : ''), full: String(p.name).trim() + (p.role ? ' (' + p.role + ')' : '') });
+    });
+    return out;
+  }
+  kind(visit) { return { consult: 'consult', measure: 'group_measure', private: 'private_shopping' }[visit] || 'consult'; }
+  size(who) { return 1 + Object.keys(who).filter((k) => who[k]).length; }
+  loadMonth(y, m, visit, who) {
+    this.setState({ days: null, loadErr: '' });
+    window.IncognitoSchedule.month(this.kind(visit), y, m, this.size(who))
+      .then((days) => { if (this.state.y === y && this.state.m === m) this.setState({ days: days }); })
+      .catch((e) => this.setState({ days: {}, loadErr: e.message }));
+  }
+  loadDay(d, visit, who) {
+    const s = this.state;
+    this.setState({ liveSlots: null, slotAt: null, time: null, bookErr: '' });
+    window.IncognitoSchedule.slots(this.kind(visit), window.IncognitoSchedule.ymd(s.y, s.m, d), this.size(who))
+      .then((list) => { if (this.state.day === d) this.setState({ liveSlots: list }); })
+      .catch((e) => this.setState({ liveSlots: [], loadErr: e.message }));
+  }
+  // The visit, or who's coming, changed: the open times can change with them.
+  refresh(visit, who) {
+    if (!this.state.live) return;
+    this.loadMonth(this.state.y, this.state.m, visit, who);
+    if (this.state.day) this.loadDay(this.state.day, visit, who);
+  }
+  confirm() {
+    const s = this.state;
+    if (s.busy || !s.slotAt || s.booked) return;      // one booking per press, however many presses
+    const r = this.registrant();
+    const coming = this.people().filter((p) => s.who[p.id]).map((p) => p.full);
+    this.setState({ busy: true, bookErr: '' });
+    window.IncognitoSchedule.book({ kind: this.kind(s.visit), starts_at: s.slotAt, party_size: this.size(s.who),
+      customer: { first_name: r.first_name, last_name: r.last_name, email: r.email, phone: r.phone },
+      notes: coming.length ? 'Also coming: ' + coming.join(', ') : '' })
+      .then((res) => {
+        if (res.ok) {
+          this.setState({ busy: false, booked: res.booking });
+          try { localStorage.setItem('incognito-visit', JSON.stringify(res.booking)); } catch (e) {}
+          return;
+        }
+        this.setState({ busy: false, bookErr: res.message || 'That didn’t work. Please pick another time.' });
+        if (res.code === 'slot_taken') { this.loadDay(s.day, s.visit, s.who); this.loadMonth(s.y, s.m, s.visit, s.who); }
+      });
   }
   fmt(t) {
+    if (typeof t === 'string') return t;        // live times arrive labelled, e.g. '4:30 PM'
     const h = t > 12 ? t - 12 : t;
     return h + ':00 ' + (t >= 12 ? 'PM' : 'AM');
   }
@@ -478,16 +563,19 @@ class Component extends DCLogic {
     let y = this.state.y;
     if (m < 0) { m = 11; y -= 1; }
     if (m > 11) { m = 0; y += 1; }
-    this.setState({ y: y, m: m, day: null, time: null });
+    this.setState({ y: y, m: m, day: null, time: null, slotAt: null, liveSlots: null });
+    if (this.state.live) this.loadMonth(y, m, this.state.visit, this.state.who);
   }
   renderVals() {
     const s = this.state;
-    const TODAY = new Date(2026, 10, 13);
+    const now = new Date();
+    const TODAY = s.live ? new Date(now.getFullYear(), now.getMonth(), now.getDate()) : new Date(2026, 10, 13);
     const HOURS = [[12, 17], [12, 19], null, [12, 19], [12, 19], [10, 17], [10, 17]];
     const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
     const WDS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     const CLOSED = { '2026-10-26': true, '2026-11-25': true, '2027-0-1': true };
+    const b = s.booked;
 
     const VISITS = [
       { id: 'consult', name: 'Wedding consultation', note: 'Styles, colors and timing for your date. Start here.' },
@@ -496,73 +584,62 @@ class Component extends DCLogic {
     ];
     const visits = VISITS.map((v) => {
       const on = s.visit === v.id;
-      return { name: v.name, note: v.note, on: on, cls: on ? 'wl-type is-on' : 'wl-type', bg: on ? '#F7F2E7' : '#F5F0E3', bd: on ? '#C9A24B' : '#DBD1BC', rim: on ? '#C9A24B' : '#8F9396', dot: on ? '#C9A24B' : 'transparent', pick: () => this.setState({ visit: v.id }) };
+      return { name: v.name, note: v.note, on: on, cls: on ? 'wl-type is-on' : 'wl-type',
+        pick: () => { if (s.visit === v.id || b) return; this.setState({ visit: v.id }); this.refresh(v.id, s.who); } };
     });
-    const visitName = (VISITS.find((v) => v.id === s.visit) || VISITS[0]).name;
+    const visitName = b ? b.label : (VISITS.find((v) => v.id === s.visit) || VISITS[0]).name;
 
     const lead = new Date(s.y, s.m, 1).getDay();
     const dim = new Date(s.y, s.m + 1, 0).getDate();
     const cells = [];
-    for (let i = 0; i < lead; i++) {
-      cells.push({ n: '', off: true, sel: false, cls: 'wb-day is-blank', vis: 'hidden', aria: 'Empty', bg: 'transparent', fg: 'transparent', bd: 'transparent', dot: 'transparent', weight: 400, deco: 'none', cursor: 'default', pick: () => {} });
-    }
+    for (let i = 0; i < lead; i++) cells.push({ n: '', off: true, sel: false, cls: 'wb-day is-blank', aria: 'Empty', pick: () => {} });
     for (let d = 1; d <= dim; d++) {
       const date = new Date(s.y, s.m, d);
       const dow = date.getDay();
       const past = date < TODAY;
-      const closed = !HOURS[dow] || !!CLOSED[s.y + '-' + s.m + '-' + d];
-      const off = past || closed;
+      const key = s.live && window.IncognitoSchedule.ymd(s.y, s.m, d);
+      // Live: a day is open when the scheduler has at least one time left on it.
+      const closed = s.live ? !past && !!s.days && !s.days[key] : !HOURS[dow] || !!CLOSED[s.y + '-' + s.m + '-' + d];
+      const waiting = s.live && !s.days;
+      const off = past || closed || waiting || !!b;
       const sel = s.day === d;
       const isToday = date.getTime() === TODAY.getTime();
       cells.push({
-        n: d,
-        off: off,
-        sel: sel,
-        cls: 'wb-day' + (sel ? ' is-on' : '') + (past ? ' is-past' : closed ? ' is-closed' : '') + (isToday ? ' is-today' : ''),
-        vis: 'visible',
-        aria: WD[dow] + ', ' + MONTHS[s.m] + ' ' + d + (past ? ', unavailable' : closed ? ', closed' : ''),
-        bg: sel ? '#C9A24B' : off ? 'transparent' : '#F5F0E3',
-        fg: sel ? '#0A0A0B' : off ? '#4A4B4E' : '#1E1A15',
-        bd: sel ? '#C9A24B' : off ? 'transparent' : '#E2DAC9',
-        dot: isToday ? (sel ? '#0A0A0B' : '#C9A24B') : 'transparent',
-        weight: sel ? 600 : 400,
-        deco: closed && !past ? 'line-through' : 'none',
-        cursor: off ? 'default' : 'pointer',
-        pick: () => this.setState({ day: d, time: null })
+        n: d, off: off, sel: sel,
+        cls: 'wb-day' + (sel ? ' is-on' : '') + (past ? ' is-past' : closed ? ' is-closed' : waiting ? ' is-past' : '') + (isToday ? ' is-today' : ''),
+        aria: WD[dow] + ', ' + MONTHS[s.m] + ' ' + d + (past ? ', unavailable' : closed ? (s.live ? ', no open times' : ', closed') : ''),
+        pick: () => { this.setState({ day: d, time: null, slotAt: null }); if (s.live) this.loadDay(d, s.visit, s.who); }
       });
     }
-    const prevOff = s.y === 2026 && s.m === 10;
-    const nextOff = s.y === 2027 && s.m === 0;
+    const monthsOut = (s.y - TODAY.getFullYear()) * 12 + s.m - TODAY.getMonth();
+    const prevOff = !!b || (s.live ? monthsOut <= 0 : s.y === 2026 && s.m === 10);
+    const nextOff = !!b || (s.live ? monthsOut >= 11 : s.y === 2027 && s.m === 0);
 
     const hasDay = !!s.day;
     let slots = [];
     let slotTitle = 'Open times';
     let hoursNote = '';
-    if (hasDay) {
+    if (hasDay) slotTitle = 'Open times · ' + WDS[new Date(s.y, s.m, s.day).getDay()] + ', ' + MONTHS[s.m].slice(0, 3) + ' ' + s.day;
+    if (hasDay && s.live) {
+      slots = (s.liveSlots || []).map((t) => {
+        const on = s.slotAt === t.starts_at;
+        return { label: t.time, aria: t.time, taken: !!b && !on, on: on, cls: 'wb-slot' + (on ? ' is-on' : ''),
+          pick: () => { if (!b) this.setState({ slotAt: t.starts_at, time: t.time, bookErr: '' }); } };
+      });
+      hoursNote = s.loadErr || (s.liveSlots === null ? 'Finding open times…' : slots.length ? 'Only open times are shown. All times are Penfield time.' : 'No open times left this day. Try another.');
+    } else if (hasDay) {
       const dow = new Date(s.y, s.m, s.day).getDay();
       const h = HOURS[dow];
-      slotTitle = 'Open times · ' + WDS[dow] + ', ' + MONTHS[s.m].slice(0, 3) + ' ' + s.day;
       for (let t = h[0]; t < h[1]; t++) {
         const taken = (s.day * 7 + t * 3) % 5 === 0;
         const on = s.time === t;
-        slots.push({
-          label: this.fmt(t),
-          aria: this.fmt(t) + (taken ? ', booked' : ''),
-          taken: taken,
-          on: on,
-          cls: 'wb-slot' + (on ? ' is-on' : '') + (taken ? ' is-taken' : ''),
-          bg: on ? '#C9A24B' : 'transparent',
-          fg: on ? '#0A0A0B' : taken ? '#6B6E71' : '#1E1A15',
-          bd: on ? '#C9A24B' : taken ? '#E2DAC9' : '#6B6E71',
-          deco: taken ? 'line-through' : 'none',
-          cursor: taken ? 'default' : 'pointer',
-          pick: () => this.setState({ time: t })
-        });
+        slots.push({ label: this.fmt(t), aria: this.fmt(t) + (taken ? ', booked' : ''), taken: taken, on: on,
+          cls: 'wb-slot' + (on ? ' is-on' : '') + (taken ? ' is-taken' : ''), pick: () => this.setState({ time: t }) });
       }
       hoursNote = WD[dow] + ' hours ' + this.fmt(h[0]) + ' to ' + this.fmt(h[1]) + '. Struck-through times are booked.';
     }
 
-    const ready = hasDay && s.time !== null && s.time !== undefined;
+    const ready = hasDay && (s.live ? !!s.slotAt : s.time !== null && s.time !== undefined);
     let whenText = 'Pick a day and a time';
     let whenStamp = '';
     if (hasDay) {
@@ -570,49 +647,41 @@ class Component extends DCLogic {
       const dow = new Date(s.y, s.m, s.day).getDay();
       whenText = WD[dow] + ', ' + MONTHS[s.m] + ' ' + s.day + (ready ? ' at ' + this.fmt(s.time) : ' · pick a time');
     }
+    if (b) whenText = b.date + ' at ' + b.time + (b.with ? ' with ' + b.with : '');
 
-    const GUESTS = [
-      { id: 'claire', name: 'Claire' },
-      { id: 'james', name: 'James · best man' },
-      { id: 'victor', name: 'Victor' },
-      { id: 'richard', name: 'Richard' }
-    ];
-    const guests = GUESTS.map((g) => {
+    const guests = this.people().map((g) => {
       const on = !!s.who[g.id];
-      return {
-        name: g.name, on: on,
-        cls: on ? 'wb-who is-on' : 'wb-who',
-        bg: on ? '#F7F2E7' : 'transparent',
-        fg: on ? '#1E1A15' : '#6B5D4B',
-        bd: on ? '#C9A24B' : '#DBD1BC',
-        pick: () => this.setState({ who: Object.assign({}, s.who, { [g.id]: !on }) })
-      };
+      return { name: g.name, on: on, cls: on ? 'wb-who is-on' : 'wb-who',
+        pick: () => { if (b) return; const who = Object.assign({}, s.who, { [g.id]: !on }); this.setState({ who: who }); this.refresh(s.visit, who); } };
     });
+    const reg = this.registrant();
+    const viaEmail = reg.contact === 'Email' || !reg.phone;
+    const confirmTo = viaEmail ? 'email a confirmation to ' + reg.email : 'text a confirmation to ' + reg.phone;
 
     return {
       visits: visits,
       visitName: visitName,
-      cal: {
-        title: MONTHS[s.m] + ' ' + s.y,
-        cells: cells,
-        prevOff: prevOff,
-        nextOff: nextOff,
-        prevOpacity: prevOff ? 0.35 : 1,
-        nextOpacity: nextOff ? 0.35 : 1,
-        prev: () => this.shift(-1),
-        next: () => this.shift(1)
-      },
+      cal: { title: MONTHS[s.m] + ' ' + s.y, cells: cells, prevOff: prevOff, nextOff: nextOff, prev: () => this.shift(-1), next: () => this.shift(1) },
       hasDay: hasDay,
       noDay: !hasDay,
       slots: slots,
       slotTitle: slotTitle,
       hoursNote: hoursNote,
-      ready: ready,
-      notReady: !ready,
+      demoReady: ready && !s.live,
+      liveReady: ready && s.live && !b,
+      notReady: !ready && !b,
+      booked: !!b,
+      busy: s.busy,
+      confirmLabel: s.busy ? 'Booking…' : 'Confirm & book',
+      confirm: () => this.confirm(),
+      bookErr: s.bookErr,
+      hasErr: !!s.bookErr,
+      confirmNote: b ? 'You’re booked. We’ll ' + confirmTo.replace('a confirmation', 'the details') + '.' : 'We’ll ' + confirmTo + '. You can move the visit anytime from your party page.',
       whenText: whenText,
       whenStamp: whenStamp,
-      whenColor: ready ? '#1E1A15' : '#9D7B2F',
+      whenColor: ready || b ? '#1E1A15' : '#9D7B2F',
       calMonth: String(s.m + 1).padStart(2, '0'),
+      youName: reg.first_name + ' (you)',
       guests: guests
     };
   }

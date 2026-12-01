@@ -454,11 +454,24 @@ class Component extends DCLogic {
         { id: 9, name: 'Owen Whitman', role: 'Ring bearer', phone: '', away: false }
       ]
     };
+    // Pick up the saved party (the booking step offers these people as who's coming), and put
+    // the groom from step 1 on the first line.
+    try {
+      const saved = JSON.parse(localStorage.getItem('incognito-party'));
+      if (saved && Array.isArray(saved.rows) && saved.rows.length) {
+        this.state.rows = saved.rows;
+        this.state.textInvites = saved.textInvites !== false;
+        this.nextId = Math.max(100, ...saved.rows.map((r) => r.id + 1));
+      }
+      const reg = JSON.parse(localStorage.getItem('incognito-registration'));
+      if (reg && reg.name) this.state.rows = this.state.rows.map((r) => (r.locked ? Object.assign({}, r, { name: reg.name, phone: reg.phone || r.phone }) : r));
+    } catch (e) {}
   }
   patch(id, change) {
     this.setState({ rows: this.state.rows.map((r) => (r.id === id ? Object.assign({}, r, change) : r)) });
   }
   renderVals() {
+    try { localStorage.setItem('incognito-party', JSON.stringify({ rows: this.state.rows, textInvites: this.state.textInvites })); } catch (e) {}
     const ROLES = ['Groom', 'Best man', 'Groomsman', 'Usher', 'Father of the groom', 'Father of the bride', 'Ring bearer', 'Other'];
     const PLURAL = { 'Best man': 'Best men', Groomsman: 'Groomsmen', Usher: 'Ushers', 'Ring bearer': 'Ring bearers', 'Father of the groom': 'Fathers of the groom', 'Father of the bride': 'Fathers of the bride' };
     const list = this.state.rows;
