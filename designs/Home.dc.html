@@ -84,6 +84,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 .hs-reel-h{margin:0;font-size:clamp(36px,3.9vw,60px);line-height:1;padding-bottom:.1em}
 .hs-reel-h em{font-style:normal;color:#C9A24B}
 .hs-reel-p{margin:0;max-width:360px;font-size:17px;line-height:1.55;color:#B9BDBF;border-left:1px solid #C9A24B;padding-left:18px}
+.hs-reel-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;--b-bg:#F4F1EA;--b-fg:#0A0A0B;--b-hov:#C9A24B;--b-hfg:#0A0A0B;--l-c:#F4F1EA;--l-h:#0A0A0B}
+@media (max-width:560px){.hs-reel-acts,.hs-reel-acts a{width:100%}}
 .hs-reel-stage{grid-column:2;position:relative;height:var(--reel-h);width:calc(var(--reel-h) * .75)}
 .hs-reel-stage video{display:block;width:100%;height:100%;object-fit:cover}
 @media (max-width:900px){
@@ -192,6 +194,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <span class="hs-reel-kick"><span>Since 1985</span><span>Penfield, NY</span></span>
 <h2 id="reel-h" class="hm-title hs-reel-h">Arrive incognito.<br><em>Leave unforgettable.</em></h2>
 <p class="hs-reel-p">Every tux is cut, fitted and finished by hand, so the only thing anyone notices is you.</p>
+<div class="hs-reel-acts">
+<a href="WedRegister.dc.html" class="hb">Book your wedding</a>
+<a href="#shop" class="hb-line">Shop our deals</a>
+</div>
 </div>
 <div class="hs-reel-stage">
 <video autoplay muted loop playsinline preload="metadata" poster="../video/home-reel.jpg" aria-label="A tuxedo jacket being stitched together on a mannequin">
