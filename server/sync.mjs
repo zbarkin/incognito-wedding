@@ -3,14 +3,16 @@
 //   2. works through the outbox: pushes new, moved and cancelled bookings to BridalLive, and
 //      sends booking confirmations and reminders
 //   3. pulls BridalLive's calendar (counter bookings) in, so those times are blocked here too
-//   4. queues tomorrow's reminders and frees lapsed holds
+//   4. pulls the photos Incognito is tagged in (pending staff approval)
+//   5. queues tomorrow's reminders and frees lapsed holds
 // Each step is safe to repeat. Anything that fails stays in the outbox and is retried with
 // backoff. Run on a schedule (Vercel cron, every few minutes) and right after each booking.
 import { sendMessage } from './messenger.mjs';
+import { pullTagged } from './social.mjs';
 
 const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 
-export async function runSync({ db, bl, map = {}, env = process.env, only } = {}) {
+export async function runSync({ db, bl, map = {}, env = process.env, only, ig = null } = {}) {
   const runId = await db.rpc('start_sync_run', { p_job: only || 'full' });
   const summary = { mapped: null, outbox: { done: 0, failed: 0, skipped: 0 }, pulled: null, reminders: 0, errors: [] };
   let ok = true;
@@ -18,6 +20,10 @@ export async function runSync({ db, bl, map = {}, env = process.env, only } = {}
     if (bl && only !== 'outbox') summary.mapped = await mapCatalog(db, bl, map);
     summary.outbox = await processOutbox({ db, bl, env, map });
     if (bl && only !== 'outbox') summary.pulled = await pullAppointments(db, bl, env);
+    // Tagged photos: a failure here never stops the bookings sync.
+    if (ig && only !== 'outbox') {
+      try { summary.tagged = await pullTagged(db, ig); } catch (e) { summary.errors.push(e.message); }
+    }
     if (only !== 'outbox') {
       summary.reminders = await db.rpc('queue_reminders');
       await db.rpc('release_expired_holds');

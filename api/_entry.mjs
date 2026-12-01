@@ -1,5 +1,5 @@
 // Shared Vercel entry for the API (server/index.mjs). Vercel routes each area through its own
-// catch-all file (api/shop/, api/schedule/, api/sync/); all of them land here.
+// catch-all file (api/shop/, api/schedule/, api/sync/, api/social/); all of them land here.
 import { apiFromEnv } from '../server/index.mjs';
 
 let api = null;

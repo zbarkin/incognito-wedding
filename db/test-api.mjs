@@ -136,6 +136,55 @@ await test('cancelling needs the booking\'s email, then cancels in BridalLive to
   assert(a.status === 'Cancelled', a.status);
 });
 
+console.log('Tagged photos (stand-in Instagram)');
+
+await test('the sync pulls tagged posts in as pending, and nothing shows until staff approve', async () => {
+  const s = await call('POST', '/api/social/sync');
+  // (The scheduled sync earlier in these tests already pulled them in, so none are new here.)
+  assert(s.status === 200 && s.body.seen === 7 && s.body.live === false, JSON.stringify(s.body));
+  const pub = await call('GET', '/api/social/tagged');
+  assert(pub.status === 200 && pub.body.posts.length === 0, 'shown before approval: ' + JSON.stringify(pub.body));
+  const q = await call('GET', '/api/social/review');
+  assert(q.body.posts.length === 7 && q.body.posts.every((p) => p.status === 'pending'));
+});
+
+await test('approving a post puts it on the site; hiding takes it off', async () => {
+  const q = (await call('GET', '/api/social/review')).body.posts;
+  const a = await call('POST', '/api/social/review', { id: q[0].id, status: 'approved', alt: 'A prom crew in black tuxedos', by: 'Jess' });
+  assert(a.status === 200 && a.body.post.status === 'approved', JSON.stringify(a.body));
+  await call('POST', '/api/social/review', { id: q[1].id, status: 'approved' });
+  let pub = (await call('GET', '/api/social/tagged')).body.posts;
+  assert(pub.length === 2 && pub.some((p) => p.alt === 'A prom crew in black tuxedos'), JSON.stringify(pub));
+  await call('POST', '/api/social/review', { id: q[1].id, status: 'hidden' });
+  pub = (await call('GET', '/api/social/tagged')).body.posts;
+  assert(pub.length === 1, 'hidden post still shown');
+});
+
+await test('pulling again keeps the review decisions and adds nothing twice', async () => {
+  const s = await call('POST', '/api/social/sync');
+  assert(s.body.added === 0 && s.body.gone === 0, JSON.stringify(s.body));
+  assert((await call('GET', '/api/social/tagged')).body.posts.length === 1);
+});
+
+await test('a post that is no longer tagged stops showing', async () => {
+  const shown = (await call('GET', '/api/social/tagged')).body.posts[0];
+  const ig = api.ig;
+  const orig = ig.tagged;
+  ig.tagged = async () => (await orig()).filter((p) => p.username !== shown.username);   // that post was untagged
+  const s = await call('POST', '/api/social/sync');
+  ig.tagged = orig;
+  assert(s.body.gone === 1, JSON.stringify(s.body));
+  assert((await call('GET', '/api/social/tagged')).body.posts.length === 0);
+});
+
+await test('the review queue and approving need the staff secret off localhost', async () => {
+  const strict = await apiFromEnv({ ...process.env, LOCAL_DB_DIR: 'memory', CRON_SECRET: '', STAFF_SECRET: 'staff-pass' });
+  const r1 = await strict(new Request('https://shop.example/api/social/review'));
+  const r2 = await strict(new Request('https://shop.example/api/social/review', { headers: { authorization: 'Bearer staff-pass' } }));
+  const r3 = await strict(new Request('https://shop.example/api/social/tagged'));
+  assert(r1.status === 401 && r2.status === 200 && r3.status === 200, [r1.status, r2.status, r3.status].join(' '));
+});
+
 await test('the sync can\'t be triggered from outside without the secret', async () => {
   const strict = await apiFromEnv({ ...process.env, LOCAL_DB_DIR: 'memory', CRON_SECRET: 's3cret' });
   const r1 = await strict(new Request('https://shop.example/api/sync/run'));

@@ -19,7 +19,7 @@ import { processOutbox, pullAppointments, runSync } from './sync.mjs';
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function createScheduleApi({ db, bl, map = {}, env = process.env }) {
+export function createScheduleApi({ db, bl, map = {}, env = process.env, ig = null }) {
   const tz = env.SHOP_TZ || 'America/New_York';
   const mode = env.SCHEDULE_MODE === 'bridallive' && bl ? 'bridallive' : 'local';
   const step = Number(env.SLOT_STEP_MINUTES || 30);
@@ -134,7 +134,7 @@ export function createScheduleApi({ db, bl, map = {}, env = process.env }) {
       if (path === '/api/schedule/cancel' && req.method === 'POST') return await cancel(await req.json().catch(() => ({})));
       if (path === '/api/sync/run' && (req.method === 'GET' || req.method === 'POST')) {
         if (!cronAllowed(req)) return fail(401, 'Not allowed.');
-        return ok(await runSync({ db, bl, map, env }));
+        return ok(await runSync({ db, bl, map, env, ig }));
       }
       return fail(404, 'Not found.');
     } catch (e) {

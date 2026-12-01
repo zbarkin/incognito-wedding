@@ -2,7 +2,7 @@
 //   BridalLive  the real one when its keys are set, otherwise the stand-in (mock)
 //   database    Supabase when its keys are set, otherwise the local Postgres (see server/db.mjs)
 // and returns one handler for every /api/* route: the shop (/api/shop/*) and scheduling
-// (/api/schedule/*, /api/sync/*).
+// (/api/schedule/*, /api/sync/*), and the Tagged photo feed (/api/social/*).
 import { readFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -11,6 +11,7 @@ import { mockBridalLive } from './mock-bridallive.mjs';
 import { createShopApi } from './shop-api.mjs';
 import { createScheduleApi } from './schedule-api.mjs';
 import { openDb } from './db.mjs';
+import { createSocialApi, instagramFromEnv } from './social.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 // Local keys live in .env at the repo root (git-ignored), e.g. BRIDALLIVE_API_KEY=...
@@ -40,9 +41,13 @@ export async function apiFromEnv(env = process.env) {
   const db = await openDb(env);
   console.log('[api] database: ' + (db ? db.kind : 'none (booking switched off)'));
   const shop = createShopApi({ loadCatalog, client, map, env });
-  const schedule = createScheduleApi({ db, bl: client, map, env });
-  const handler = async (req) => (await shop(req)) || (await schedule(req));
+  const ig = instagramFromEnv(env);
+  console.log('[api] Instagram: ' + (ig.live ? 'connected' : 'stand-in (no account connected)'));
+  const schedule = createScheduleApi({ db, bl: client, map, env, ig });
+  const social = createSocialApi({ db, ig, env });
+  const handler = async (req) => (await shop(req)) || (await schedule(req)) || (await social(req));
   handler.db = db;
   handler.bl = client;
+  handler.ig = ig;
   return handler;
 }

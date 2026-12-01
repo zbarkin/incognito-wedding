@@ -91,3 +91,33 @@ To take a deposit instead of the full price: `PAYMENT_DUE=300 node scripts/serve
 1. Switch the server's keys and `BRIDALLIVE_BASE` to live (`app.bridallive.com`).
 2. Run the match report against live, and fix any gaps.
 3. Place one real order and refund it.
+
+## Tagged photos (Instagram)
+
+The Tagged bar on the Miami prom page shows Instagram posts that tag the shop. The server pulls them, staff approve them, and only approved ones appear on the site (`social.mjs`, migration `20261201000008_social_tagged.sql`).
+
+```
+Instagram (Meta Graph API)  ->  sync (/api/sync/run, or "Check Instagram now")  ->  social_posts (pending)
+staff approve on StaffSocial.dc.html  ->  /api/social/tagged (approved only)  ->  Tagged bar
+```
+
+- **Nothing shows until staff approve it.** Anyone can tag the shop, and many of these posts show students at prom, so a person decides what goes up. Staff can hide a post later, and write a description for screen readers.
+- **Untagged or deleted posts stop showing** on the next sync.
+- **Until the account is connected,** a stand-in returns the seven placeholder photos in `docs/art/tagged`, so pulling, approving and showing can all be tried on the local preview. The bar shows the placeholders until at least three posts are approved.
+
+### Connecting the shop's Instagram
+
+The shop (not this code) sets these up:
+
+1. **Make the shop's Instagram a Business or Creator account** and link it to the shop's Facebook Page (Instagram app: Settings, Account type and tools).
+2. **Create a Meta app** at developers.facebook.com (type: Business) and add the Instagram Graph API product.
+3. **Give it access to the account's tagged posts.** The app needs the Instagram and Page read permissions Meta lists for the "tags" edge of an Instagram user (at the time of writing: `instagram_basic`, `instagram_manage_comments`, `pages_show_list`, `pages_read_engagement`). Check Meta's current docs: permission names change.
+4. **Make a token that doesn't expire:** in Meta Business settings, add a System User, give it the app and the Instagram account, and generate a token with those permissions.
+5. **Find the Instagram account id** (Graph API Explorer: `me/accounts?fields=instagram_business_account`).
+6. **Add to the server's settings** (Vercel project settings, never in the code or the browser):
+   - `IG_USER_ID`: the Instagram business account id
+   - `IG_ACCESS_TOKEN`: the System User token
+   - `STAFF_SECRET`: a password for the staff review screen and its endpoints (without it they only answer on localhost)
+   - optional `IG_GRAPH_VERSION`, e.g. `v21.0`
+
+The scheduled sync then pulls tagged posts on every run. Instagram's image addresses expire after a while, so each sync refreshes them.

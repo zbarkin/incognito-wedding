@@ -90,7 +90,8 @@ window.SCREEN_GROUPS = [
     ['staff-appointments', 'StaffAppointments', 'Appointments', 'The week’s calendar, with check-in and reminders'],
     ['staff-orders', 'StaffOrders', 'Orders', 'Rental warehouse orders, from waiting on the party to checked in'],
     ['staff-pickups', 'StaffPickups', 'Pickups & returns', 'The counter: hand-offs with a checklist, returns with condition check-in'],
-    ['staff-customers', 'StaffCustomers', 'Customers', 'Everyone who’s rented or bought, with sizes and history']
+    ['staff-customers', 'StaffCustomers', 'Customers', 'Everyone who’s rented or bought, with sizes and history'],
+    ['staff-social', 'StaffSocial', 'Tagged photos', 'Approve the Instagram posts that tag the shop before they show on the site'],
   ]],
   ['Shop', [
     ['shop', 'Shop', 'The shop · Kodak', 'Every suit and dinner jacket to buy, on a retro chrome stand (checkout not connected yet)'],
