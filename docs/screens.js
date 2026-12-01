@@ -16,6 +16,7 @@ window.SCREEN_GROUPS = [
     ['wed-book', 'WedBook', 'Wedding · 4 Book a visit', 'The registration sequence in the final styling, step 4'],
     ['wed-status', 'WedStatus', 'Wedding · Party status', 'The registration sequence in the final styling, the party page after booking'],
     ['deals', 'Deals', 'Shop our deals', 'Sale suits and dinner jackets, from docs/shop/deals.json'],
+    ['site-map', 'SiteMap', 'Site map', 'Every page on the site, by wedding, prom, the shop, the store and custom'],
     ['visit', 'Visit', 'Book a visit (final styling)', 'The general booking page: every kind of visit, live times'],
     ['svc-rental', 'ServiceRental', 'In the store · Tux and suit rental', 'Service page linked from the home page list'],
     ['svc-suits', 'ServiceSuits', 'In the store · Suits to buy', 'Service page linked from the home page list'],
