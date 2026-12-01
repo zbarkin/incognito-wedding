@@ -46,7 +46,7 @@ export async function apiFromEnv(env = process.env) {
   console.log('[api] Instagram: ' + (ig.live ? 'connected' : 'stand-in (no account connected)'));
   const schedule = createScheduleApi({ db, bl: client, map, env, ig });
   const social = createSocialApi({ db, ig, env });
-  const prom = createPromApi({ db });
+  const prom = createPromApi({ db, env });
   const handler = async (req) => (await shop(req)) || (await schedule(req)) || (await social(req)) || (await prom(req));
   handler.db = db;
   handler.bl = client;

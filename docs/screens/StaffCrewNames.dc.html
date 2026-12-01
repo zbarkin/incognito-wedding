@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff · Crew names</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Rokkitt:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../kodak-kit.css">
+<style>
+a.kk-shutter,a.kk-shutter:hover{color:#15130F}a.kk-leader:hover,a.kk-grease:hover{color:#EEE7D9}
+body{margin:0;background:#121110}
+a{color:#C9A66B}a:hover{color:#E2C48E}
+.fld:focus{outline:none;border-color:#C9A66B !important;box-shadow:0 0 0 3px rgba(201,166,107,.25)}
+.fld::placeholder{color:#8E8676}
+.btn:hover{background:#D4B47A !important}
+.ghost:hover{border-color:#C9A66B !important}
+.row:hover{background:#1F1C18 !important}
+.nav:hover{background:#1A1816 !important}
+a:focus-visible,button:focus-visible{outline:2px solid #E2C48E;outline-offset:2px}
+.sc-card{display:flex;flex-direction:column;background:#1A1816;border:1px solid #38322A}
+.sc-card.is-approved{border-color:#6E8C5A}
+.sc-card.is-hidden{opacity:.55}
+.sc-pic{position:relative;display:block;aspect-ratio:1;background:#0B0A09;overflow:hidden}
+.sc-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.sc-state{position:absolute;left:8px;top:8px;padding:5px 8px;font:600 10px/1 Archivo,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:#121110;color:#EEE7D9}
+.sc-state.is-approved{background:#6E8C5A;color:#121110}
+.sc-state.is-pending{background:#C9A66B;color:#121110}
+.sc-acts{display:flex;gap:8px}
+.sc-acts button{flex:1 1 0;height:40px;border:1px solid #38322A;background:transparent;color:#EEE7D9;font:600 13px Archivo,sans-serif;cursor:pointer}
+.sc-acts button.is-yes{background:#C9A66B;border-color:#C9A66B;color:#15130F}
+.sc-acts button:hover{border-color:#C9A66B}
+.sc-acts button[disabled]{opacity:.45;cursor:default}
+.sc-alt{box-sizing:border-box;width:100%;height:40px;padding:0 10px;background:#121110;border:1px solid #38322A;color:#EEE7D9;font:14px Archivo,sans-serif}
+.sc-alt:focus{outline:none;border-color:#C9A66B}
+.sc-tab{height:38px;padding:0 14px;background:transparent;border:1px solid #38322A;color:#A39A8B;font:600 13px Archivo,sans-serif;cursor:pointer}
+.sc-tab.is-on{background:#221F1B;border-color:#C9A66B;color:#EEE7D9}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</helmet>
+<div style="min-height:100vh; background:#121110; color:#EEE7D9; font-family:Archivo, sans-serif; color-scheme:dark; display:flex; flex-wrap:wrap;">
+
+<dc-import name="StaffNav" current="names" hint-size="232px,100%"></dc-import>
+
+<main style="flex:999 1 600px; min-width:0; box-sizing:border-box; padding:32px 40px 56px; display:flex; flex-direction:column; gap:24px;">
+<div style="display:flex; flex-direction:column; gap:6px; max-width:760px;">
+<span style="font-stretch:125%; font-weight:600; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:#C9A66B;">Prom crews</span>
+<h1 style="margin:0; font-family:Rokkitt, serif; font-weight:600; font-size:42px; line-height:1;">Crew names</h1>
+<p style="margin:0; font-size:15px; line-height:1.5; color:#A39A8B;">Names crews typed themselves. They’ve already passed the word filter, but they don’t show on the public leaderboard until you approve them. Reject anything rude, a dig at someone, a drug or drinking joke, or anything you wouldn’t put in the shop window: the crew gets a generated name instead.</p>
+</div>
+<div role="group" aria-label="Show" style="display:flex; flex-wrap:wrap; gap:8px;">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2"><button type="button" class="{{t.cls}}" aria-pressed="{{t.on}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</div>
+<sc-if value="{{hasNote}}" hint-placeholder-val="{{false}}"><p role="status" style="margin:0; padding:12px 14px; border:1px solid #38322A; background:#1A1816; font-size:15px;">{{note}}</p></sc-if>
+<ul style="list-style:none; margin:0; padding:0; display:flex; flex-direction:column; border-top:1px solid #38322A;">
+<sc-for list="{{crews}}" as="c" hint-placeholder-count="5">
+<li class="row" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; padding:16px 12px; border-bottom:1px solid #38322A;">
+<span style="flex:1 1 260px; display:flex; flex-direction:column; gap:4px; min-width:0;"><strong style="font-family:Rokkitt, serif; font-size:24px; font-weight:600; color:#EEE7D9; overflow-wrap:anywhere;">{{c.crew}}</strong><span style="font-size:13px; color:#A39A8B;">{{c.meta}}</span></span>
+<span class="{{c.stateCls}}" style="flex:0 0 auto;">{{c.stateLabel}}</span>
+<span class="sc-acts" style="flex:0 0 220px;"><button type="button" class="is-yes" disabled="{{c.isOk}}" onClick="{{c.approve}}">Approve</button><button type="button" onClick="{{c.reject}}">Reject</button></span>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p style="margin:0; font-size:15px; color:#A39A8B;">{{emptyText}}</p></sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { tab: 'pending', crews: null, note: '' };
+  }
+  base() {
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port;
+    return local || /\.vercel\.app$/.test(location.hostname) ? location.origin + '/api/prom' : '';
+  }
+  auth() {
+    let k = '';
+    try { k = sessionStorage.getItem('incognito-staff') || ''; } catch (e) {}
+    if (!k && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      k = window.prompt('Staff password') || '';
+      try { sessionStorage.setItem('incognito-staff', k); } catch (e) {}
+    }
+    return k ? { authorization: 'Bearer ' + k } : {};
+  }
+  componentDidMount() { this.load(); }
+  load(tab) {
+    const b = this.base();
+    const t = tab || this.state.tab;
+    if (!b) { this.setState({ crews: [], note: 'Crew names live on the shop’s server. Open this page on the test site or the local preview.' }); return; }
+    fetch(b + '/review-names?status=' + (t === 'all' ? 'all' : 'pending'), { headers: this.auth() }).then((r) => r.json().then((d) => ({ r, d })))
+      .then(({ r, d }) => {
+        if (r.status === 401) { try { sessionStorage.removeItem('incognito-staff'); } catch (e) {} this.setState({ crews: [], note: 'That staff password didn’t work. Reload to try again.' }); return; }
+        this.setState({ crews: d.crews || [] });
+      })
+      .catch(() => this.setState({ crews: [], note: 'Couldn’t reach the shop’s server.' }));
+  }
+  review(c, status) {
+    fetch(this.base() + '/review-names', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, this.auth()), body: JSON.stringify({ event_id: c.event_id, status: status, by: 'Staff' }) })
+      .then((r) => r.json()).then((d) => {
+        if (!d.ok) { this.setState({ note: d.message || 'That didn’t work.' }); return; }
+        this.setState({ note: status === 'ok' ? c.crew + ' approved. It shows on the leaderboard now.' : c.crew + ' rejected. The crew is now ' + d.crew.crew + '.' });
+        this.load();
+      });
+  }
+  renderVals() {
+    const s = this.state;
+    const all = s.crews || [];
+    const fmt = (v) => { const d = v ? new Date(String(v).slice(0, 10) + 'T12:00:00') : null; return d && !isNaN(d) ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : ''; };
+    const tabs = [['pending', 'Waiting'], ['all', 'All custom names']].map(([id, label]) => {
+      const on = s.tab === id;
+      return { label: label + (on && s.crews ? ' · ' + all.length : ''), on: on, cls: on ? 'sc-tab is-on' : 'sc-tab', pick: () => { this.setState({ tab: id, crews: null }); this.load(id); } };
+    });
+    const crews = all.map((c) => ({
+      crew: c.crew,
+      meta: c.code + ' · ' + c.school + ' · prom ' + fmt(c.prom_date) + ' · driver ' + (c.driver || '?') + ' · ' + c.size + ' in the crew' + (c.reviewed_by ? ' · reviewed by ' + c.reviewed_by : ''),
+      stateCls: 'sc-state is-' + (c.status === 'ok' ? 'approved' : 'pending'), stateLabel: c.status === 'ok' ? 'Approved' : 'Waiting',
+      isOk: c.status === 'ok',
+      approve: () => this.review(c, 'ok'), reject: () => this.review(c, 'rejected')
+    }));
+    return {
+      tabs: tabs, crews: crews,
+      hasNote: !!s.note, note: s.note,
+      empty: s.crews !== null && crews.length === 0,
+      emptyText: s.tab === 'pending' ? 'No names waiting. New custom names show up here as crews are made.' : 'No custom names yet.'
+    };
+  }
+}
+</script>
+</body>
+</html>

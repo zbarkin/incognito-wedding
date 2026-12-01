@@ -14,13 +14,36 @@
 // the game in the browser; a determined cheat could send a fake one, so the shop should check the
 // top 10 before awarding anything big (or move scoring to the server later).
 //
+//   GET  /api/prom/names?school=&date=&n=5   fresh generated names, none already taken at that prom
+//   POST /api/prom/name   { code, name }    the driver renames the crew
+//   GET  /api/prom/review-names[?status=all]  custom names waiting for staff                (staff only)
+//   POST /api/prom/review-names { event_id, status: 'ok'|'rejected', by? }  approve, or reject for a generated name (staff only)
+//
 // Each person can ride in one crew per prom (a school and its date); the database enforces it.
+// Crew names are unique per prom. Generated names are fine straight away; custom names must pass
+// the word filter (crew-names.mjs) and then wait for staff before they show anywhere public.
 
 // The crew badges a driver can pick (drawn in the page).
 export const LOGOS = ['flamingo', 'palm', 'sun', 'wave', 'star', 'dice'];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function createPromApi({ db }) {
+import { checkName, isGenerated, suggestNames, generateName } from './crew-names.mjs';
+
+export function createPromApi({ db, env = process.env }) {
+  function staffAllowed(req) {
+    const secret = env.STAFF_SECRET;
+    if (!secret) return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(req.url);
+    return req.headers.get('authorization') === 'Bearer ' + secret;
+  }
+  // A typed or generated name, checked: { name, custom } or { error }.
+  function vetName(raw, taken = []) {
+    const t = String(raw || '').trim();
+    if (!t) return { name: generateName(taken), custom: false };
+    if (isGenerated(t)) return { name: t, custom: false };
+    const c = checkName(t);
+    if (!c.ok) return { error: c.reason };
+    return { name: c.name, custom: !isGenerated(c.name) };
+  }
   return async function handle(req) {
     const url = new URL(req.url);
     const path = url.pathname;
@@ -34,7 +57,11 @@ export function createPromApi({ db }) {
         if (!leader.phone && !leader.email) return json(400, { ok: false, message: 'Add your mobile so we can text your crew’s links.' });
         const riders = Array.isArray(b.riders) ? b.riders.map((r) => clean(r, 40)).filter(Boolean).slice(0, 30) : [];
         const logo = LOGOS.includes(b.logo) ? b.logo : null;
-        const crew = await db.rpc('create_prom_crew', { p: { leader, school: clean(b.school, 80), prom_date: clean(b.prom_date, 10), venue: clean(b.venue, 120), crew_name: clean(b.crew_name, 60), logo, dress: clean(b.dress, 30), riders } });
+        const school = clean(b.school, 80), prom_date = clean(b.prom_date, 10);
+        const taken = /^\d{4}-\d{2}-\d{2}$/.test(prom_date) && school ? (await db.rpc('crew_names_at', { p_school: school, p_date: prom_date })) || [] : [];
+        const nm = vetName(clean(b.crew_name, 60), taken);
+        if (nm.error) return json(400, { ok: false, code: 'bad_name', message: nm.error });
+        const crew = await db.rpc('create_prom_crew', { p: { leader, school, prom_date, venue: clean(b.venue, 120), crew_name: nm.name, custom: nm.custom, logo, dress: clean(b.dress, 30), riders } });
         return json(200, { ok: true, crew });
       }
       if (path === '/api/prom/crew' && req.method === 'GET') {
@@ -57,6 +84,38 @@ export function createPromApi({ db }) {
         const b = await req.json().catch(() => ({}));
         const crew = await db.rpc('leave_prom_crew', { p_code: clean(b.code, 20) });
         return json(200, { ok: true, crew: publicCrew(crew) });
+      }
+      if (path === '/api/prom/names' && req.method === 'GET') {
+        const school = clean(url.searchParams.get('school'), 80), date = clean(url.searchParams.get('date'), 10);
+        const taken = school && /^\d{4}-\d{2}-\d{2}$/.test(date) ? (await db.rpc('crew_names_at', { p_school: school, p_date: date })) || [] : [];
+        const n = Math.max(1, Math.min(10, Number(url.searchParams.get('n')) || 5));
+        return json(200, { ok: true, names: suggestNames(taken, n) });
+      }
+      if (path === '/api/prom/name' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        const nm = vetName(clean(b.name, 60));
+        if (nm.error) return json(400, { ok: false, code: 'bad_name', message: nm.error });
+        return json(200, { ok: true, crew: publicCrew(await db.rpc('rename_crew', { p_code: clean(b.code, 20), p_name: nm.name, p_custom: nm.custom })) });
+      }
+      if (path === '/api/prom/review-names') {
+        if (!staffAllowed(req)) return json(401, { ok: false, message: 'Not allowed.' });
+        if (req.method === 'GET') {
+          const st = url.searchParams.get('status');
+          return json(200, { ok: true, crews: await db.rpc('crew_name_queue', { p_status: st === 'all' ? null : ['pending', 'ok', 'rejected'].includes(st) ? st : 'pending' }) });
+        }
+        if (req.method === 'POST') {
+          const b = await req.json().catch(() => ({}));
+          const id = Number(b.event_id);
+          let replacement = null;
+          if (b.status === 'rejected') {
+            const all = await db.rpc('crew_name_queue', { p_status: null });
+            const c = (all || []).find((x) => x.event_id === id);
+            if (!c) return json(404, { ok: false, message: 'That crew isn’t here any more.' });
+            replacement = generateName((await db.rpc('crew_names_at', { p_school: c.school, p_date: String(c.prom_date).slice(0, 10) })) || []);
+          }
+          const r = await db.rpc('review_crew_name', { p_event: id, p_status: b.status === 'rejected' ? 'rejected' : 'ok', p_replacement: replacement, p_by: b.by ? clean(b.by, 80) : null });
+          return json(200, { ok: true, crew: r });
+        }
       }
       if (path === '/api/prom/mission' && req.method === 'GET') {
         const m = await db.rpc('crew_mission_by_code', { p_crew_code: clean(url.searchParams.get('code'), 20) });
@@ -83,7 +142,7 @@ export function createPromApi({ db }) {
       }
       return json(404, { ok: false, message: 'Not found.' });
     } catch (e) {
-      const known = { not_driver: 403, not_rider: 403, bad_score: 400, bad_code: 404, crew_full: 409, already_in_crew: 409, seat_taken: 409, bad_invite: 404, driver_cannot_leave: 409, missing_prom: 400, missing_leader: 400 };
+      const known = { name_taken: 409, bad_name: 400, not_found: 404, not_driver: 403, not_rider: 403, bad_score: 400, bad_code: 404, crew_full: 409, already_in_crew: 409, seat_taken: 409, bad_invite: 404, driver_cannot_leave: 409, missing_prom: 400, missing_leader: 400 };
       if (known[e.code]) return json(known[e.code], { ok: false, code: e.code, message: e.hint || 'That didn’t work.' });
       console.error('[prom]', e.message);
       return json(502, { ok: false, message: 'Crew sign-up is having trouble right now. Please try again, or call the shop.' });

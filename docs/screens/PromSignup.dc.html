@@ -62,6 +62,12 @@
 .mi-note{font-size:14px;color:#B7A9D6}
 .mi-err{margin:0;padding:12px 14px;border-left:3px solid #FF4FA3;background:rgba(255,79,163,.08);font-size:15px;line-height:1.5}
 @media (max-width:700px){.mi-choice,.mi-join-fields{grid-template-columns:1fr}.mi-join-row{flex-wrap:wrap}.mi-join-row .mi-line{flex:1 1 100%}.mi-go{align-self:stretch}}
+/* The crew name. */
+.mi-name-row{display:flex;gap:8px}
+.mi-name-in{flex:1 1 auto;min-width:0;box-sizing:border-box;height:56px;padding:0 16px;background:#1E1634;border:1px solid #3E3166;color:#F7F1FF;font:400 26px cesso,Plaster,Jost,sans-serif}
+.mi-name-in:focus{outline:none;border-color:#FF4FA3;box-shadow:0 0 0 3px rgba(255,79,163,.25)}
+.mi-shuffle{display:inline-flex;align-items:center;gap:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* The mission board. */
 .mi-mission{display:flex;flex-direction:column;gap:14px;padding:22px;background:#120C22;border:1px solid #3E3166}
 .mi-mission-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px}
@@ -303,6 +309,7 @@
 <span class="mi-ticket-k">Your crew · {{mine.code}}</span>
 <span class="mi-ticket-crew"><span class="mi-ticket-logo"><svg viewBox="0 0 48 48" aria-hidden="true" class="mi-logo"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="{{mine.d1}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{mine.d2}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>{{mine.crew}}</span>
 <span class="mi-ticket-line">{{mine.role}} · {{mine.school}}</span>
+<sc-if value="{{mine.pending}}" hint-placeholder-val="{{false}}"><span class="mi-ticket-line" style="color:#C2257A; font-weight:600;">Name waiting for the shop’s OK. Until then the leaderboard shows your code.</span></sc-if>
 <span class="mi-ticket-line">{{mine.when}}</span>
 <span class="mi-ticket-line">Ride: <strong>{{ride.name}}</strong> · {{ride.seatsText}} · {{mine.riding}}</span>
 </div>
@@ -411,10 +418,20 @@
 
 <div style="display:flex; flex-direction:column; gap:10px;">
 <span style="font-size:12px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:{{t.cardMuted}};">{{t.crewLabel}}</span>
+<sc-if value="{{notMiami}}" hint-placeholder-val="{{false}}">
 <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
 <span aria-live="polite" style="font-family:{{t.head}}; font-weight:{{t.headWeight}}; font-size:28px; line-height:1.1;">{{crew}}</span>
 <button type="button" onClick="{{reroll}}" style="height:44px; padding:0 16px; background:transparent; color:{{t.cardText}}; border:1px solid {{t.fieldLine}}; border-radius:{{t.radius}}; font-family:{{t.body}}; font-weight:600; font-size:14px; cursor:pointer;">{{t.rerollLabel}}</button>
 </div>
+</sc-if>
+<sc-if value="{{is.miami}}" hint-placeholder-val="{{true}}">
+<div class="mi-name-row">
+<label for="mi-crew-name" class="sr">Crew name</label>
+<input id="mi-crew-name" class="mi-name-in" type="text" maxlength="32" value="{{crew}}" onChange="{{setCrewName}}">
+<button type="button" class="mi-line mi-shuffle" onClick="{{shuffle}}" aria-label="Shuffle for a new name"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg>Shuffle</button>
+</div>
+<span class="mi-note">{{nameNote}}</span>
+</sc-if>
 </div>
 <sc-if value="{{is.miami}}" hint-placeholder-val="{{true}}">
 <div style="display:flex; flex-direction:column; gap:10px;">
@@ -527,7 +544,7 @@
 class Component extends DCLogic {
   constructor(...args) {
     super(...args);
-    this.state = { name: 'Marcus', school: 'Penfield High School', date: '2027-05-15', phone: '(585) 555-0190', crewIdx: 0, members: ['Jayden', 'Tyler', 'Andre'], draft: '', dress: 'burgundy', lookOpen: -1, film: 0, feed: null, busy: false, crewMsg: '', crewOk: false, liveApi: false, logo: 'flamingo', venue: 'Woodcliff Hotel & Spa, Fairport, NY', made: null, copied: false, look: '', mission: null, mode: 'start', jcode: '', jcrew: null, jname: '', jphone: '', jerr: '', jbusy: false, minePrev: null };
+    this.state = { name: 'Marcus', school: 'Penfield High School', date: '2027-05-15', phone: '(585) 555-0190', crewIdx: 0, members: ['Jayden', 'Tyler', 'Andre'], draft: '', dress: 'burgundy', lookOpen: -1, film: 0, feed: null, busy: false, crewMsg: '', crewOk: false, liveApi: false, logo: 'flamingo', venue: 'Woodcliff Hotel & Spa, Fairport, NY', made: null, copied: false, look: '', mission: null, mode: 'start', crewName: '', nameCustom: false, jcode: '', jcrew: null, jname: '', jphone: '', jerr: '', jbusy: false, minePrev: null };
   }
   componentDidMount() {
     // The Tagged bar: approved Instagram posts from the shop's server, once there are a few.
@@ -538,6 +555,7 @@ class Component extends DCLogic {
     try { player = JSON.parse(localStorage.getItem('incognito-prom-player')); } catch (e) {}
     let qcode = '';
     try { qcode = (new URLSearchParams(location.search).get('code') || '').toUpperCase(); } catch (e) {}
+    setTimeout(() => this.shuffleName(), 0);
     this.setState({ name: '', school: '', date: '', phone: '', venue: '', members: [], mode: player && player.crewCode ? 'mine' : qcode ? 'join' : 'start', jcode: qcode });
     setTimeout(() => { if (player && player.crewCode) this.loadMine(); else if (qcode) this.findCrew(); }, 0);
     const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port;
@@ -615,7 +633,7 @@ class Component extends DCLogic {
   startCrew() {
     const s = this.state;
     if (s.busy) return;
-    const crew = this.themes().miami.crews[s.crewIdx % this.themes().miami.crews.length];
+    const crew = String(s.crewName || '').trim();
     this.setState({ busy: true, crewMsg: '' });
     fetch(location.origin + '/api/prom/crew', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ school: s.school, prom_date: s.date, venue: s.venue, logo: s.logo, crew_name: crew, dress: s.dress, leader: { first_name: s.name, phone: s.phone }, riders: s.members }) })
@@ -624,6 +642,17 @@ class Component extends DCLogic {
       .then((d) => { if (d.ok) setTimeout(() => { if (this.state.look) this.pickLook(this.state.look); this.setState({ mode: 'mine' }); this.loadMine(); }, 0); return d; })
       .then((d) => this.setState({ busy: false, crewOk: !!d.ok, made: d.ok ? d.crew : null, crewMsg: d.ok ? crew + ' is on the road with ' + (d.crew.size - 1) + ' rider' + (d.crew.size === 2 ? '' : 's') + ' invited. Each gets a private link to join.' : (d.message || 'That didn’t work. Please try again.') }))
       .catch(() => this.setState({ busy: false, crewOk: false, crewMsg: 'We couldn’t reach the shop. Please try again, or call (585) 586-7846.' }));
+  }
+  // A name from the shop's generator (none already taken at this prom), or one from a short local list offline.
+  shuffleName() {
+    const s = this.state;
+    const local = ['Crew Neon Panthers', 'Crew Velvet Flamingos', 'Crew Midnight Cruisers', 'Crew Electric Palms', 'Crew Sunset Racers', 'Crew Chrome Dolphins', 'Crew Pastel Comets', 'Crew Turbo Pelicans'];
+    const fallback = () => this.setState({ crewName: local[Math.floor(Math.random() * local.length)], nameCustom: false });
+    const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port;
+    if (!isLocal && !/\.vercel\.app$/.test(location.hostname)) { fallback(); return; }
+    fetch(location.origin + '/api/prom/names?n=1&school=' + encodeURIComponent(s.school || '') + '&date=' + encodeURIComponent(s.date || ''))
+      .then((r) => r.json()).then((d) => { if (d.ok && d.names && d.names[0]) this.setState({ crewName: d.names[0], nameCustom: false }); else fallback(); })
+      .catch(fallback);
   }
   // Join with a crew code, right here.
   findCrew() {
@@ -760,7 +789,7 @@ class Component extends DCLogic {
             hasErr: !!s.jerr, err: s.jerr
           },
           mine: {
-            code: mp.code || '', crew: mp.crew || 'Your crew', d1: lg(mp.logo).d1, d2: lg(mp.logo).d2,
+            code: mp.code || '', crew: mp.crew || 'Your crew', pending: mp.name_status === 'pending', d1: lg(mp.logo).d1, d2: lg(mp.logo).d2,
             role: (mp.role === 'Driver' ? 'Driver: ' : 'Riding with ') + (mp.role === 'Driver' ? (mp.name || mp.driver || '') : (mp.driver || '')), school: mp.school || '',
             when: [fmtDate(mp.prom_date), mp.venue].filter(Boolean).join(' · '),
             riding: (mp.size || 1) + ' in the car', joinHref: 'PromBirchMiami.dc.html?code=' + encodeURIComponent(mp.code || ''),
@@ -848,7 +877,10 @@ class Component extends DCLogic {
       gauge: (() => { const f = Math.min(1, total / 1000), a = Math.PI * (1 - f); return { dash: (f * Math.PI * 86).toFixed(1), x: (110 + 62 * Math.cos(a)).toFixed(1), y: (108 - 62 * Math.sin(a)).toFixed(1) }; })(),
       f: s,
       set: set,
-      crew: t.crews[s.crewIdx % t.crews.length],
+      crew: key === 'miami' ? s.crewName : t.crews[s.crewIdx % t.crews.length],
+      setCrewName: (e) => this.setState({ crewName: e.target.value, nameCustom: true }),
+      shuffle: () => this.shuffleName(),
+      nameNote: s.nameCustom ? 'Your own name: the shop checks it before it shows on the public leaderboard. Keep it clean.' : 'Shuffle for another, or type your own. Names are one per prom.',
       reroll: () => this.setState({ crewIdx: s.crewIdx + 1 }),
       members: members,
       draft: s.draft,

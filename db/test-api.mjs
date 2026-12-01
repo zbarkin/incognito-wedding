@@ -288,7 +288,7 @@ let sun, sunDriver;
 const missionOf = async (code) => (await call('GET', '/api/prom/mission?code=' + code)).body.mission;
 const step = (m, id) => m.steps.find((x) => x.id === id);
 await test('a new crew starts with 100 points, in the Bug, no discount', async () => {
-  const r = await call('POST', '/api/prom/crew', { school: 'Webster High School', prom_date: '2027-05-29', crew_name: 'Crew Sunset', logo: 'sun', leader: { first_name: 'Ana', phone: '585-555-0170' }, riders: ['Bea', 'Cal'] });
+  const r = await call('POST', '/api/prom/crew', { school: 'Webster High School', prom_date: '2027-05-29', crew_name: 'Crew Sunset Dolphins', logo: 'sun', leader: { first_name: 'Ana', phone: '585-555-0170' }, riders: ['Bea', 'Cal'] });
   sun = r.body.crew;
   sunDriver = sun.members.find((m) => m.role === 'Driver').code;
   const m = await missionOf(sun.code);
@@ -323,7 +323,7 @@ await test('Suit Up scores count once per player, and the top 10 is across every
   // 450 + two players (2 × 25) + 1st (300) + 2nd (250)
   assert(step(m, 'played').count === 2 && step(m, 'top10').points === 550 && m.points === 1050 && m.tier.name === 'Stretch Limo', JSON.stringify(m.points) + ' ' + m.tier.name);
   const top = (await call('GET', '/api/prom/suitup/top')).body.top;
-  assert(top[0].name === 'Bea' && top[0].crew === 'Crew Sunset' && top[0].bonus === 300 && !JSON.stringify(top).includes('555'), JSON.stringify(top));
+  assert(top[0].name === 'Bea' && top[0].crew === 'Crew Sunset Dolphins' && top[0].bonus === 300 && !JSON.stringify(top).includes('555'), JSON.stringify(top));
 });
 
 await test('a score from someone who hasn’t joined is refused', async () => {
@@ -340,6 +340,65 @@ await test('joining hands back your own player code, and it sends Suit Up scores
   const fake = await call('POST', '/api/prom/suitup', { code: j.body.you.code, score: 100000 - 900 });
   assert(fake.status === 400 && fake.body.code === 'bad_score', 'a 0.9 second run was accepted');
   await call('POST', '/api/prom/leave', { code: j.body.you.code });
+});
+
+console.log('Crew names (generator, filter, moderation)');
+
+const p3 = { school: 'Victor High School', prom_date: '2027-06-05' };
+await test('suggested names are generated, different, and skip names taken at that prom', async () => {
+  const a = await call('POST', '/api/prom/crew', { ...p3, crew_name: 'Crew Neon Panthers', leader: { first_name: 'Gus', phone: '585-555-0180' } });
+  assert(a.status === 200 && a.body.crew.name_status === 'ok', 'generated name not approved: ' + JSON.stringify(a.body));
+  const r = await call('GET', '/api/prom/names?school=Victor High School&date=2027-06-05&n=8');
+  assert(r.body.names.length === 8 && new Set(r.body.names).size === 8, JSON.stringify(r.body));
+  assert(!r.body.names.map((n) => n.toLowerCase()).includes('crew neon panthers'), 'suggested a taken name');
+});
+
+await test('two crews at the same prom can’t share a name', async () => {
+  const r = await call('POST', '/api/prom/crew', { ...p3, crew_name: 'crew neon panthers', leader: { first_name: 'Hal', phone: '585-555-0181' } });
+  assert(r.status === 409 && r.body.code === 'name_taken', JSON.stringify(r.body));
+});
+
+await test('explicit and drug names are refused, clean custom names wait for staff', async () => {
+  for (const bad of ['Crew Sh1t Show', 'Crew A$$ Kings', 'Crew Weed', 'Crew F.U.C.K']) {
+    const r = await call('POST', '/api/prom/crew', { ...p3, crew_name: bad, leader: { first_name: 'Ivy', phone: '585-555-0182' } });
+    assert(r.status === 400 && r.body.code === 'bad_name', bad + ' got through: ' + JSON.stringify(r.body));
+  }
+  const ok = await call('POST', '/api/prom/crew', { ...p3, crew_name: 'Victor Peacocks', leader: { first_name: 'Ivy', phone: '585-555-0182' } });
+  assert(ok.status === 200 && ok.body.crew.crew === 'Crew Victor Peacocks' && ok.body.crew.name_status === 'pending', JSON.stringify(ok.body));
+  const q = (await call('GET', '/api/prom/review-names')).body.crews;
+  assert(q.some((c) => c.crew === 'Crew Victor Peacocks' && c.driver === 'Ivy'), JSON.stringify(q));
+});
+
+await test('a pending name shows as the crew code in public, until staff approve it', async () => {
+  const crew = (await call('GET', '/api/prom/review-names')).body.crews.find((c) => c.crew === 'Crew Victor Peacocks');
+  const prev = await call('GET', '/api/prom/crew?code=' + crew.code);
+  assert(prev.body.crew.name_status === 'pending');
+  const okd = await call('POST', '/api/prom/review-names', { event_id: crew.event_id, status: 'ok', by: 'Jess' });
+  assert(okd.status === 200, JSON.stringify(okd.body));
+  assert((await call('GET', '/api/prom/crew?code=' + crew.code)).body.crew.name_status === 'ok');
+});
+
+await test('rejecting a name gives the crew a generated one', async () => {
+  const c = await call('POST', '/api/prom/crew', { ...p3, crew_name: 'Crew Questionable', leader: { first_name: 'Joy', phone: '585-555-0183' } });
+  const r = await call('POST', '/api/prom/review-names', { event_id: c.body.crew.event_id, status: 'rejected', by: 'Jess' });
+  assert(r.status === 200 && /^Crew \w+ \w+/.test(r.body.crew.crew) && r.body.crew.crew !== 'Crew Questionable', JSON.stringify(r.body));
+});
+
+await test('the driver can rename; the new name goes through the same checks', async () => {
+  const c = await call('POST', '/api/prom/crew', { ...p3, leader: { first_name: 'Kai', phone: '585-555-0184' } });
+  assert(c.status === 200 && /^Crew /.test(c.body.crew.crew) && c.body.crew.name_status === 'ok', 'no name given should generate one');
+  const driver = c.body.crew.members.find((m) => m.role === 'Driver').code;
+  assert((await call('POST', '/api/prom/name', { code: driver, name: 'Crew Weed' })).status === 400);
+  assert((await call('POST', '/api/prom/name', { code: driver, name: 'Crew Neon Panthers' })).status === 409);
+  const r = await call('POST', '/api/prom/name', { code: driver, name: 'Kai and the Comets' });
+  assert(r.status === 200 && r.body.crew.crew === 'Crew Kai and the Comets' && r.body.crew.name_status === 'pending', JSON.stringify(r.body));
+});
+
+await test('the name review needs the staff secret off localhost', async () => {
+  const strict = await apiFromEnv({ ...process.env, LOCAL_DB_DIR: 'memory', CRON_SECRET: '', STAFF_SECRET: 'staff-pass' });
+  const r1 = await strict(new Request('https://shop.example/api/prom/review-names'));
+  const r2 = await strict(new Request('https://shop.example/api/prom/review-names', { headers: { authorization: 'Bearer staff-pass' } }));
+  assert(r1.status === 401 && r2.status === 200, r1.status + ' ' + r2.status);
 });
 
 await test('when a rider leaves, their points go with them', async () => {

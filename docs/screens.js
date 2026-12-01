@@ -94,6 +94,7 @@ window.SCREEN_GROUPS = [
     ['staff-pickups', 'StaffPickups', 'Pickups & returns', 'The counter: hand-offs with a checklist, returns with condition check-in'],
     ['staff-customers', 'StaffCustomers', 'Customers', 'Everyone who’s rented or bought, with sizes and history'],
     ['staff-social', 'StaffSocial', 'Tagged photos', 'Approve the Instagram posts that tag the shop before they show on the site'],
+    ['staff-crew-names', 'StaffCrewNames', 'Crew names', 'Approve or reject the names prom crews type themselves'],
   ]],
   ['Shop', [
     ['shop', 'Shop', 'The shop · Kodak', 'Every suit and dinner jacket to buy, on a retro chrome stand (checkout not connected yet)'],
