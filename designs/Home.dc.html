@@ -397,7 +397,7 @@ class Component extends DCLogic {
     let usePhotos = true;
     try { if (new URLSearchParams(window.location.search).get('frames') === 'mannequins') usePhotos = false; } catch (e) {}
     depts.forEach((d) => { const ph = PHOTOS[d.id]; Object.assign(d, { photo: usePhotos ? ph.src : '', photoAlt: ph.alt, photoPos: ph.pos, photoShow: usePhotos ? 'block' : 'none', figShow: usePhotos ? 'none' : 'block' }); });
-    depts.forEach((d) => Object.assign(d, { href: 'ShopBirch.dc.html?dept=' + d.id, aria: d.n + ', ' + d.name + ': ' + d.text, style: d.style.toUpperCase() }));
+    depts.forEach((d) => Object.assign(d, { href: d.id === 'aperitif' ? 'ShopAperitif.dc.html' : 'ShopBirch.dc.html?dept=' + d.id, aria: d.n + ', ' + d.name + ': ' + d.text, style: d.style.toUpperCase() }));
 
     const services = [
       { n: 'i', name: 'Tux and suit rental', text: 'Black tie to light linen, in every size, for one night or the whole wedding party.' },

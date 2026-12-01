@@ -307,7 +307,12 @@ class Component extends DCLogic {
     const C = window.IncognitoCommerce;
     if (!C) { this.setState({ loading: false, error: 'The shop couldn’t load. Refresh to try again.' }); return; }
     Promise.all([C.getCatalog(), C.getCart()])
-      .then(([catalog, cart]) => this.setState({ loading: false, catalog: catalog, cart: cart }))
+      .then(([catalog, cart]) => {
+        this.setState({ loading: false, catalog: catalog, cart: cart });
+        // A link from a department page (?item=<handle>) opens that suit straight away.
+        const item = new URLSearchParams(location.search).get('item');
+        if (item && catalog.products.some((x) => x.handle === item)) this.openProduct(item);
+      })
       .catch((e) => this.setState({ loading: false, error: e.message }));
     fetch('../../shop/render/manifest.json').then((r) => (r.ok ? r.json() : null)).then((m) => { if (m) this.setState({ renders: m.renders || {} }); }).catch(() => {});
     C.onCartChange((cart) => this.setState({ cart: { lines: cart.lines.slice() } }));
