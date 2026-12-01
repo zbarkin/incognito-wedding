@@ -50,8 +50,8 @@ window.SCREEN_GROUPS = [
   ['Prom', [
     ['prom-kodak', 'PromKodak', 'Prom · Kodak, the squad', 'Prom crew sign-up in the Kodak style: a 1970s city detective, armed with a camera'],
     ['prom-silver-birch', 'PromBirch', 'Prom · Silver Birch, the agent', 'Prom crew sign-up in the Silver Birch style: a secret-agent mission briefing'],
-    ['prom-silver-birch-miami', 'PromBirchMiami', 'Prom · Silver Birch, Miami nights (alternate)', 'An alternate Silver Birch prom sign-up: Miami modern, neon pink, purple and turquoise, with car details'],
-    ['prom-join', 'PromJoin', 'Prom · Join a crew (Miami nights)', 'Riders enter their crew code, see the crew and take a seat'],
+    ['prom-silver-birch-miami', 'PromBirchMiami', 'Prom Night', 'The prom sign-up: neon pink, purple and turquoise, with crews, rides and the mission'],
+    ['prom-join', 'PromJoin', 'Prom Night · Join a crew', 'Riders enter their crew code, see the crew and take a seat'],
     ['prom-tuxedo-park', 'PromPark', 'Prom · Tuxedo Park, the detective', 'Prom crew sign-up in the Tuxedo Park style: a Victorian consulting detective'],
     ['prom-look-kodak', 'PromStyleKodak', 'Prom look · Kodak', 'Browse the inventory and pick the look, matched to your date'],
     ['prom-look-silver-birch', 'PromStyleBirch', 'Prom look · Silver Birch', 'Choose your cover: the inventory as an agent’s wardrobe'],
@@ -61,7 +61,7 @@ window.SCREEN_GROUPS = [
     ['prom-measure-tuxedo-park', 'PromMeasurePark', 'Prom measurements · Tuxedo Park', 'Gather the evidence: online measurements'],
     ['suit-up-kodak', 'PromGameKodak', 'Suit Up game · Kodak', 'Minigame: dress the form in the right order against the clock'],
     ['suit-up-silver-birch', 'PromGameBirch', 'Suit Up game · Silver Birch', 'Minigame: the mission version'],
-    ['prom-game-miami', 'PromGameMiami', 'Suit Up game · Miami nights', 'Suit Up in neon pink and turquoise, scores count for your crew'],
+    ['prom-game-miami', 'PromGameMiami', 'Suit Up game · Prom Night', 'Suit Up in neon pink and turquoise, scores count for your crew'],
     ['suit-up-tuxedo-park', 'PromGamePark', 'Suit Up game · Tuxedo Park', 'Minigame: the case-file version'],
     ['suit-up-art', 'SuitUpArt', 'Suit Up art test', 'Your drawings in each style, next to the current game art']
   ]],
