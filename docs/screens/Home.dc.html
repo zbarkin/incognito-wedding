@@ -89,6 +89,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 /* Just the pictures until you point at one: then its name, words and button rise over the lower
    part of the frame. Touch screens can't hover, so there the words stay under each picture. */
 .hs-film .hm-frame{position:relative}
+.hs-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.hm-frame:hover .hs-photo{transform:scale(1.03)}
+.hs-shade{position:absolute;left:0;right:0;top:0;height:38%;background:linear-gradient(180deg,rgba(10,10,11,.6) 0%,rgba(10,10,11,0) 100%);pointer-events:none}
+/* Over a photo the frame number needs a soft shadow to stay readable. */
+.hs-film .hm-frame > span:nth-child(2) > span[aria-hidden]{z-index:1;text-shadow:0 1px 12px rgba(0,0,0,.45)}
 .hs-film .hm-frame > span:last-child{position:absolute;left:0;right:0;bottom:0;background:inherit;opacity:0;transform:translateY(14px);transition:opacity .3s,transform .3s;pointer-events:none}
 .hs-film .hm-frame:hover > span:last-child,.hs-film .hm-frame:focus-visible > span:last-child{opacity:1;transform:none}
 @media (hover:none){.hs-film .hm-frame > span:last-child{position:static;opacity:1;transform:none}.hs-welcome .hm-depts .hm-frame > span:nth-child(2){height:clamp(300px,90vw,440px)}}
@@ -147,7 +152,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <a class="hm-frame" href="{{d.href}}" aria-label="{{d.aria}}" style="background:{{d.s.bg}}; color:{{d.s.fg}}; --b-bg:{{d.s.btnBg}}; --b-fg:{{d.s.btnFg}}; --b-hov:{{d.s.btnHov}}; --b-hfg:{{d.s.btnHfg}};">
 <span class="hm-edge" aria-hidden="true" style="padding:10px 16px; border-bottom:1px solid {{d.s.line}}; color:{{d.s.accent}};"><span style="text-transform:uppercase;">{{d.name}}</span><span>▶ {{d.n}}</span></span>
 <span style="position:relative; display:block; aspect-ratio:4 / 5; overflow:hidden; background:{{d.s.stage}};">
-<span class="hm-fig" role="img" aria-label="{{d.alt}}"><svg viewBox="{{d.fig.vb}}" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%;"><image href="{{d.fig.render}}" x="{{d.fig.rx}}" y="{{d.fig.ry}}" width="{{d.fig.rw}}" height="{{d.fig.rh}}"></image><image href="{{d.fig.cut}}" x="0" y="0" width="{{d.fig.w}}" height="{{d.fig.h}}" mask="url(#hm-fade)"></image></svg></span>
+<img class="hs-photo" src="{{d.photo}}" alt="{{d.photoAlt}}" loading="lazy" style="display:{{d.photoShow}}; object-position:{{d.photoPos}};"><span class="hs-shade" aria-hidden="true" style="display:{{d.photoShow}};"></span><span class="hm-fig" role="img" aria-label="{{d.alt}}" style="display:{{d.figShow}};"><svg viewBox="{{d.fig.vb}}" preserveAspectRatio="xMidYMax meet" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%;"><image href="{{d.fig.render}}" x="{{d.fig.rx}}" y="{{d.fig.ry}}" width="{{d.fig.rw}}" height="{{d.fig.rh}}"></image><image href="{{d.fig.cut}}" x="0" y="0" width="{{d.fig.w}}" height="{{d.fig.h}}" mask="url(#hm-fade)"></image></svg></span>
 <span aria-hidden="true" style="position:absolute; left:16px; top:14px; font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:40px; line-height:1; color:{{d.s.num}};">{{d.n}}</span>
 </span>
 <span style="display:flex; flex-direction:column; gap:10px; padding:22px 20px 24px; flex:1 0 auto; border-top:{{d.s.rule}};">
@@ -338,7 +343,19 @@ class Component extends DCLogic {
         text: 'Tuxedos and suits to rent or buy, for the groom and the whole party, fitted in the store.' },
       { id: 'honeymoon', n: '04', name: 'Honeymoon', when: 'The getaway', style: 'Out of office', s: S.breeze, fig: fig('natural-linen-suit-0'), alt: 'A natural linen suit on a chrome stand',
         text: 'Linen and lightweight tailoring, made to be lived in, for wherever you’re headed next.' }
-    ].map((d) => Object.assign(d, { href: 'ShopBirch.dc.html?dept=' + d.id, aria: d.n + ', ' + d.name + ': ' + d.text, style: d.style.toUpperCase() }));
+    ];
+    // Placeholder photos for the four frames (to be replaced by the shop's own shoot). Add
+    // ?frames=mannequins to the page address to see the mannequins instead.
+    const PHOTOS = {
+      aperitif:  { src: '../art/dept-aperitif.webp',  pos: '38% 40%', alt: 'Five groomsmen in dark suits running and laughing across a lawn' },
+      rehearsal: { src: '../art/dept-rehearsal.webp', pos: '68% 50%', alt: 'Groomsmen in suits seated among rows of chairs in a brick hall before the ceremony' },
+      wedding:   { src: '../art/dept-wedding.webp',   pos: '55% 30%', alt: 'A bride in a long veil and a groom in a black tuxedo against a stone wall' },
+      honeymoon: { src: '../art/dept-honeymoon.webp', pos: '50% 50%', alt: 'A couple walking out between guests holding sparklers at night' }
+    };
+    let usePhotos = true;
+    try { if (new URLSearchParams(window.location.search).get('frames') === 'mannequins') usePhotos = false; } catch (e) {}
+    depts.forEach((d) => { const ph = PHOTOS[d.id]; Object.assign(d, { photo: usePhotos ? ph.src : '', photoAlt: ph.alt, photoPos: ph.pos, photoShow: usePhotos ? 'block' : 'none', figShow: usePhotos ? 'none' : 'block' }); });
+    depts.forEach((d) => Object.assign(d, { href: 'ShopBirch.dc.html?dept=' + d.id, aria: d.n + ', ' + d.name + ': ' + d.text, style: d.style.toUpperCase() }));
 
     const services = [
       { n: 'i', name: 'Tux and suit rental', text: 'Black tie to light linen, in every size, for one night or the whole wedding party.' },
