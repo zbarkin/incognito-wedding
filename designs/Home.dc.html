@@ -86,9 +86,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 .hs-reel-p{margin:0;max-width:360px;font-size:17px;line-height:1.55;color:#B9BDBF;border-left:1px solid #C9A24B;padding-left:18px}
 .hs-reel-stage{grid-column:2;position:relative;height:var(--reel-h);width:calc(var(--reel-h) * .75)}
 .hs-reel-stage video{display:block;width:100%;height:100%;object-fit:cover}
-.hs-reel-play{position:absolute;right:20px;bottom:18px;z-index:1;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;background:rgba(10,10,11,.6);border:1px solid rgba(244,241,234,.35);color:#F4F1EA;font:600 10px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
-.hs-reel-play:hover{border-color:#C9A24B;color:#C9A24B}
-.hs-reel-play:focus-visible{outline:2px solid #C9A24B;outline-offset:3px}
 @media (max-width:900px){
   .hs-reel{grid-template-columns:1fr;height:auto}
   .hs-reel-copy{grid-column:1;padding:44px 24px 8px;align-items:flex-start}
@@ -192,11 +189,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <video autoplay muted loop playsinline preload="metadata" poster="../video/home-reel.jpg" aria-label="A tuxedo jacket being stitched together on a mannequin">
 <source src="../video/home-reel.mp4" type="video/mp4">
 </video>
-<button type="button" class="hs-reel-play" aria-label="Pause or play the video" onClick="{{toggleReel}}">❚❚ Pause</button>
 </div>
 </section>
 
-<section id="shop" aria-labelledby="shop-h" class="hs-welcome" style="padding:0;">
+<section id="shop" aria-labelledby="shop-h" class="hs-welcome" style="padding:0; margin-top:clamp(40px,5vw,72px);">
 <h1 id="shop-h" style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;">Incognito Menswear &amp; Tux Shop: shop online in four departments</h1>
 <div class="hs-film">
 <div class="hm-sprockets" aria-hidden="true"></div>
@@ -337,21 +333,6 @@ class Component extends DCLogic {
       const v = document.querySelector('.hs-reel video');
       if (v) { v.removeAttribute('autoplay'); v.pause(); }
     }
-    this.syncReel();
-  }
-  // The button follows the video itself, so a re-render never puts the two out of step.
-  syncReel() {
-    const v = document.querySelector('.hs-reel video');
-    const btn = document.querySelector('.hs-reel-play');
-    if (!v || !btn) return;
-    const paint = () => { btn.textContent = v.paused ? '▶ Play' : '❚❚ Pause'; btn.setAttribute('aria-pressed', v.paused ? 'true' : 'false'); };
-    if (!v.dataset.synced) { v.dataset.synced = '1'; v.addEventListener('play', paint); v.addEventListener('pause', paint); }
-    paint();
-  }
-  toggleReel(e) {
-    const v = e.currentTarget.closest('.hs-reel-stage').querySelector('video');
-    if (!v) return;
-    if (v.paused) v.play(); else v.pause();
   }
   renderVals() {
     // Opening hours, Sunday first. Hours are the shop's, in Penfield time.
@@ -463,7 +444,7 @@ class Component extends DCLogic {
       { n: 'v', name: 'Proms', text: 'Crew sign-ups, group measuring and pickups the week of the dance.' },
       { n: 'vi', name: 'Private shopping', text: 'An hour with one of us and the whole store to yourself.' }
     ];
-    return { toggleReel: (e) => this.toggleReel(e), open: open, hours: hours, depts: depts, services: services, hero: fig('arlan-tux-dinner-jacket-0'), display: display, winL: fig(display.left), winR: fig(display.right),
+    return { open: open, hours: hours, depts: depts, services: services, hero: fig('arlan-tux-dinner-jacket-0'), display: display, winL: fig(display.left), winR: fig(display.right),
       sign: { open: isOpen ? 'Open' : 'Closed', color: isOpen ? '#2F6B45' : '#A33A2F', season: display.name } };
   }
 }
