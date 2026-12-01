@@ -481,7 +481,7 @@ textarea.wf-input{height:auto;min-height:104px;padding:14px;resize:vertical;line
 class Component extends DCLogic {
   constructor(...args) {
     super(...args);
-    // ?type=custom (or private, fitting, consult, measure, pickup) picks the visit, so the service
+    // ?type=custom (or private, rental, fitting, consult, measure, pickup) picks the visit, so the service
     // pages can link straight to the right one.
     let type = 'private';
     try { type = new URLSearchParams(location.search).get('type') || type; } catch (e) {}
@@ -497,6 +497,7 @@ class Component extends DCLogic {
       { id: 'custom', kind: 'private_shopping', max: 4, name: 'Custom suit', note: 'Start a suit made to your measurements: cloth, cut and every detail.', tag: 'Custom suit consultation' },
       { id: 'consult', kind: 'consult', max: 6, name: 'Wedding consultation', note: 'Styles, colours and timing for your date. Bring the couple.' },
       { id: 'measure', kind: 'group_measure', max: 8, name: 'Group measuring', note: 'Bring the party in to be measured together.' },
+      { id: 'rental', kind: 'fitting', max: 4, name: 'Rental appointment', note: 'Try on styles, get measured and start your rental. About thirty minutes.', tag: 'Rental appointment' },
       { id: 'fitting', kind: 'fitting', max: 2, name: 'Fitting', note: 'Try on your rental or new suit so we can adjust it.' },
       { id: 'pickup', kind: 'pickup', max: 8, name: 'Pickup', note: 'Collect your order, pressed and ready.' }
     ];

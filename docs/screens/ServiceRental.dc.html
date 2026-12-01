@@ -216,6 +216,55 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 @media (max-width:1080px){.sv-links{grid-template-columns:repeat(3,minmax(0,1fr))}.sv-cols{grid-template-columns:1fr}.sv-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:820px){.sv-hero{grid-template-columns:1fr;gap:36px;padding-top:32px;padding-bottom:48px}.sv-pic{aspect-ratio:4 / 3}.sv-pic.is-draw{aspect-ratio:auto}.sv-pic.is-dark{aspect-ratio:3 / 4;max-height:520px}}
 @media (max-width:640px){.sv-grid,.sv-links{grid-template-columns:1fr}.sv-h2{font-size:32px}.sv-acts,.sv-acts a{width:100%}}
+/* The rental guide. */
+.rg-head{display:flex;flex-direction:column;gap:12px;max-width:640px}
+.rg-who{display:flex;flex-direction:column;gap:28px;padding-top:56px;padding-bottom:64px}
+.rg-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rg-card{display:flex;flex-direction:column;gap:10px;padding:26px 24px;background:#FBF9F4;border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:border-color .2s,transform .2s}
+.rg-card:hover{border-color:var(--ink);transform:translateY(-2px)}
+.rg-card-k{font:600 11px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.rg-card b{font-size:30px;font-weight:400;line-height:1}
+.rg-card > span:nth-of-type(2){flex:1 1 auto;font-size:15px;line-height:1.55;color:var(--muted)}
+.rg-card-go{font-weight:600;font-size:14px;border-bottom:1px solid var(--gold);align-self:flex-start;padding-bottom:2px}
+.rg-how-in{display:flex;flex-direction:column;gap:48px;padding-top:64px;padding-bottom:72px}
+.rg-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.rg-step.is-flip .rg-pic{order:2}
+.rg-pic{margin:0;aspect-ratio:4 / 3;overflow:hidden;background:var(--sand)}
+.rg-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.rg-body{display:flex;flex-direction:column;gap:14px}
+.rg-num{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:56px;line-height:1;color:var(--gold)}
+.rg-h3{font-size:38px}
+.rg-lede{margin:0;font-size:17px;line-height:1.6;color:var(--muted);max-width:520px}
+.rg-blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:18px 24px;margin-top:8px;padding-top:18px;border-top:1px solid #D0C6B3}
+.rg-block{display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.5;color:var(--muted)}
+.rg-block b{font-size:15px;color:var(--ink)}
+.rg-block a{align-self:flex-start;margin-top:2px;font-size:14px}
+.rg-line{list-style:none;margin:8px 0 0;padding:28px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;border-top:1px solid #D0C6B3;position:relative}
+.rg-line li{position:relative;display:flex;flex-direction:column;gap:6px;padding-top:22px;font-size:14px;line-height:1.5;color:var(--muted)}
+.rg-line li::before{content:"";position:absolute;top:6px;left:12px;right:-18px;height:1px;background:var(--gold)}
+.rg-line li:last-child::before{display:none}
+.rg-line i{position:absolute;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--cream);border:2px solid var(--gold);box-sizing:border-box}
+.rg-line li:last-child i{background:var(--gold)}
+.rg-line b{font-size:16px;color:var(--ink)}
+.rg-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px;padding-top:64px;padding-bottom:64px}
+.rg-qs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.rg-q{border-bottom:1px solid var(--line)}
+.rg-q summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:17px;font-weight:600;cursor:pointer;list-style:none}
+.rg-q summary::-webkit-details-marker{display:none}
+.rg-q summary::after{content:"+";font:300 26px/1 Jost,sans-serif;color:var(--gold);transition:transform .2s}
+.rg-q[open] summary::after{transform:rotate(45deg)}
+.rg-q p{margin:0 0 18px;max-width:640px;font-size:15px;line-height:1.6;color:var(--muted)}
+.rg-cta{background:var(--ink);color:var(--cream)}
+.rg-cta-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 48px;padding-top:56px;padding-bottom:56px}
+.rg-cta-in p{margin:12px 0 0;max-width:520px;font-size:16px;line-height:1.55;color:#C9C2B4}
+.rg-cta-k{color:#C9A66B}
+.rg-cta .sv-h2{color:var(--cream)}
+.rg-cta-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.rg-cta-acts span{flex:1 1 100%;font-size:13px;color:#C9C2B4}
+.rg-cta .hb{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.rg-cta .hb-line{color:var(--cream);border-color:#6B655B}
+@media (max-width:900px){.rg-cards{grid-template-columns:1fr}.rg-step{grid-template-columns:1fr;gap:22px}.rg-step.is-flip .rg-pic{order:0}.rg-line{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.rg-line li:nth-child(2)::before{display:none}.rg-faq{grid-template-columns:1fr;gap:24px}}
+@media (max-width:520px){.rg-h3{font-size:32px}.rg-num{font-size:44px}.rg-cta-acts a{width:100%}}
 </style>
 </helmet>
 <div style="min-height:100vh; background:var(--cream); color:var(--ink); font-family:Jost, 'Century Gothic', sans-serif;">
@@ -247,28 +296,54 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <a href="Home.dc.html#store" class="sv-back"><span aria-hidden="true">←</span> In the store</a>
 <span class="sv-n" aria-hidden="true">i</span>
 <h1 id="sv-h" class="hm-title sv-h1">Tux and suit rental</h1>
-<p class="sv-lede">Black tie to light linen, in every size, for one night or the whole wedding party. Come in, get measured, and pick it up ready to wear.</p>
-<div class="sv-acts"><a href="Visit.dc.html?type=consult" class="hb">Book a visit</a><a href="Main.dc.html" class="hb-line">Register a wedding party</a></div>
+<p class="sv-lede">Black tie to light linen, in every size, for one night or the whole wedding party. Here’s how renting with us works: three steps, and it starts with one visit to the store.</p>
+<div class="sv-acts"><a href="Visit.dc.html?type=rental" class="hb">Book a rental appointment</a><a href="#rg-how" class="hb-line">How it works</a></div>
 </div>
-<figure class="sv-pic"><img src="../art/store-racks.webp" alt="Racks of suits and tuxedos in the store"><figcaption aria-hidden="true">In the store</figcaption></figure>
+<figure class="sv-pic"><img src="../art/store-interior.webp" alt="Inside the Incognito store in Penfield"><figcaption aria-hidden="true">In the store</figcaption></figure>
 </section>
 
 
 
-<section class="sv-band" aria-labelledby="sv-how">
-<div class="hm-wrap sv-cols">
-<div style="display:flex; flex-direction:column; gap:14px;">
-<h2 id="sv-how" class="hm-title sv-h2">How renting works</h2>
-<p class="sv-note">Measured in the store, or at home for anyone out of town. We’ll have it pressed and waiting.</p>
+<section class="hm-wrap rg-who" aria-labelledby="rg-who-h">
+<div class="rg-head"><span class="hm-kicker">Start here</span><h2 id="rg-who-h" class="hm-title sv-h2">Who’s renting?</h2></div>
+<div class="rg-cards">
+<a class="rg-card" href="Visit.dc.html?type=rental"><span class="rg-card-k">For yourself</span><b class="hm-title">Just me</b><span>A gala, a black-tie dinner, a date that calls for a tux. One appointment and you’re set.</span><span class="rg-card-go">Book a rental appointment →</span></a>
+<a class="rg-card" href="Main.dc.html"><span class="rg-card-k">For the wedding</span><b class="hm-title">A wedding party</b><span>Register the party and the look once. Everyone gets measured, and we keep the whole group on track.</span><span class="rg-card-go">Register the party →</span></a>
+<a class="rg-card" href="PromBirchMiami.dc.html"><span class="rg-card-k">For prom</span><b class="hm-title">A prom crew</b><span>Start a crew, pick the look, and the bigger the car, the bigger the crew discount.</span><span class="rg-card-go">Start a prom crew →</span></a>
 </div>
-<div class="sv-grid">
-<div><i>i</i><b>Pick the look</b><span>Try on tuxedos and suits in the store and choose the colour, lapel and details.</span></div>
-<div><i>ii</i><b>Get measured</b><span>We measure you in the store. Out of town? We’ll send an at-home guide.</span></div>
-<div><i>iii</i><b>Order</b><span>We order your sizes in plenty of time for the date.</span></div>
-<div><i>iv</i><b>Final fitting</b><span>Try it on the week of the event so we can adjust anything that needs it.</span></div>
-<div><i>v</i><b>Pick up</b><span>Collect it a couple of days before, pressed and ready.</span></div>
-<div><i>vi</i><b>Return</b><span>Bring it back after the event. No cleaning needed.</span></div>
+</section>
+
+<section class="sv-band rg-how" id="rg-how" aria-labelledby="rg-how-h">
+<div class="hm-wrap rg-how-in">
+<div class="rg-head"><span class="hm-kicker">The guide</span><h2 id="rg-how-h" class="hm-title sv-h2">How renting works</h2><p class="sv-note">Three steps from the first try-on to the night itself. We do the fitting, the ordering and the pressing.</p></div>
+<article class="rg-step"><figure class="rg-pic"><img src="../art/store-racks.webp" alt="Racks of suits and tuxedos in the store" loading="lazy"></figure><div class="rg-body"><span class="rg-num" aria-hidden="true">01</span><h3 class="hm-title rg-h3">Choose your style</h3><p class="rg-lede">Tuxedos and suits from black tie to light linen. Try them on in the store and pick the colour, the lapel and every detail with one of us beside you.</p><div class="rg-blocks"><div class="rg-block"><b>Try it on in the store</b><span>See the cloth and the colour in person, in your size.</span><a class="hm-link" href="Visit.dc.html?type=rental">Book a rental appointment</a></div><div class="rg-block"><b>Plan the look first</b><span>Getting married? Build the party’s look online before you come in.</span><a class="hm-link" href="WedLook.dc.html">Build a wedding look</a></div></div></div></article>
+<article class="rg-step is-flip"><figure class="rg-pic"><img src="../art/fitting-tape.webp" alt="A tailor measuring a customer’s sleeve with a tape" loading="lazy"></figure><div class="rg-body"><span class="rg-num" aria-hidden="true">02</span><h3 class="hm-title rg-h3">Find your fit</h3><p class="rg-lede">We measure you in the store, in about twenty minutes. Out of town? Measure at home with our guide and we’ll check everything when you pick up.</p><div class="rg-blocks"><div class="rg-block"><b>Measured by our team</b><span>Ten measurements, taken by someone who does it every day.</span><a class="hm-link" href="Visit.dc.html?type=rental">Book a rental appointment</a></div><div class="rg-block"><b>Measuring at home</b><span>A step-by-step guide with an animation for every measurement.</span><a class="hm-link" href="Guide.dc.html">How to measure at home</a></div><div class="rg-block"><b>Fitted before you go</b><span>Try it on at pickup and we adjust anything that needs it.</span><a class="hm-link" href="ServiceAlterations.dc.html">Fittings and alterations</a></div></div></div></article>
+<article class="rg-step"><figure class="rg-pic"><img src="../art/storefront.webp" alt="The Incognito Menswear storefront in Penfield" loading="lazy"></figure><div class="rg-body"><span class="rg-num" aria-hidden="true">03</span><h3 class="hm-title rg-h3">Pick your moment</h3><p class="rg-lede">Tell us the date and we work back from it: your sizes are in six weeks before, and it’s pressed and waiting two days before. Bring it back after. No cleaning.</p><div class="rg-blocks"><div class="rg-block"><b>Measurements in</b><span>Six weeks before the event, so we can order every size.</span><a class="hm-link" href="Visit.dc.html?type=rental">Book a rental appointment</a></div><div class="rg-block"><b>Short on time?</b><span>Call us. We’ll tell you straight away what we can still do.</span><a class="hm-link" href="tel:+15855867846">(585) 586-7846</a></div></div></div></article>
+<ol class="rg-line" aria-label="Your rental, from booking to return">
+<li><i aria-hidden="true"></i><b>Book a visit</b><span>Any time. The earlier the better for weddings.</span></li>
+<li><i aria-hidden="true"></i><b>Six weeks before</b><span>Measured, and your sizes ordered.</span></li>
+<li><i aria-hidden="true"></i><b>Two days before</b><span>Pick up, try it on, pressed and ready.</span></li>
+<li><i aria-hidden="true"></i><b>After the event</b><span>Bring it back. No cleaning needed.</span></li>
+</ol>
 </div>
+</section>
+
+<section class="hm-wrap rg-faq" aria-labelledby="rg-faq-h">
+<div class="rg-head"><span class="hm-kicker">Questions</span><h2 id="rg-faq-h" class="hm-title sv-h2">Before you rent</h2></div>
+<div class="rg-qs">
+<details class="rg-q" open><summary>How does renting work?</summary><p>Book an appointment, try on styles and get measured. We order your sizes, then you pick it up two days before the event, pressed and fitted, and bring it back after.</p></details>
+<details class="rg-q"><summary>What if it doesn’t fit?</summary><p>You try it on when you pick it up, so we can adjust it in the store before you leave. That’s why we have you collect it two days before.</p></details>
+<details class="rg-q"><summary>I live out of town. Can I still rent?</summary><p>Yes. Measure at home with our guide and send us the numbers. When you arrive, come in to pick up and try it on, and we’ll fix anything that needs it.</p></details>
+<details class="rg-q"><summary>Do I need to clean it before I return it?</summary><p>No. Bring it back as it is and we take care of the rest.</p></details>
+<details class="rg-q"><summary>Can I buy a suit instead?</summary><p>Of course. Our Hampton and Madison suits are on hand to buy and tailor. <a class="hm-link" href="ServiceSuits.dc.html">See the suits to buy</a>.</p></details>
+<details class="rg-q"><summary>I’m renting for a whole wedding party. Where do I start?</summary><p>Register the party online. You pick the look once, everyone gets a private link, and you can see who’s measured and who isn’t. <a class="hm-link" href="Main.dc.html">Register a wedding party</a>.</p></details>
+</div>
+</section>
+
+<section class="rg-cta" aria-labelledby="rg-cta-h">
+<div class="hm-wrap rg-cta-in">
+<div><span class="hm-kicker rg-cta-k">One visit to start</span><h2 id="rg-cta-h" class="hm-title sv-h2">Book your rental appointment</h2><p>About thirty minutes in our Penfield store: try on, get measured, and we take it from there.</p></div>
+<div class="rg-cta-acts"><a href="Visit.dc.html?type=rental" class="hb">Book a rental appointment</a><a href="tel:+15855867846" class="hb-line">Call (585) 586-7846</a><span>Mon, Wed, Thu 12–7 · Fri &amp; Sat 10–5 · Sun 12–5 · Tue closed</span></div>
 </div>
 </section>
 
