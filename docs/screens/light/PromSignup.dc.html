@@ -72,7 +72,7 @@
 .mi-lookbtn:hover{background:#2DE2E6;color:#0E0A1A}
 /* Card head: title left, speedometer right. */
 .mi-top{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px 24px}
-.mi-tach{flex:0 0 auto;width:170px;display:flex;flex-direction:column;align-items:center;gap:2px;margin:-14px -8px 0 0}
+.mi-tach{flex:0 0 auto;width:178px;display:flex;flex-direction:column;align-items:center;gap:6px;margin:-12px -10px 0 0}
 .mi-tach-k{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#675948}
 .mi-tix-row{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;align-items:stretch}
 .mi-code--side{grid-template-columns:1fr;align-content:center}
@@ -97,7 +97,7 @@
 .mi-lookwrap.is-picked .mi-lk:not(.is-on){display:none}
 .mi-lk-info{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .mi-lookwrap.is-picked .mi-note{font-size:16px;color:#A058FF}
-@media (max-width:700px){.mi-top{flex-wrap:nowrap}.mi-tach{width:120px;margin:-6px -6px 0 0}.mi-tix-row{grid-template-columns:1fr}.mi-facts{grid-template-columns:1fr 1fr}.mi-lookwrap.is-picked{grid-template-columns:140px minmax(0,1fr);gap:14px}}
+@media (max-width:700px){.mi-top{flex-wrap:nowrap}.mi-tach{width:128px;margin:-6px -8px 0 0}.mi-tix-row{grid-template-columns:1fr}.mi-facts{grid-template-columns:1fr 1fr}.mi-lookwrap.is-picked{grid-template-columns:140px minmax(0,1fr);gap:14px}}
 /* One page, in numbered sections. */
 .mi-sec{display:flex;flex-direction:column;gap:16px;padding-top:24px;border-top:1px solid #E1D9C7}
 .mi-sec-h{display:flex;align-items:baseline;gap:12px;margin:0;font:600 13px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#A058FF}
@@ -285,15 +285,61 @@
 </div>
 <sc-if value="{{is.miami}}" hint-placeholder-val="{{true}}">
 <div class="mi-tach" role="img" aria-label="Crew discount: {{missionPct}} off, {{missionPoints}} points">
-<svg viewBox="0 0 220 152" aria-hidden="true" style="display:block; width:100%; height:auto;">
-<defs><linearGradient id="mi-tach-top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF4FA3"></stop><stop offset=".35" stop-color="#B455F5"></stop><stop offset=".7" stop-color="#FF7A3D"></stop><stop offset="1" stop-color="#FFC233"></stop></linearGradient></defs>
-<path d="M24 108 A86 86 0 0 1 196 108" fill="none" stroke="#2A2145" stroke-width="12" stroke-linecap="round"></path>
-<path d="M24 108 A86 86 0 0 1 196 108" fill="none" stroke="url(#mi-tach-top)" stroke-width="12" stroke-linecap="round" stroke-dasharray="{{missionGauge.dash}} 300"></path>
-<line x1="110" y1="108" x2="{{missionGauge.x}}" y2="{{missionGauge.y}}" stroke="#F7F1FF" stroke-width="3" stroke-linecap="round"></line>
-<circle cx="110" cy="108" r="6" fill="#F7F1FF"></circle>
-<text x="110" y="138" text-anchor="middle" font-family="Jost, sans-serif" font-size="28" font-weight="700" fill="#F7F1FF">{{missionPct}}</text>
+<svg viewBox="0 0 220 220" aria-hidden="true" style="display:block; width:100%; height:auto;">
+<defs>
+<linearGradient id="mi-sp-bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F1FF"></stop><stop offset=".45" stop-color="#8F86A6"></stop><stop offset=".55" stop-color="#3E3166"></stop><stop offset="1" stop-color="#C9C2DC"></stop></linearGradient>
+<radialGradient id="mi-sp-face" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#2A1E48"></stop><stop offset="1" stop-color="#0B0716"></stop></radialGradient>
+<linearGradient id="mi-sp-sweep" x1="0" y1="1" x2="1" y2="1"><stop offset="0" stop-color="#2DE2E6"></stop><stop offset=".5" stop-color="#B455F5"></stop><stop offset="1" stop-color="#FF4FA3"></stop></linearGradient>
+</defs>
+<circle cx="110" cy="110" r="106" fill="url(#mi-sp-bezel)"></circle>
+<circle cx="110" cy="110" r="99" fill="url(#mi-sp-face)"></circle>
+<path d="M32.1 155.0 A90 90 0 1 1 187.9 155.0" fill="none" stroke="#2A2145" stroke-width="5"></path>
+<path d="M195.6 82.2 A90 90 0 0 1 187.9 155.0" fill="none" stroke="#FF4FA3" stroke-width="5" style="filter:drop-shadow(0 0 4px #FF4FA3);"></path>
+<path d="M32.1 155.0 A90 90 0 1 1 187.9 155.0" fill="none" stroke="url(#mi-sp-sweep)" stroke-width="5" pathLength="100" stroke-dasharray="{{missionDial.dash}} 100"></path>
+<line x1="37.3" y1="152.0" x2="47.6" y2="146.0" stroke="#F7F1FF" stroke-width="3" stroke-linecap="round"></line>
+<line x1="31.3" y1="139.3" x2="36.9" y2="137.2" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="27.5" y1="125.7" x2="33.4" y2="124.6" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="26.0" y1="111.8" x2="32.0" y2="111.6" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="26.9" y1="97.7" x2="32.8" y2="98.6" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="30.1" y1="84.0" x2="41.5" y2="87.8" stroke="#F7F1FF" stroke-width="3" stroke-linecap="round"></line>
+<line x1="35.6" y1="71.1" x2="40.9" y2="73.9" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="43.1" y1="59.2" x2="47.9" y2="62.8" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="52.5" y1="48.8" x2="56.6" y2="53.1" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="63.5" y1="40.0" x2="66.8" y2="45.0" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="75.8" y1="33.3" x2="80.7" y2="44.2" stroke="#F7F1FF" stroke-width="3" stroke-linecap="round"></line>
+<line x1="89.1" y1="28.6" x2="90.6" y2="34.5" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="103.0" y1="26.3" x2="103.5" y2="32.3" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="117.0" y1="26.3" x2="116.5" y2="32.3" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="130.9" y1="28.6" x2="129.4" y2="34.5" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="144.2" y1="33.3" x2="139.3" y2="44.2" stroke="#F7F1FF" stroke-width="3" stroke-linecap="round"></line>
+<line x1="156.5" y1="40.0" x2="153.2" y2="45.0" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="167.5" y1="48.8" x2="163.4" y2="53.1" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="176.9" y1="59.2" x2="172.1" y2="62.8" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="184.4" y1="71.1" x2="179.1" y2="73.9" stroke="#F7F1FF" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="189.9" y1="84.0" x2="178.5" y2="87.8" stroke="#FF4FA3" stroke-width="3" stroke-linecap="round"></line>
+<line x1="193.1" y1="97.7" x2="187.2" y2="98.6" stroke="#FF4FA3" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="194.0" y1="111.8" x2="188.0" y2="111.6" stroke="#FF4FA3" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="192.5" y1="125.7" x2="186.6" y2="124.6" stroke="#FF4FA3" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="188.7" y1="139.3" x2="183.1" y2="137.2" stroke="#FF4FA3" stroke-width="1.4" stroke-linecap="round"></line>
+<line x1="182.7" y1="152.0" x2="172.4" y2="146.0" stroke="#FF4FA3" stroke-width="3" stroke-linecap="round"></line>
+<text x="58.9" y="139.5" text-anchor="middle" dominant-baseline="central" font-family="Jost, sans-serif" font-size="13" font-weight="700" fill="#F7F1FF">0</text>
+<text x="53.9" y="91.8" text-anchor="middle" dominant-baseline="central" font-family="Jost, sans-serif" font-size="13" font-weight="700" fill="#F7F1FF">5</text>
+<text x="86.0" y="56.1" text-anchor="middle" dominant-baseline="central" font-family="Jost, sans-serif" font-size="13" font-weight="700" fill="#F7F1FF">10</text>
+<text x="134.0" y="56.1" text-anchor="middle" dominant-baseline="central" font-family="Jost, sans-serif" font-size="13" font-weight="700" fill="#F7F1FF">15</text>
+<text x="166.1" y="91.8" text-anchor="middle" dominant-baseline="central" font-family="Jost, sans-serif" font-size="13" font-weight="700" fill="#FF6FB5">20</text>
+<text x="161.1" y="139.5" text-anchor="middle" dominant-baseline="central" font-family="Jost, sans-serif" font-size="13" font-weight="700" fill="#FF6FB5">25</text>
+<text x="110" y="78" text-anchor="middle" font-family="Jost, sans-serif" font-size="9" font-weight="600" letter-spacing="2" fill="#B7A9D6">% OFF</text>
+<rect x="78" y="146" width="64" height="24" rx="3" fill="#05030B" stroke="#3E3166"></rect>
+<text x="110" y="163" text-anchor="middle" font-family="'Courier New', monospace" font-size="15" font-weight="700" fill="#2DE2E6" style="filter:drop-shadow(0 0 3px #2DE2E6);">{{missionDial.odo}}</text>
+<text x="110" y="184" text-anchor="middle" font-family="Jost, sans-serif" font-size="8" font-weight="600" letter-spacing="2" fill="#B7A9D6">PTS</text>
+<g transform="rotate({{missionDial.deg}} 110 110)">
+<path d="M104 110 L110 106.5 L190 110 L110 113.5 Z" fill="#FF6FB5" style="filter:drop-shadow(0 0 4px #FF4FA3);"></path>
+<path d="M110 106.5 L86 110 L110 113.5 Z" fill="#7A2E58"></path>
+</g>
+<circle cx="110" cy="110" r="10" fill="#1E1630" stroke="#C9C2DC" stroke-width="2"></circle>
+<circle cx="110" cy="110" r="3.5" fill="#F7F1FF"></circle>
 </svg>
-<span class="mi-tach-k">Crew off · {{missionPoints}} pts</span>
+<span class="mi-tach-k">{{missionPct}} off · whole crew</span>
 </div>
 </sc-if>
 </div>
@@ -1098,6 +1144,7 @@ class Component extends DCLogic {
           missionSteps: steps.map((x) => ({ label: x.label, mark: x.done ? '✓' : '○', cls: 'mi-step' + (x.done ? ' is-done' : ''), pts: x.done ? '+' + x.pts : x.worth })),
           missionPoints: pts,
           missionPct: pct + '%',
+          missionDial: (() => { const f = Math.min(1, pct / MAX); return { deg: (150 + 240 * f).toFixed(1), dash: (f * 100).toFixed(1), odo: String(pts).padStart(5, '0') }; })(),
           missionText: pts + ' points · ' + pct + '% off',
           missionGauge: (() => { const f = Math.min(1, pct / MAX), a = Math.PI * (1 - f); return { dash: (f * Math.PI * 86).toFixed(1), x: (110 + 62 * Math.cos(a)).toFixed(1), y: (108 - 62 * Math.sin(a)).toFixed(1) }; })(),
           missionNote: m ? (pct >= MAX ? 'Redline: the whole crew has the top discount.' : toNext + ' more points to ' + (pct + 1) + '% off.') + ' Every 50 points is 1% off for everyone in the car, up to 25%. If a rider leaves, their points go too.' : 'Start the engine to put your crew on the board. Every 50 points is 1% off for the whole crew, up to 25%.',
