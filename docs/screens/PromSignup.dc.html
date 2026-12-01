@@ -502,6 +502,7 @@ class Component extends DCLogic {
     fetch(location.origin + '/api/prom/crew', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ school: s.school, prom_date: s.date, venue: s.venue, logo: s.logo, crew_name: crew, dress: s.dress, leader: { first_name: s.name, phone: s.phone }, riders: s.members }) })
       .then((r) => r.json())
+      .then((d) => { if (d.ok) { const dr = (d.crew.members || []).find((m) => m.role === 'Driver'); if (dr) { const P = { code: dr.code, crew: d.crew.crew, name: s.name }; try { localStorage.setItem('incognito-prom-player', JSON.stringify(P)); } catch (e) {} } } return d; })
       .then((d) => { if (d.ok) setTimeout(() => { if (this.state.look) this.pickLook(this.state.look); else this.loadMission(); }, 0); return d; })
       .then((d) => this.setState({ busy: false, crewOk: !!d.ok, made: d.ok ? d.crew : null, crewMsg: d.ok ? crew + ' is on the road with ' + (d.crew.size - 1) + ' rider' + (d.crew.size === 2 ? '' : 's') + ' invited. Each gets a private link to join.' : (d.message || 'That didn’t work. Please try again.') }))
       .catch(() => this.setState({ busy: false, crewOk: false, crewMsg: 'We couldn’t reach the shop. Please try again, or call (585) 586-7846.' }));

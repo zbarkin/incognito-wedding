@@ -70,6 +70,7 @@ body{margin:0;background:#0E0A1A}
 </div>
 <sc-if value="{{hasErr}}" hint-placeholder-val="{{false}}"><p class="pj-err" role="alert">{{err}}</p></sc-if>
 <p class="pj-note" style="margin-top:20px;">No code? <a href="PromBirchMiami.dc.html">Start your own crew</a>.</p>
+<sc-if value="{{joined}}" hint-placeholder-val="{{false}}"><p class="pj-note" style="margin-top:10px;">Now <a href="PromGameBirch.dc.html">play Suit Up</a>: your best time earns points for the crew, and the top 10 across every crew earn a bonus.</p></sc-if>
 </section>
 
 <section class="pj-card" aria-label="Your crew">
@@ -142,6 +143,7 @@ class Component extends DCLogic {
       .then((d) => {
         if (!d.ok) { this.setState({ busy: false, err: d.message || 'That didn’t work.' }); return; }
         const riders = (d.crew.members || []).filter((m) => m.joined).map((m) => m.name);
+        if (d.you && d.you.code) { const P = { code: d.you.code, crew: s.crew.crew, name: s.f.name }; try { localStorage.setItem('incognito-prom-player', JSON.stringify(P)); } catch (e) {} }
         this.setState({ busy: false, joined: true, crew: Object.assign({}, s.crew, { size: d.crew.size, riding: d.crew.riding, riders: riders }) });
         this.loadMission(s.crew.code);
       })

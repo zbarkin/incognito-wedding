@@ -329,7 +329,17 @@ await test('Suit Up scores count once per player, and the top 10 is across every
 await test('a score from someone who hasn’t joined is refused', async () => {
   const invited = (await call('POST', '/api/prom/crew', { school: 'Webster High School', prom_date: '2027-05-29', crew_name: 'Crew Wave', leader: { first_name: 'Dee', phone: '585-555-0173' }, riders: ['Eli'] })).body.crew;
   const eli = invited.members.find((m) => m.name === 'Eli').code;
-  assert((await call('POST', '/api/prom/suitup', { code: eli, score: 99999 })).status === 403);
+  assert((await call('POST', '/api/prom/suitup', { code: eli, score: 80000 })).status === 403);
+});
+
+await test('joining hands back your own player code, and it sends Suit Up scores', async () => {
+  const j = await call('POST', '/api/prom/join', { crew_code: sun.code, first_name: 'Dot', phone: '585-555-0174' });
+  assert(j.status === 200 && j.body.you && j.body.you.code && j.body.you.code.length === 10, JSON.stringify(j.body));
+  const r = await call('POST', '/api/prom/suitup', { code: j.body.you.code, score: 100000 - 14200 });
+  assert(r.status === 200 && r.body.rank >= 1, JSON.stringify(r.body));
+  const fake = await call('POST', '/api/prom/suitup', { code: j.body.you.code, score: 100000 - 900 });
+  assert(fake.status === 400 && fake.body.code === 'bad_score', 'a 0.9 second run was accepted');
+  await call('POST', '/api/prom/leave', { code: j.body.you.code });
 });
 
 await test('when a rider leaves, their points go with them', async () => {

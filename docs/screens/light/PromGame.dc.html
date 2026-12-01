@@ -114,8 +114,9 @@
 <span style="font-size:16px; color:{{t.muted}};">{{finalDetail}}</span>
 </div>
 <p style="margin:0; font-size:18px; line-height:1.5;">{{t.rankLead}} <strong style="color:{{t.accent}};">{{rank}}</strong>. {{t.pointsLine}}</p>
+<sc-if value="{{hasSent}}" hint-placeholder-val="{{false}}"><p role="status" style="margin:0; padding:12px 14px; border-left:3px solid {{t.accent}}; background:rgba(30,26,21,0.024); font-size:15px; line-height:1.5;">{{sentText}}<sc-if value="{{needsCrew}}" hint-placeholder-val="{{false}}"> <a href="{{joinHref}}" style="color:{{t.accent}}; font-weight:600;">Join a crew</a></sc-if></p></sc-if>
 <div style="display:flex; flex-direction:column; gap:0; border-top:1px solid {{t.line}};">
-<span style="padding:12px 0 8px; font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:{{t.muted}};">{{t.crewName}} · best times</span>
+<span style="padding:12px 0 8px; font-size:12px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:{{t.muted}};">{{boardTitle}}</span>
 <ol style="list-style:none; margin:0; padding:0;">
 <sc-for list="{{board}}" as="b" hint-placeholder-count="5">
 <li style="display:flex; align-items:center; gap:14px; padding:10px 0; border-top:1px solid {{t.line}}; font-size:16px; color:{{b.color}}; font-weight:{{b.weight}};"><span style="width:22px; font-variant-numeric:tabular-nums; color:{{t.muted}};">{{b.place}}</span><span style="flex:1 1 auto;">{{b.name}}</span><span style="font-variant-numeric:tabular-nums;">{{b.time}}</span></li>
@@ -139,7 +140,10 @@
 class Component extends DCLogic {
   constructor(...args) {
     super(...args);
-    this.state = { phase: 'intro', placed: 0, mistakes: 0, startedAt: 0, endedAt: 0, wrong: null, order: [], best: null };
+    let player = null;
+    try { player = JSON.parse(localStorage.getItem('incognito-prom-player')); } catch (e) {}
+    this.state = { phase: 'intro', placed: 0, mistakes: 0, startedAt: 0, endedAt: 0, wrong: null, order: [], best: null,
+      player: player && player.code ? player : null, live: false, top: null, sent: null };
     this.timer = null;
   }
   pieces() {
@@ -166,7 +170,7 @@ class Component extends DCLogic {
         form: '#B9A27A', formLine: '#8C7247', stand: '#6E5B3C', standDark: '#2A2621', metal: '#C29E62',
         clockLabel: 'On the clock', introHead: 'You’ve got one shot.', introBody: 'The squad’s waiting in the car. Get the tux on, in the right order, fast.',
         startLabel: 'Hit it', doneKicker: 'Done. Nice work, rookie.', rankLead: 'Rank:', ranks: ['Rookie', 'Regular', 'Legend of the precinct'],
-        pointsLine: '+50 points for the squad.', crewName: 'Squad 85', againLabel: 'Run it back', signupLabel: 'Sign up your squad for prom', signupHref: 'PromKodak.dc.html',
+        pointsLine: 'Playing earns your squad 25 points, and the top 10 across every crew earn a bonus.', crewName: 'Squad 85', againLabel: 'Run it back', signupLabel: 'Sign up your squad for prom', signupHref: 'PromKodak.dc.html',
         aliases: { shirt: 'Base layer', trousers: 'The slacks', shoes: 'Shoe leather', studs: 'Hardware', cufflinks: 'More hardware', vest: 'The vest', bowtie: 'The tie', jacket: 'The jacket', square: 'Finishing touch' },
         tie: '#7A1F2E', square: '#F4F1EA',
         lapelStyle: 'notch', shirt: '#F4F1EA', shirtLine: '#C9C2B2', cloth: '#141312', line: '#B08D55', lapel: '#0A0908', lapelLine: '#C29E62', stitch: '#C29E62', vest: '#1A1816', tieShade: '#561522', sheen: '#6B5634', trouser: '#141312',
@@ -181,7 +185,7 @@ class Component extends DCLogic {
         form: '#8F9396', formLine: '#6B6E71', stand: '#B9BDBF', standDark: '#1E1E20', metal: '#C9A24B',
         clockLabel: 'Mission clock', introHead: 'Your briefing.', introBody: 'Nine pieces of kit. One correct order. Wrong moves cost you time.',
         startLabel: 'Begin mission', doneKicker: 'Mission complete', rankLead: 'Clearance:', ranks: ['Trainee', 'Field agent', 'Station chief'],
-        pointsLine: '+50 points for your crew.', crewName: 'Crew Silver Fox', againLabel: 'Run it again', signupLabel: 'Brief your crew for prom', signupHref: 'PromBirch.dc.html',
+        pointsLine: 'Playing earns your crew 25 points, and the top 10 across every crew earn a bonus.', crewName: 'Crew Silver Fox', againLabel: 'Run it again', signupLabel: 'Brief your crew for prom', signupHref: 'PromBirch.dc.html',
         aliases: { shirt: 'Base cover', trousers: 'Field trousers', shoes: 'Patent shoes', studs: 'Signal studs', cufflinks: 'Gold cufflinks', vest: 'Body layer', bowtie: 'Black tie', jacket: 'Dinner jacket', square: 'Signature' },
         tie: '#0E0E10', square: '#F4F1EA',
         lapelStyle: 'shawl', shirt: '#F4F1EA', shirtLine: '#B9BDBF', cloth: '#131316', line: '#9A9DA0', lapel: '#09090B', lapelLine: '#E2E5E7', stitch: '#8F9396', vest: '#19191C', tieShade: '#2C2C31', sheen: '#55585C', trouser: '#131316',
@@ -196,7 +200,7 @@ class Component extends DCLogic {
         form: '#D9CDB0', formLine: '#A69A7E', stand: '#8F7440', standDark: '#0A1410', metal: '#C6A867',
         clockLabel: 'The pocket watch', introHead: 'The facts of the case.', introBody: 'A gentleman must be dressed for the ball. Deduce the proper order. Each error costs two seconds.',
         startLabel: 'Take the case', doneKicker: 'Case closed', rankLead: 'The verdict:', ranks: ['Constable', 'Inspector', 'Consulting detective'],
-        pointsLine: '+50 points for your crew.', crewName: 'The Penfield Irregulars', againLabel: 'Reopen the case', signupLabel: 'Enlist your crew for prom', signupHref: 'PromPark.dc.html',
+        pointsLine: 'Playing earns your crew 25 points, and the top 10 across every crew earn a bonus.', crewName: 'The Penfield Irregulars', againLabel: 'Reopen the case', signupLabel: 'Enlist your crew for prom', signupHref: 'PromPark.dc.html',
         aliases: { shirt: 'Exhibit A', trousers: 'Exhibit B', studs: 'Exhibit C', cufflinks: 'Exhibit D', vest: 'Exhibit E', bowtie: 'Exhibit F', jacket: 'Exhibit G', square: 'Exhibit H', shoes: 'Exhibit I' },
         tie: '#7B2D26', square: '#F2EAD8',
         lapelStyle: 'peak', shirt: '#F2EAD8', shirtLine: '#B9AE95', cloth: '#14211B', line: '#A88B50', lapel: '#0B1511', lapelLine: '#C6A867', stitch: '#8F7440', vest: '#2A2015', tieShade: '#56201B', sheen: '#3F5A48', trouser: '#101813',
@@ -237,6 +241,25 @@ class Component extends DCLogic {
     }
     this.setState({ phase: 'play', placed: 0, mistakes: 0, startedAt: Date.now(), endedAt: 0, wrong: null, order: order });
   }
+  componentDidMount() {
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port;
+    if (!local && !/\.vercel\.app$/.test(location.hostname)) return;
+    this.setState({ live: true });
+    this.loadTop();
+  }
+  loadTop() {
+    fetch(location.origin + '/api/prom/suitup/top').then((r) => r.json()).then((d) => { if (d.ok) this.setState({ top: d.top }); }).catch(() => {});
+  }
+  // Sends a finished run for the player's crew: 100,000 minus the time in milliseconds, so faster is higher.
+  sendScore(ms) {
+    const s = this.state;
+    if (!s.live || !s.player) return;
+    this.setState({ sent: { pending: true } });
+    fetch(location.origin + '/api/prom/suitup', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ code: s.player.code, score: Math.max(0, 100000 - ms) }) })
+      .then((r) => r.json())
+      .then((d) => { this.setState({ sent: d.ok ? { rank: d.rank, points: d.mission ? d.mission.points : null, tier: d.mission && d.mission.tier ? d.mission.tier : null } : { err: d.message || 'Your time didn’t save.' } }); this.loadTop(); })
+      .catch(() => this.setState({ sent: { err: 'Couldn’t reach the shop, so this time didn’t save.' } }));
+  }
   pick(id) {
     const s = this.state;
     if (s.phase !== 'play') return;
@@ -246,7 +269,8 @@ class Component extends DCLogic {
       if (placed === seq.length) {
         const endedAt = Date.now();
         const total = endedAt - s.startedAt + s.mistakes * 2000;
-        this.setState({ placed: placed, wrong: null, phase: 'done', endedAt: endedAt, best: s.best === null ? total : Math.min(s.best, total) });
+        this.setState({ placed: placed, wrong: null, phase: 'done', endedAt: endedAt, best: s.best === null ? total : Math.min(s.best, total), sent: null });
+        this.sendScore(total);
       } else {
         this.setState({ placed: placed, wrong: null });
       }
@@ -285,16 +309,24 @@ class Component extends DCLogic {
     });
     const total = s.phase === 'done' ? s.endedAt - s.startedAt + s.mistakes * 2000 : 0;
     const rank = total < 12000 ? t.ranks[2] : total < 20000 ? t.ranks[1] : t.ranks[0];
-    const crew = [['Marcus', 11800], ['Jayden', 14200], ['Tyler', 16900], ['Andre', 19500]];
-    if (s.best !== null) crew.push(['You', s.best]);
-    crew.sort((a, b) => a[1] - b[1]);
-    const board = crew.map((c, i) => ({
-      place: i + 1,
-      name: c[0],
-      time: this.fmt(c[1]),
-      color: c[0] === 'You' ? t.accent : t.text,
-      weight: c[0] === 'You' ? 700 : 400
-    }));
+    // The real top 10 across every crew when the shop's server is there; a sample crew board otherwise.
+    let board;
+    if (s.top && s.top.length) {
+      const me = s.player ? s.player.name : '';
+      board = s.top.map((b) => {
+        const mine = !!me && b.name === me && s.player && b.crew === s.player.crew;
+        return { place: b.rank, name: b.name + ' · ' + b.crew + ' · +' + b.bonus, time: this.fmt(100000 - b.score), color: mine ? t.accent : t.text, weight: mine ? 700 : 400 };
+      });
+    } else {
+      const crew = [['Marcus', 11800], ['Jayden', 14200], ['Tyler', 16900], ['Andre', 19500]];
+      if (s.best !== null) crew.push(['You', s.best]);
+      crew.sort((a, b) => a[1] - b[1]);
+      board = crew.map((c, i) => ({ place: i + 1, name: c[0], time: this.fmt(c[1]), color: c[0] === 'You' ? t.accent : t.text, weight: c[0] === 'You' ? 700 : 400 }));
+    }
+    const sent = s.sent;
+    const sentText = !s.live ? '' : !s.player ? 'Join a crew to put your time on the board and earn points for your crew.'
+      : !sent ? '' : sent.pending ? 'Saving your time for ' + s.player.crew + '…' : sent.err ? sent.err
+      : 'Saved for ' + s.player.crew + (sent.rank ? ': #' + sent.rank + ' across every crew' + (sent.rank <= 10 ? ', in the top 10' : '') : '') + '. Crew total ' + sent.points + ' points' + (sent.tier ? ', the ' + sent.tier.name + (sent.tier.off ? ' at ' + sent.tier.off + '% off' : '') : '') + '.';
     const next = pieces[s.placed];
     return {
       t: t,
@@ -316,6 +348,8 @@ class Component extends DCLogic {
       finalDetail: s.mistakes ? s.mistakes + ' wrong piece' + (s.mistakes > 1 ? 's' : '') + ' (+' + s.mistakes * 2 + 's)' : 'Clean run, no mistakes',
       rank: rank,
       board: board,
+      boardTitle: s.top && s.top.length ? 'Top 10 · every crew' : t.crewName + ' · best times',
+      hasSent: !!sentText, sentText: sentText, joinHref: 'PromJoin.dc.html', needsCrew: s.live && !s.player,
       start: () => this.start()
     };
   }

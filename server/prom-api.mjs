@@ -49,7 +49,9 @@ export function createPromApi({ db }) {
         const crew = b.crew_code
           ? await db.rpc('join_crew_by_code', { p_crew_code: clean(b.crew_code, 20), c })
           : await db.rpc('join_prom_crew', { p_code: clean(b.code, 20), c });
-        return json(200, { ok: true, crew: publicCrew(crew) });
+        // Their own player code, for the Suit Up game to send their score with.
+        const you = await db.rpc('rider_code', { p_event: crew.event_id, c });
+        return json(200, { ok: true, crew: publicCrew(crew), you: { code: you } });
       }
       if (path === '/api/prom/leave' && req.method === 'POST') {
         const b = await req.json().catch(() => ({}));
@@ -69,8 +71,11 @@ export function createPromApi({ db }) {
       }
       if (path === '/api/prom/suitup' && req.method === 'POST') {
         const b = await req.json().catch(() => ({}));
+        // Suit Up sends its time as a score out of 100,000 (100,000 minus the milliseconds), so faster is higher.
+        // Nine pieces in under 2.5 seconds isn't humanly possible, so those are refused.
         const score = Math.round(Number(b.score));
         if (!Number.isFinite(score)) return json(400, { ok: false, message: 'No score to save.' });
+        if (score > 97500) return json(400, { ok: false, code: 'bad_score', message: 'That time doesn’t look right. Play it again.' });
         return json(200, { ok: true, ...(await db.rpc('record_suit_up', { p_code: clean(b.code, 20), p_score: score })) });
       }
       if (path === '/api/prom/suitup/top' && req.method === 'GET') {
