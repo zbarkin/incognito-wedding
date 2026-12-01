@@ -10,6 +10,7 @@ window.SCREEN_GROUPS = [
     ['wedding-couple', 'WeddingCouple', 'Wedding · I’m getting married', 'Looks for the groom, how registering works, and suits to buy'],
     ['wedding-party', 'WeddingParty', 'Wedding · I’m in the wedding', 'Join the party, the four steps, looks and roles'],
     ['wedding-guest', 'WeddingGuest', 'Wedding · I’m attending', 'Dress codes, guest looks and suits to buy'],
+    ['wed-register', 'WedRegister', 'Wedding · 1 Register the wedding', 'The registration sequence in the final styling, step 1'],
     ['home-split', 'HomeSplit', 'Home page · side by side (earlier)', 'The earlier layout: store and online shop as two halves']
   ]],
   ['For the client', [
