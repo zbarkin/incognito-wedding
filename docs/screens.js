@@ -18,7 +18,7 @@ window.SCREEN_GROUPS = [
     ['svc-rental', 'ServiceRental', 'In the store · Tux and suit rental', 'Service page linked from the home page list'],
     ['svc-suits', 'ServiceSuits', 'In the store · Suits to buy', 'Service page linked from the home page list'],
     ['svc-alterations', 'ServiceAlterations', 'In the store · Fittings and alterations', 'Service page linked from the home page list'],
-    ['svc-private', 'ServicePrivate', 'In the store · Private shopping', 'Service page linked from the home page list'],
+    ['svc-private', 'ServicePrivate', 'In the store · Private and custom appointments', 'Service page linked from the home page list'],
     ['home-split', 'HomeSplit', 'Home page · side by side (earlier)', 'The earlier layout: store and online shop as two halves']
   ]],
   ['For the client', [

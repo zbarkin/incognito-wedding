@@ -176,6 +176,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 .sv-pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;background:linear-gradient(180deg,transparent,rgba(10,10,11,.55));color:#F4F1EA;font:600 10px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase}
 .sv-pic.is-draw{aspect-ratio:auto;max-height:none;background:none}
 .sv-pic.is-draw img{height:auto;object-fit:contain}
+/* Two kinds of appointment, side by side. */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sv-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:28px;padding-bottom:72px}
+.sv-card{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:32px;background:#FBF9F4;border:1px solid var(--line);border-top:2px solid var(--ink)}
+.sv-card.is-custom{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:0;padding:0;border-top-color:var(--gold-hi)}
+.sv-card-in{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:32px}
+.sv-card-pic{margin:0;min-height:100%;background:#1C1C1E}
+.sv-card-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.sv-card-h{font-size:34px;line-height:1}
+.sv-card p{margin:0;font-size:16px;line-height:1.6;color:var(--muted)}
+.sv-ticks{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column;gap:8px}
+.sv-ticks li{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--ink)}
+.sv-ticks li::before{content:"";flex:0 0 auto;width:12px;height:1px;background:var(--gold-hi);transform:translateY(-4px)}
+@media (max-width:1080px){.sv-two{grid-template-columns:1fr}}
+@media (max-width:640px){.sv-card.is-custom{grid-template-columns:1fr}.sv-card-pic{aspect-ratio:4 / 3}.sv-card,.sv-card-in{padding:24px}.sv-card .hb,.sv-card .hb-line{width:100%}}
 .sv-band{border-top:1px solid #D0C6B3;background:var(--sand)}
 .sv-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:56px;padding-top:56px;padding-bottom:64px}
 .sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 32px}
@@ -235,6 +250,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <figure class="sv-pic"><img src="../art/store-racks.webp" alt="Racks of suits and tuxedos in the store"><figcaption aria-hidden="true">In the store</figcaption></figure>
 </section>
 
+
+
 <section class="sv-band" aria-labelledby="sv-how">
 <div class="hm-wrap sv-cols">
 <div style="display:flex; flex-direction:column; gap:14px;">
@@ -259,7 +276,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <a class="hs-svc-a" href="ServiceAlterations.dc.html"><span class="sv-n" style="font-size:15px;">iii</span><span class="hs-svc-name">Fittings and alterations</span></a>
 <a class="hs-svc-a" href="Main.dc.html"><span class="sv-n" style="font-size:15px;">iv</span><span class="hs-svc-name">Wedding parties</span></a>
 <a class="hs-svc-a" href="PromBirch.dc.html"><span class="sv-n" style="font-size:15px;">v</span><span class="hs-svc-name">Proms</span></a>
-<a class="hs-svc-a" href="ServicePrivate.dc.html"><span class="sv-n" style="font-size:15px;">vi</span><span class="hs-svc-name">Private shopping</span></a>
+<a class="hs-svc-a" href="ServicePrivate.dc.html"><span class="sv-n" style="font-size:15px;">vi</span><span class="hs-svc-name">Private and custom appointments</span></a>
 </div>
 </section>
 </main>
