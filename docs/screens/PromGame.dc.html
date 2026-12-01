@@ -244,6 +244,7 @@ class Component extends DCLogic {
       const el = document.getElementById('suitup-clock');
       if (el) el.textContent = this.fmt(Date.now() - this.state.startedAt + this.state.mistakes * 2000);
     }, 100);
+    this.initLive();
   }
   componentWillUnmount() {
     clearInterval(this.timer);
@@ -258,7 +259,8 @@ class Component extends DCLogic {
     }
     this.setState({ phase: 'play', placed: 0, mistakes: 0, startedAt: Date.now(), endedAt: 0, wrong: null, order: order });
   }
-  componentDidMount() {
+  // The shop's server, where there is one: the real top 10 and saving scores.
+  initLive() {
     const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port;
     if (!local && !/\.vercel\.app$/.test(location.hostname)) return;
     this.setState({ live: true });
