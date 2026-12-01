@@ -19,7 +19,7 @@
 <header style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px 24px;">
 <div style="display:flex; flex-direction:column; gap:10px; min-width:0;">
 <span style="font-size:12px; font-weight:600; letter-spacing:.24em; text-transform:uppercase; color:{{t.accent}};">{{t.kicker}}</span>
-<h1 style="margin:0; font-family:{{t.head}}; font-weight:{{t.headWeight}}; font-size:clamp(34px, 6vw, 60px); line-height:1; letter-spacing:{{t.headTrack}}; color:{{t.headColor}};">{{t.title}}</h1>
+<h1 style="margin:0; font-family:{{t.head}}; font-weight:{{t.headWeight}}; font-size:clamp(34px, 6vw, 60px); line-height:1; letter-spacing:{{t.headTrack}}; color:{{t.headColor}}; text-shadow:{{headShadow}};">{{t.title}}</h1>
 <p style="margin:0; max-width:620px; font-size:18px; line-height:1.5; color:{{t.muted}};">{{t.sub}}</p>
 </div>
 <div role="timer" aria-live="off" style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
@@ -191,6 +191,23 @@ class Component extends DCLogic {
         lapelStyle: 'shawl', shirt: '#F4F1EA', shirtLine: '#B9BDBF', cloth: '#131316', line: '#B9BDBF', lapel: '#09090B', lapelLine: '#E2E5E7', stitch: '#8F9396', vest: '#19191C', tieShade: '#2C2C31', sheen: '#55585C', trouser: '#131316',
         footnote: 'Times are for fun. Your real fitting happens in the shop.'
       },
+      // Miami nights: the Flamingo look (pink dinner jacket, black shawl lapel, sunshine vest) on neon purple.
+      miami: {
+        kicker: 'Prom 2027 · Miami nights', title: 'SUIT UP',
+        sub: 'Neon on, engine running. Get dressed in the right order before your ride pulls up.',
+        bg: '#0E0A1A', stage: '#161026', panel: '#120C22', line: '#3E3166', text: '#F7F1FF', muted: '#B7A9D6',
+        accent: '#2DE2E6', onAccent: '#0E0A1A', headColor: '#FF6FB5', alert: '#FF4FA3', radius: '0',
+        headShadow: '0 0 8px rgba(255,79,163,.85), 0 0 26px rgba(155,92,255,.55)',
+        head: "cesso, Plaster, Jost, sans-serif", headWeight: 400, headTrack: '.02em', body: 'Jost, sans-serif',
+        form: '#B7A9D6', formLine: '#8A7DAE', stand: '#C9A7F0', standDark: '#1E1634', metal: '#FFC233',
+        clockLabel: 'Lap time', introHead: 'The valet’s waiting.', introBody: 'Nine pieces. One right order. Every wrong piece costs two seconds.',
+        startLabel: 'Start the engine', doneKicker: 'Dressed and on the boulevard', rankLead: 'Ride status:', ranks: ['Learner’s permit', 'Cruiser', 'King of Ocean Drive'],
+        pointsLine: 'Playing earns your crew 25 points, and the top 10 across every crew earn a bonus.', crewName: 'Crew Flamingo', againLabel: 'Run it back', signupLabel: 'Back to your crew', signupHref: 'PromBirchMiami.dc.html',
+        aliases: { shirt: 'White dress shirt', trousers: 'Black trousers', shoes: 'Patent shoes', studs: 'Pearl studs', cufflinks: 'Gold cufflinks', vest: 'Sunshine vest', bowtie: 'Black bow tie', jacket: 'Flamingo jacket', square: 'Turquoise square' },
+        tie: '#0E0E10', square: '#2DE2E6',
+        lapelStyle: 'shawl', shirt: '#FFF6FB', shirtLine: '#C9C2D6', cloth: '#F7A1C8', line: '#2A1630', lapel: '#0A0A0B', lapelLine: '#FF6FB5', stitch: '#C2257A', vest: '#FFC233', tieShade: '#2C2C31', sheen: '#FFD3E6', trouser: '#17131F',
+        footnote: 'Times are for fun. Your real fitting happens in the shop.'
+      },
       park: {
         kicker: 'Prom 2027 · A case for the crew', title: 'The Case of the Undressed Gentleman',
         sub: 'Assemble the evidence in its proper order, and swiftly.',
@@ -326,7 +343,7 @@ class Component extends DCLogic {
     const sent = s.sent;
     const sentText = !s.live ? '' : !s.player ? 'Join a crew to put your time on the board and earn points for your crew.'
       : !sent ? '' : sent.pending ? 'Saving your time for ' + s.player.crew + '…' : sent.err ? sent.err
-      : 'Saved for ' + s.player.crew + (sent.rank ? ': #' + sent.rank + ' across every crew' + (sent.rank <= 10 ? ', in the top 10' : '') : '') + '. Crew total ' + sent.points + ' points' + (sent.tier ? ', the ' + sent.tier.name + (sent.tier.off ? ' at ' + sent.tier.off + '% off' : '') : '') + '.';
+      : 'Saved for ' + s.player.crew + '.' + (sent.rank ? ' Your best is #' + sent.rank + ' across every crew' + (sent.rank <= 10 ? ', in the top 10' : '') + '.' : '') + ' Crew total ' + sent.points + ' points' + (sent.tier ? ', the ' + sent.tier.name + (sent.tier.off ? ' at ' + sent.tier.off + '% off' : '') : '') + '.';
     const next = pieces[s.placed];
     return {
       t: t,
@@ -348,6 +365,7 @@ class Component extends DCLogic {
       finalDetail: s.mistakes ? s.mistakes + ' wrong piece' + (s.mistakes > 1 ? 's' : '') + ' (+' + s.mistakes * 2 + 's)' : 'Clean run, no mistakes',
       rank: rank,
       board: board,
+      headShadow: t.headShadow || 'none',
       boardTitle: s.top && s.top.length ? 'Top 10 · every crew' : t.crewName + ' · best times',
       hasSent: !!sentText, sentText: sentText, joinHref: 'PromJoin.dc.html', needsCrew: s.live && !s.player,
       start: () => this.start()
