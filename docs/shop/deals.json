@@ -1,0 +1,18 @@
+{
+  "about": "The deals page (Deals.dc.html) lists these. Each deal names a product by its handle in catalog.json and gives the sale price; the page shows the catalog price crossed out beside it. 'tag' is the short label on the card. Remove a deal to take it down. SAMPLE DEALS: these prices are placeholders until the shop sets real ones.",
+  "updated": "2026-12-01",
+  "sample": true,
+  "headline": "Shop our deals",
+  "intro": "Suits and dinner jackets at their best prices of the season, fitted in Penfield before they leave the store.",
+  "ends": "While sizes last",
+  "deals": [
+    { "handle": "black-madison-suit", "price": 299, "tag": "Season’s pick" },
+    { "handle": "solid-navy-suit", "price": 299, "tag": "Season’s pick" },
+    { "handle": "natural-linen-suit", "price": 279, "tag": "Summer clear-out" },
+    { "handle": "solid-camel-suit", "price": 299, "tag": "Last sizes" },
+    { "handle": "medium-gray-hampton-suit", "price": 399, "tag": "Hampton" },
+    { "handle": "navy-hampton-suit", "price": 399, "tag": "Hampton" },
+    { "handle": "off-white-dinner-jacket", "price": 299, "tag": "Dinner jacket" },
+    { "handle": "arlan-tux-dinner-jacket", "price": 319, "tag": "Dinner jacket" }
+  ]
+}
