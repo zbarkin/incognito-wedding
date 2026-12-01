@@ -3,7 +3,8 @@
 // Each entry: [link id, design file name, menu name, one-line note, phone screen?]
 window.SCREEN_GROUPS = [
   ['The website', [
-    ['home', 'Home', 'Home page · store and online shop', 'Kodak and Silver Birch together: the Penfield store and the four online departments']
+    ['home', 'Home', 'Home page · store and online shop', 'Kodak and Silver Birch together: the Penfield store and the four online departments'],
+    ['home-stacked', 'HomeStacked', 'Home page · stacked', 'Welcome and the four departments first, then a bigger visit band with the storefront']
   ]],
   ['For the client', [
     ['present', 'Present', 'Style options · presentation', 'Walk through each style path, or compare them side by side']
