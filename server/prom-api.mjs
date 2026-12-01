@@ -117,6 +117,12 @@ export function createPromApi({ db, env = process.env }) {
           return json(200, { ok: true, crew: r });
         }
       }
+      // Your own seat, by your private player code.
+      if (path === '/api/prom/me' && req.method === 'GET') {
+        const me = await db.rpc('prom_me', { p_code: clean(url.searchParams.get('code'), 20) });
+        if (!me) return json(404, { ok: false, code: 'not_found', message: 'We can’t find your seat.' });
+        return json(200, { ok: true, me });
+      }
       if (path === '/api/prom/mission' && req.method === 'GET') {
         const m = await db.rpc('crew_mission_by_code', { p_crew_code: clean(url.searchParams.get('code'), 20) });
         if (!m) return json(404, { ok: false, code: 'bad_code', message: 'We can’t find a crew with that code.' });
