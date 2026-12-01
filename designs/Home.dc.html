@@ -145,7 +145,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 .hs-racks{display:block;width:100%;height:100%;min-height:420px;object-fit:cover;object-position:60% 45%;border:1px solid var(--line);box-sizing:border-box}
 .hs-svc-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:56px;padding-top:56px;border-top:1px solid #D0C6B3}
 .hs-svc{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 32px}
-.hs-svc > div{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid #1F1A14}
+/* Each service is a link, kept as clean as the list: on hover the rule turns gold, the name is
+   underlined and an arrow slides in. */
+.hs-svc-a{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid #1F1A14;color:var(--ink);text-decoration:none;transition:border-color .2s}
+.hs-svc-a .hs-svc-name{display:flex;align-items:baseline;gap:8px;font-weight:600;font-size:17px}
+.hs-svc-a .hs-svc-name::after{content:"→";font-weight:400;color:var(--gold);opacity:0;transform:translateX(-6px);transition:opacity .2s,transform .2s}
+.hs-svc-a:hover{border-top-color:var(--gold-hi)}
+.hs-svc-a:hover .hs-svc-name::after,.hs-svc-a:focus-visible .hs-svc-name::after{opacity:1;transform:none}
+.hs-svc-a:hover .hs-svc-name{text-decoration:underline;text-decoration-color:var(--gold-hi);text-underline-offset:5px}
 @media (max-width:1080px){.hs-info{grid-template-columns:1fr 1fr}.hs-racks{grid-column:1 / -1;min-height:0;aspect-ratio:16 / 9;height:auto}.hs-svc-wrap{grid-template-columns:1fr}.hs-svc{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.hs-info{grid-template-columns:1fr}.hs-svc{grid-template-columns:1fr}.hs-welcome{padding:44px 0 56px}.hs-store{padding:48px 0 64px}}
 .hs-visit .hm-storefront{position:relative;right:auto;bottom:auto;order:0;align-self:end;justify-self:end;width:100%;max-width:500px;margin:0}
@@ -290,11 +297,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 </div>
 <div class="hs-svc">
 <sc-for list="{{services}}" as="s" hint-placeholder-count="6">
-<div>
+<a class="hs-svc-a" href="{{s.href}}">
 <span style="font-family:Cesso, cesso, Plaster, Jost, sans-serif; font-size:15px; color:var(--gold);">{{s.n}}</span>
-<span style="font-weight:600; font-size:17px;">{{s.name}}</span>
+<span class="hs-svc-name">{{s.name}}</span>
 <span style="font-size:15px; line-height:1.55; color:var(--muted);">{{s.text}}</span>
-</div>
+</a>
 </sc-for>
 </div>
 </div>
@@ -438,12 +445,12 @@ class Component extends DCLogic {
     depts.forEach((d) => Object.assign(d, { href: d.id === 'aperitif' ? 'ShopAperitif.dc.html' : d.id === 'rehearsal' ? 'ShopRehearsal.dc.html' : d.id === 'wedding' ? 'ShopWedding.dc.html' : 'ShopBirch.dc.html?dept=' + d.id, aria: d.n + ', ' + d.name + ': ' + d.text, style: d.style.toUpperCase() }));
 
     const services = [
-      { n: 'i', name: 'Tux and suit rental', text: 'Black tie to light linen, in every size, for one night or the whole wedding party.' },
-      { n: 'ii', name: 'Suits to buy', text: 'Our own Hampton and Madison lines, ready to wear and tailored to fit.' },
-      { n: 'iii', name: 'Fittings and alterations', text: 'Measured and fitted in the store, altered by our own tailor.' },
-      { n: 'iv', name: 'Wedding parties', text: 'Register online. We keep the groom, the groomsmen and the fathers on schedule.' },
-      { n: 'v', name: 'Proms', text: 'Crew sign-ups, group measuring and pickups the week of the dance.' },
-      { n: 'vi', name: 'Private shopping', text: 'An hour with one of us and the whole store to yourself.' }
+      { n: 'i', name: 'Tux and suit rental', href: 'ServiceRental.dc.html', text: 'Black tie to light linen, in every size, for one night or the whole wedding party.' },
+      { n: 'ii', name: 'Suits to buy', href: 'ServiceSuits.dc.html', text: 'Our own Hampton and Madison lines, ready to wear and tailored to fit.' },
+      { n: 'iii', name: 'Fittings and alterations', href: 'ServiceAlterations.dc.html', text: 'Measured and fitted in the store, altered by our own tailor.' },
+      { n: 'iv', name: 'Wedding parties', href: 'Main.dc.html', text: 'Register online. We keep the groom, the groomsmen and the fathers on schedule.' },
+      { n: 'v', name: 'Proms', href: 'PromBirch.dc.html', text: 'Crew sign-ups, group measuring and pickups the week of the dance.' },
+      { n: 'vi', name: 'Private shopping', href: 'ServicePrivate.dc.html', text: 'An hour with one of us and the whole store to yourself.' }
     ];
     return { open: open, hours: hours, depts: depts, services: services, hero: fig('arlan-tux-dinner-jacket-0'), display: display, winL: fig(display.left), winR: fig(display.right),
       sign: { open: isOpen ? 'Open' : 'Closed', color: isOpen ? '#2F6B45' : '#A33A2F', season: display.name } };

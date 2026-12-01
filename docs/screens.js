@@ -15,6 +15,10 @@ window.SCREEN_GROUPS = [
     ['wed-look', 'WedLook', 'Wedding · 3 The look', 'The registration sequence in the final styling, step 3'],
     ['wed-book', 'WedBook', 'Wedding · 4 Book a visit', 'The registration sequence in the final styling, step 4'],
     ['wed-status', 'WedStatus', 'Wedding · Party status', 'The registration sequence in the final styling, the party page after booking'],
+    ['svc-rental', 'ServiceRental', 'In the store · Tux and suit rental', 'Service page linked from the home page list'],
+    ['svc-suits', 'ServiceSuits', 'In the store · Suits to buy', 'Service page linked from the home page list'],
+    ['svc-alterations', 'ServiceAlterations', 'In the store · Fittings and alterations', 'Service page linked from the home page list'],
+    ['svc-private', 'ServicePrivate', 'In the store · Private shopping', 'Service page linked from the home page list'],
     ['home-split', 'HomeSplit', 'Home page · side by side (earlier)', 'The earlier layout: store and online shop as two halves']
   ]],
   ['For the client', [
