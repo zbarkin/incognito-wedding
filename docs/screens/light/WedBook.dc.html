@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Book a visit · Step 4 of 4 · Incognito Menswear</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../../dc-lite.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://use.typekit.net/euq1ofl.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&amp;family=Plaster&amp;family=Share+Tech+Mono&amp;family=Permanent+Marker&amp;display=swap">
+<style>
+:root{--ink:#0A0A0B;--cream:#1E1A15;--line:#D5C9B2;--muted:#655C4F;--gold:#8A6F33;--gold-hi:#9D7B2F;
+  --k-bg:#F4EEE1;--k-bar:#050506;--k-text:#1E1A15;--k-muted:#6B5D4B;--k-brass:#9D7B2F;--k-btn:#1E1A15;--k-on:#0A0A0B;--k-red:#9D7B2F;--k-line:#E2DAC9;--k-panel:#F6F0E5;--k-rule:#E2DAC9}
+body{margin:0;background:var(--cream)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.hm-wrap{max-width:1280px;margin:0 auto;box-sizing:border-box;padding-left:32px;padding-right:32px}
+.hm-edge{display:flex;justify-content:space-between;gap:16px;overflow:hidden;white-space:nowrap;font:600 10px/1 Jost,sans-serif;letter-spacing:.32em}
+.hm-title{margin:0;font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-weight:400;line-height:.98}
+.hm-link{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--gold-hi);text-decoration-thickness:1px;text-underline-offset:5px}
+.hm-link:hover{text-decoration-color:var(--ink)}
+.hb{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;border:0;border-radius:0;cursor:pointer;text-decoration:none;
+  font:600 13px/1.15 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;background:var(--b-bg,#F4EEE1);color:var(--b-fg,#1E1A15);transition:background .2s,color .2s}
+.hb:hover{background:var(--b-hov,#C9A24B);color:var(--b-hfg,#0A0A0B)}
+.hb.is-small{min-height:44px;padding:0 18px;font-size:12px;letter-spacing:.18em}
+.hb-line{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;box-sizing:border-box;border:1px solid var(--l-c,#EBE6DA);text-decoration:none;
+  font:600 12px/1.1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--l-c,#0A0A0B);background:transparent;transition:background .2s,color .2s}
+.hb-line:hover{background:var(--l-c,#F4EEE1);color:var(--l-h,#1E1A15)}
+/* The department itself is Silver Birch: ivory buttons that turn gold, cream outlines. */
+main{display:block;background:var(--k-bg);color:var(--k-text);--b-bg:var(--k-btn);--b-fg:var(--k-on);--b-hov:var(--k-brass);--b-hfg:var(--k-on);--l-c:var(--k-text);--l-h:var(--k-bg)}
+.ap-kicker{display:flex;align-items:center;gap:12px;font:600 11px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--k-brass)}
+.ap-h2{font-size:48px;line-height:1.02}
+.ap-h3{font-size:32px}
+.ap-intro{margin:0;max-width:440px;font-size:17px;line-height:1.55;color:var(--k-muted)}
+.ap-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 48px;padding-bottom:36px}
+.ap-section{padding:88px 0 96px;border-top:1px solid var(--k-line)}
+#looks{padding-bottom:0}
+/* Hero: the department photo, full bleed, darkened toward the words. */
+.ap-hero{position:relative;min-height:600px;display:flex;align-items:flex-end;overflow:hidden;background:var(--k-bar)}
+.ap-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 45%;filter:grayscale(.15)}
+.ap-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(243,236,221,0.94) 0%,rgba(243,236,221,0.76) 38%,rgba(243,236,221,0.12) 75%),linear-gradient(0deg,rgba(243,236,221,0.85) 0%,rgba(10,10,11,0) 45%)}
+.ap-hero-in{position:relative;width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-top:120px;padding-bottom:72px}
+.ap-h1{font-size:120px;line-height:1;padding-bottom:.18em;color:var(--k-text)}
+.ap-sub{font:600 13px/1 Jost,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--k-brass)}
+.ap-lede{margin:6px 0 0;max-width:470px;font-size:19px;line-height:1.55;color:#3A342C}
+/* Lookbook: four frames on black film, like the home page. */
+.ap-film{background:#F4EEE1}
+.ap-band{height:14px;background:#F4EEE1}
+.ap-looks{display:grid;grid-template-columns:repeat(4,1fr)}
+.ap-look{display:flex;flex-direction:column;text-decoration:none;background:var(--k-bg);transition:filter .25s}
+.ap-look + .ap-look{border-left:2px solid #EBE6DA}
+.ap-look:hover{filter:brightness(1.07)}
+.ap-edge{padding:10px 16px;border-bottom:1px solid var(--k-line);color:var(--k-brass);text-transform:uppercase}
+.ap-stage{position:relative;display:block;height:clamp(340px,30vw,520px);overflow:hidden;background:radial-gradient(ellipse at 50% 32%,#F9F5ED 0%,#F5F0E3 62%,#F4EDDF 100%)}
+.ap-fig{position:absolute;inset:6% 4% 0;transition:transform .5s}
+.ap-fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ap-look:hover .ap-fig{transform:scale(1.03)}
+.ap-num{position:absolute;left:16px;top:14px;font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:40px;line-height:1;color:var(--k-brass)}
+.ap-look-text{display:flex;flex-direction:column;gap:8px;flex:1 0 auto;padding:22px 20px 24px;border-top:1px solid var(--k-line)}
+.ap-look-name{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:28px;line-height:1}
+.ap-look-suit{font:600 11px/1.3 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--k-brass)}
+.ap-look-note{font-size:15px;line-height:1.55;color:var(--k-muted)}
+/* Shop grid. */
+.ap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 20px}
+.ap-card{display:flex;flex-direction:column;gap:6px;text-decoration:none}
+.ap-card-img{display:block;aspect-ratio:4 / 5;overflow:hidden;background:radial-gradient(ellipse at 50% 32%,#F9F5ED 0%,#F5F0E3 62%,#F4EDDF 100%);border:1px solid var(--k-line);margin-bottom:8px}
+.ap-card-img img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 70%;padding:8% 6% 0;box-sizing:border-box;transition:transform .5s}
+.ap-card:hover .ap-card-img img{transform:scale(1.03)}
+.ap-card-line{font:600 10px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--k-brass)}
+.ap-card-name{font-size:17px;font-weight:500}
+.ap-card-price{font-size:15px;color:var(--k-muted)}
+/* Around the lakes: placeholder guide cards until the shop's own picks are in. */
+.ap-placeholder-note{margin:-12px 0 0;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--k-muted)}
+.ap-placeholder-note span{color:var(--k-red);font-size:10px}
+.ap-guide{display:flex;flex-direction:column;gap:22px;padding-top:28px;border-top:1px solid var(--k-line)}
+.ap-guide-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.ap-guide-sub{font-size:15px;color:var(--k-muted)}
+.ap-places{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ap-place{display:flex;flex-direction:column;gap:8px;padding:0 0 18px}
+.ap-place-img{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4 / 3;margin-bottom:8px;border:1px dashed #DFD6C3;color:#6F8578;
+  background:repeating-linear-gradient(135deg,#F6F0E5 0 12px,#F5F0E3 12px 24px);font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:30px}
+.ap-place-tag{position:absolute;left:10px;bottom:10px;font:600 9px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--k-muted)}
+.ap-place-lake{font:600 10px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--k-brass)}
+.ap-place-name{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:22px;line-height:1.05;color:var(--k-text)}
+.ap-place-text{font-size:14px;line-height:1.55;color:var(--k-muted)}
+.ap-place-wear{font-size:13px;line-height:1.5;color:#3A342C;padding-top:8px;border-top:1px solid var(--k-line)}
+.ap-place-wear span{font:600 10px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--k-brass);margin-right:6px}
+.ap-foot{background:var(--k-bar);color:var(--k-muted);border-top:1px solid var(--k-line)}
+.ap-foot-link{color:var(--k-text);text-decoration:none}
+@media (max-width:1080px){.ap-looks,.ap-grid,.ap-places{grid-template-columns:repeat(2,1fr)}.ap-look:nth-child(odd){border-left:0}.ap-look:nth-child(n+3){border-top:2px solid #EBE6DA}}
+@media (max-width:820px){.hm-wrap{padding-left:20px;padding-right:20px}.hm-nav-links{display:none !important}.ap-h1{font-size:min(76px,16vw)}.ap-h2{font-size:38px}.ap-section{padding:60px 0 68px}.ap-hero{min-height:520px}
+  .ap-hero-shade{background:linear-gradient(0deg,rgba(243,236,221,0.96) 0%,rgba(243,236,221,0.78) 50%,rgba(243,236,221,0.22) 100%)}}
+@media (max-width:560px){.ap-looks,.ap-places{grid-template-columns:1fr}.ap-look + .ap-look{border-left:0;border-top:2px solid #EBE6DA}.ap-grid{gap:22px 14px}}
+@media (prefers-reduced-motion:reduce){.ap-fig,.ap-card-img img,.ap-look{transition:none}}
+.ap-kicker-n{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:18px;letter-spacing:0;color:var(--k-brass)}
+/* Dress codes: four ruled cards. */
+.ap-codes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ap-code{display:flex;flex-direction:column;gap:10px;padding:22px 20px 20px;background:var(--k-panel);border:1px solid var(--k-line);border-top:1px solid var(--k-line)}
+.ap-code-n{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:18px;color:var(--k-brass)}
+.ap-code-h{font-size:28px;line-height:1.02}
+.ap-code-text{margin:0 0 auto;font-size:15px;line-height:1.55;color:var(--k-muted)}
+@media (max-width:1080px){.ap-codes{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.ap-codes{grid-template-columns:1fr}}
+/* Wedding additions. */
+.wd-h1{font-size:96px}
+.wd-intro{padding:84px 0 64px}
+.wd-intro-in{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 64px}
+.wd-ask{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:30px;line-height:1.1;color:var(--k-text);margin:0}
+/* The three ways in: tall photo frames on black film. */
+.wd-paths{display:grid;grid-template-columns:repeat(3,1fr)}
+.wd-path{position:relative;display:flex;flex-direction:column;text-decoration:none;color:var(--k-text);background:var(--k-bg)}
+.wd-path + .wd-path{border-left:2px solid #EBE6DA}
+.wd-stage{position:relative;display:block;min-height:clamp(520px,46vw,720px);overflow:hidden;background:var(--k-bar)}
+.wd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.2);transition:transform .6s,filter .4s}
+.wd-path:hover .wd-img,.wd-path:focus-visible .wd-img{transform:scale(1.04);filter:grayscale(0)}
+.wd-shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(243,236,221,0.96) 0%,rgba(243,236,221,0.78) 38%,rgba(243,236,221,0.1) 72%)}
+.wd-path-text{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:28px 28px 32px}
+.wd-path-n{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:22px;color:var(--k-brass)}
+.wd-path-h{font-size:42px;line-height:1.02}
+.wd-path-who{font:600 11px/1.3 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--k-brass)}
+.wd-path-p{font-size:16px;line-height:1.55;color:#4E4336;max-width:360px}
+.wd-path .hb{margin-top:6px}
+.wd-path:hover .hb{background:var(--b-hov);color:var(--b-hfg)}
+/* The rest of the weekend. */
+.wd-weekend{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.wd-day{display:flex;flex-direction:column;gap:8px;padding:22px 20px;border:1px solid var(--k-line);text-decoration:none;transition:border-color .2s}
+.wd-day:hover{border-color:var(--k-brass)}
+.wd-day-n{font:600 10px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--k-brass)}
+.wd-day-h{font-size:28px}
+.wd-day-p{font-size:15px;line-height:1.5;color:var(--k-muted)}
+/* How it works. */
+.wd-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.wd-steps.is-3{grid-template-columns:repeat(3,1fr)}
+.wd-step{display:flex;flex-direction:column;gap:10px;padding:24px 20px 22px;background:var(--k-panel);border:1px solid var(--k-line);border-top:2px solid var(--k-brass)}
+.wd-step-n{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:40px;line-height:1;color:var(--k-brass)}
+.wd-step-h{font-size:26px;line-height:1.05}
+.wd-step-p{margin:0 0 auto;font-size:15px;line-height:1.55;color:var(--k-muted)}
+.wd-step-link{align-items:center;gap:8px;margin-top:10px;font:600 11px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--k-text);text-decoration:underline;text-decoration-color:var(--k-brass);text-underline-offset:6px}
+.wd-step-link:hover{color:var(--k-brass)}
+/* Not you? The other two ways in. */
+.wd-switch{background:var(--k-bar);border-top:1px solid var(--k-line)}
+.wd-switch-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;padding-top:36px;padding-bottom:36px}
+.wd-switch-q{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:28px}
+.wd-switch-links{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:1080px){.wd-steps,.wd-steps.is-3{grid-template-columns:repeat(2,1fr)}.wd-path-h{font-size:34px}}
+@media (max-width:820px){.wd-h1{font-size:min(60px,13vw)}.wd-paths,.wd-weekend{grid-template-columns:1fr}.wd-path + .wd-path{border-left:0;border-top:2px solid #EBE6DA}.wd-stage{min-height:460px}.wd-intro{padding:56px 0 44px}}
+@media (max-width:560px){.wd-steps,.wd-steps.is-3{grid-template-columns:1fr}.wd-path-text{padding:22px 20px 26px}}
+@media (prefers-reduced-motion:reduce){.wd-img{transition:none}}
+/* The wedding registration sequence: the Wedding department's Silver Birch colours under the
+   site header, with the steps laid out as frames on a film strip. */
+.wf-head{padding:56px 0 0}
+.wf-back{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--k-muted);text-decoration:none}
+.wf-back:hover{color:var(--k-brass)}
+.wf-title{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px 56px;margin-top:26px}
+.wf-h1{font-size:72px;line-height:1;padding-bottom:.12em;color:var(--k-text)}
+/* Progress: four frames on black film. */
+.wf-film{margin-top:40px;background:#F3ECDD}
+.wf-band{height:10px;background:#F3ECDD}
+.wf-steps{list-style:none;margin:0 auto;padding:0;max-width:1280px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.wf-step{display:flex;flex-direction:column;background:#F5F0E3;color:var(--k-muted)}
+.wf-step + .wf-step{border-left:2px solid #EEE9DF}
+.wf-step a{display:flex;flex-direction:column;color:inherit;text-decoration:none}
+.wf-step-edge{display:flex;justify-content:space-between;gap:10px;padding:9px 16px;border-bottom:1px solid var(--k-line);font:600 10px/1 Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#6B6E71;white-space:nowrap;overflow:hidden}
+.wf-step-name{padding:14px 16px 16px;font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:24px;line-height:1.05}
+.wf-step.is-done{color:var(--k-text)}
+.wf-step.is-done .wf-step-edge{color:var(--k-brass)}
+.wf-step.is-now{background:var(--k-text);color:var(--k-on)}
+.wf-step.is-now .wf-step-edge{color:var(--k-on);border-bottom-color:rgba(10,10,11,.18)}
+/* The form and the side panel. */
+.wf-body{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:56px;align-items:start;padding-top:56px;padding-bottom:88px}
+.wf-form{display:flex;flex-direction:column;gap:44px;min-width:0}
+.wf-intro{display:flex;flex-direction:column;gap:10px}
+.wf-h2{font-size:40px;line-height:1.05}
+.wf-set{margin:0;padding:0;border:0;min-width:0}
+.wf-legend{float:left;width:100%;box-sizing:border-box;display:flex;align-items:baseline;gap:14px;padding:0 0 14px;margin:0 0 24px;border-bottom:1px solid var(--k-line);font:600 12px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--k-text)}
+.wf-legend span{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:20px;letter-spacing:0;text-transform:none;color:var(--k-brass)}
+.wf-grid{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:24px 28px}
+.wf-field{display:flex;flex-direction:column;gap:9px;min-width:0}
+.wf-label{font:600 11px/1.2 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--k-muted)}
+.wf-input{box-sizing:border-box;width:100%;height:52px;padding:0 14px;background:#F6F0E5;border:1px solid var(--k-line);border-radius:0;color:var(--k-text);font:400 17px Jost,sans-serif;color-scheme:light;transition:border-color .2s}
+.wf-input:hover{border-color:#DBD1BC}
+.wf-input:focus{outline:none;border-color:var(--k-brass);box-shadow:inset 0 -2px 0 var(--k-brass)}
+.wf-input::placeholder{color:#7A7D80}
+textarea.wf-input{height:auto;min-height:104px;padding:14px;resize:vertical;line-height:1.5}
+.wf-select{position:relative}
+.wf-select .wf-input{appearance:none;padding-right:40px}
+.wf-select svg{position:absolute;right:14px;top:19px;pointer-events:none}
+.wf-hint{font-size:14px;line-height:1.4;color:var(--k-muted)}
+.wf-hint.is-gold{color:var(--k-brass)}
+.wf-chips{display:flex;gap:8px}
+.wf-chip{flex:1 1 0;height:52px;background:transparent;color:var(--k-text);border:1px solid #DBD1BC;border-radius:0;font:600 12px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.wf-chip:hover{border-color:var(--k-text)}
+.wf-chip.is-on{background:var(--k-text);color:var(--k-on);border-color:var(--k-text)}
+.wf-count{align-self:flex-start;display:flex;align-items:center;border:1px solid #DBD1BC}
+.wf-count button{width:52px;height:52px;display:flex;align-items:center;justify-content:center;padding:0;background:transparent;border:0;cursor:pointer;color:var(--k-text)}
+.wf-count button:hover{background:#F7F2E7}
+.wf-count output{min-width:64px;height:52px;display:flex;align-items:center;justify-content:center;border-left:1px solid #DBD1BC;border-right:1px solid #DBD1BC;font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:28px;color:var(--k-text)}
+.wf-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;border-top:1px solid var(--k-line)}
+.wf-saved{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--k-muted)}
+.wf-saved i{width:7px;height:7px;border-radius:50%;background:var(--k-brass)}
+.wf-actions-r{display:flex;flex-wrap:wrap;gap:12px}
+.wf-next{gap:14px}
+/* Side panel. */
+.wf-side{position:sticky;top:24px;display:flex;flex-direction:column;border:1px solid var(--k-line);background:#F5F0E3}
+.wf-side-img{display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;filter:grayscale(.2)}
+.wf-side-in{display:flex;flex-direction:column;gap:16px;padding:22px 22px 24px}
+.wf-side-h{font-size:26px;line-height:1.05}
+.wf-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.wf-list li{display:flex;gap:12px;align-items:baseline;font-size:15px;line-height:1.45;color:#4E4336}
+.wf-list li span{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-size:16px;color:var(--k-brass)}
+.wf-side-foot{display:flex;flex-direction:column;gap:4px;padding:16px 22px 20px;border-top:1px solid var(--k-line);font-size:14px;color:var(--k-muted)}
+.wf-side-foot a{color:var(--k-text);font-weight:600;text-decoration:underline;text-decoration-color:var(--k-brass);text-underline-offset:5px}
+@media (max-width:1080px){.wf-body{grid-template-columns:1fr}.wf-side{position:static;max-width:560px}}
+@media (max-width:820px){.wf-h1{font-size:min(52px,12vw)}.wf-head{padding-top:36px}.wf-step-name{font-size:18px}.wf-step-edge{padding:8px 10px;letter-spacing:.2em}.wf-step-name{padding:10px 10px 12px}.wf-body{padding-top:40px}.wf-h2{font-size:32px}}
+@media (max-width:560px){.wf-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-step:nth-child(3){border-left:0}.wf-step:nth-child(n+3){border-top:2px solid #EEE9DF}.wf-actions-r,.wf-actions-r a,.wf-actions-r button{width:100%}}
+/* Camera details carried over from the Kodak kit, in Silver Birch colours: a frame counter, a
+   mode selector with a tick scale, a date-back stamp, sprocket holes and a shutter grip. */
+.wf-band{background:#F3ECDD repeating-linear-gradient(90deg,transparent 0 10px,#F9F5ED 10px 17px,transparent 17px 24px) 0 50% / 100% 4px no-repeat}
+.wf-film-row{display:flex;align-items:stretch;max-width:1280px;margin:0 auto}
+.wf-film-row .wf-steps{flex:1 1 auto;min-width:0;margin:0}
+.wf-counter{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 18px;background:#F4EDDF;border-right:2px solid #EEE9DF}
+.wf-counter b{font:600 9px/1 Jost,sans-serif;letter-spacing:.3em;color:#6B6E71}
+.wf-lcd{display:flex;align-items:center;justify-content:center;min-width:52px;height:36px;padding:0 6px;box-sizing:border-box;background:#F3ECDD;border:1px solid var(--k-line);box-shadow:inset 0 1px 4px rgba(60,45,25,0.315);font:22px/1 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.06em;color:var(--k-brass);text-shadow:0 0 6px rgba(201,162,75,.45)}
+.wf-sel{display:flex;position:relative;padding-bottom:16px;min-width:0;
+  background:linear-gradient(var(--k-line),var(--k-line)) 0 calc(100% - 9px) / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg,rgba(30,26,21,0.132) 0 1px,transparent 1px 7px) 0 calc(100% - 3px) / 100% 6px no-repeat}
+.wf-sel-opt{position:relative;flex:1 1 0;min-width:0;min-height:46px;padding:0 6px;background:transparent;border:0;color:var(--k-muted);cursor:pointer;font:600 11px/1.2 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;transition:color .15s}
+.wf-sel-opt:hover{color:var(--k-text)}
+.wf-sel-opt::after{content:"";position:absolute;left:18%;right:18%;bottom:-10px;height:2px;background:transparent;transition:background .2s}
+.wf-sel-opt::before{content:"";position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);border:5px solid transparent;transition:border-color .2s}
+.wf-sel-opt.is-on{color:var(--k-text)}
+.wf-sel-opt.is-on::after{background:var(--k-brass)}
+.wf-sel-opt.is-on::before{border-bottom-color:var(--k-brass)}
+.wf-date{font:16px/1 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.1em;color:var(--k-brass);text-shadow:0 0 6px rgba(201,162,75,.35);white-space:nowrap}
+.wf-hintrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.wf-count output{font:26px/1 'Share Tech Mono',ui-monospace,monospace;color:var(--k-brass);background:#F3ECDD;text-shadow:0 0 6px rgba(201,162,75,.45)}
+.wf-wide{grid-column:1 / -1}
+.wf-site{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px 24px;align-items:end}
+.wf-url{position:relative}
+.wf-site + .wf-hint{margin-top:8px}
+.wf-url .wf-input{padding-left:46px}
+.wf-url svg{position:absolute;left:16px;top:18px;pointer-events:none}
+.wf-edge{position:relative;height:18px;border-top:1px solid var(--k-line);margin-bottom:-16px}
+.wf-edge::before{content:"";position:absolute;left:0;right:0;top:4px;height:3px;background:repeating-linear-gradient(90deg,transparent 0 9px,rgba(30,26,21,0.072) 9px 15px,transparent 15px 22px)}
+.wf-edge span{position:absolute;right:0;top:8px;font:9px/1 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.2em;color:#5E6063}
+/* A small switch, like a camera's on/off. */
+.wf-toggle{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--k-muted);cursor:pointer;white-space:nowrap}
+.wf-toggle input{appearance:none;-webkit-appearance:none;flex:0 0 auto;position:relative;width:38px;height:20px;margin:0;border:1px solid #DBD1BC;background:#F3ECDD;cursor:pointer;transition:border-color .2s}
+.wf-toggle input::after{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;background:#6B6E71;transition:transform .2s,background .2s}
+.wf-toggle input:checked{border-color:var(--k-brass)}
+.wf-toggle input:checked::after{transform:translateX(18px);background:var(--k-brass)}
+.wf-toggle input:checked + span{color:var(--k-text)}
+.wf-toggle input:focus-visible{outline:2px solid var(--k-brass);outline-offset:3px}
+.wf-shutter{position:relative;padding-left:34px}
+.wf-shutter::before{content:"";position:absolute;left:14px;top:15px;bottom:15px;width:4px;background:repeating-linear-gradient(0deg,rgba(243,236,221,0.5) 0 1px,transparent 1px 3px)}
+@media (max-width:820px){.wf-site{grid-template-columns:1fr}.wf-counter{padding:0 10px}.wf-lcd{min-width:40px;height:30px;font-size:18px}}
+@media (max-width:560px){.wf-counter{display:none}}
+/* Step 4: book a visit. The visit cards match the look page. */
+.wl-types{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.wl-type{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 22px 20px;text-align:left;background:#F5F0E3;border:1px solid #DBD1BC;color:var(--k-text);cursor:pointer;font-family:Jost,sans-serif;transition:border-color .2s,background .2s}
+.wl-type:hover{border-color:var(--k-text)}
+.wl-type.is-on{background:#F6F1E6;border-color:var(--k-brass);box-shadow:inset 0 2px 0 var(--k-brass)}
+.wl-type-top{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px}
+.wl-type-name{font-size:32px;line-height:1}
+.wl-radio{flex:0 0 20px;width:20px;height:20px;box-sizing:border-box;border-radius:50%;border:1.5px solid #8F9396}
+.wl-type.is-on .wl-radio{border-color:var(--k-brass);background:var(--k-brass);box-shadow:inset 0 0 0 3px #F6F1E6}
+.wl-type-note{font-size:15px;line-height:1.5;color:var(--k-muted)}
+.wb-types{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+.wb-types .wl-type-name{font-size:24px;line-height:1.1}
+.wb-when{clear:both;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+.wb-cal{padding:18px;background:#F5F0E3;border:1px solid var(--k-line)}
+.wb-cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.wb-cal-title{display:flex;align-items:center;gap:12px;font-size:24px}
+.wb-cal-lcd{min-width:40px;height:30px;font-size:17px}
+.wb-nav{width:40px;height:40px;display:flex;align-items:center;justify-content:center;padding:0;background:transparent;border:1px solid #DBD1BC;color:var(--k-text);cursor:pointer}
+.wb-nav:hover:not([disabled]){border-color:var(--k-text)}
+.wb-nav[disabled]{opacity:.3;cursor:default}
+.wb-wd,.wb-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wb-wd{margin-bottom:8px;font:9px/1 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;text-align:center;color:#6B6E71}
+.wb-day{position:relative;height:44px;min-width:0;padding:0;background:#F5EFE2;border:1px solid var(--k-line);color:var(--k-text);font:15px Jost,sans-serif;cursor:pointer;transition:border-color .15s}
+.wb-day:hover:not([disabled]){border-color:var(--k-brass)}
+.wb-day.is-blank{visibility:hidden}
+.wb-day.is-past{background:transparent;border-color:transparent;color:#3E3F42;cursor:default}
+.wb-day.is-closed{background:transparent;border-color:transparent;color:#55575A;text-decoration:line-through;cursor:default}
+.wb-day.is-today::after{content:"";position:absolute;left:50%;bottom:6px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--k-brass)}
+.wb-day.is-on{background:var(--k-text);border-color:var(--k-text);color:var(--k-on);font-weight:600}
+.wb-key{display:flex;gap:18px;margin:14px 0 0;font-size:13px;color:var(--k-muted)}
+.wb-key span{display:flex;align-items:center;gap:6px}
+.wb-key-today{width:4px;height:4px;border-radius:50%;background:var(--k-brass)}
+.wb-key s{color:#55575A}
+.wb-times{display:flex;flex-direction:column;gap:12px;min-width:0}
+.wb-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.wb-slot{height:48px;background:transparent;border:1px solid #DBD1BC;color:var(--k-text);font:600 12px/1 Jost,sans-serif;letter-spacing:.12em;cursor:pointer;transition:border-color .15s}
+.wb-slot:hover:not([disabled]){border-color:var(--k-brass)}
+.wb-slot.is-taken{border-color:var(--k-line);color:#55575A;text-decoration:line-through;cursor:default}
+.wb-slot.is-on{background:var(--k-text);border-color:var(--k-text);color:var(--k-on)}
+/* No day picked yet: an undeveloped frame. */
+.wb-neg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:220px;padding:20px;border:1px dashed #DFD6C3;background:repeating-linear-gradient(135deg,#F5F0E3 0 10px,#F5EFE2 10px 20px);text-align:center;font-size:14px;color:var(--k-muted)}
+.wb-neg-mark{font:13px/1 'Share Tech Mono',ui-monospace,monospace;letter-spacing:.3em;color:#6B5A33}
+.wl-sum{margin:0;padding:0}
+.wl-sum div{display:flex;flex-direction:column;gap:6px;padding:14px 0}
+.wl-sum div + div{border-top:1px solid var(--k-line)}
+.wl-sum dd{margin:0;font-size:15px;line-height:1.5;color:var(--k-text)}
+.wb-side .wl-sum{margin-top:4px}
+.wl-sum dd.wb-visit{font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-weight:400;font-size:24px;line-height:1.1}
+.wb-sum .wf-date{display:block;margin:2px 0}
+.wb-side > dc-import{display:block;border-top:1px solid var(--k-line)}
+.wb-whos{display:flex;flex-wrap:wrap;gap:8px}
+.wb-who{display:inline-flex;align-items:center;height:38px;padding:0 13px;background:transparent;border:1px solid #DBD1BC;color:var(--k-muted);font:500 14px Jost,sans-serif;cursor:pointer;transition:border-color .15s,color .15s}
+.wb-who:hover{border-color:var(--k-text)}
+.wb-who.is-on{border-color:var(--k-brass);color:var(--k-text)}
+.wb-who.is-on::before{content:"";width:6px;height:6px;margin-right:8px;border-radius:50%;background:var(--k-brass)}
+.wb-who.is-you{background:var(--k-text);border-color:var(--k-text);color:var(--k-on);font-weight:600;cursor:default}
+.wb-confirm{width:100%;margin-top:4px;gap:12px}
+.wb-confirm[disabled]{background:#F9F5ED;color:#6B6E71;cursor:not-allowed}
+.wb-confirm[disabled]::before{opacity:.3}
+@media (max-width:1180px){.wb-when{grid-template-columns:1fr}}
+@media (max-width:1080px){.wb-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.wb-side > dc-import{grid-column:1 / -1;order:3}.wb-side .wf-side-foot{grid-column:1 / -1}}
+@media (max-width:620px){.wb-side{display:flex}.wb-day{height:40px;font-size:14px}.wb-cal{padding:12px}}
+</style>
+</helmet>
+<div style="min-height:100vh; background:var(--cream); color:var(--ink); font-family:Jost, 'Century Gothic', sans-serif;">
+<div style="border-bottom:1px solid var(--line);">
+<div class="hm-wrap hm-edge" style="padding-top:9px; padding-bottom:9px; justify-content:center; color:var(--gold);"><span>SINCE 1985</span></div>
+</div>
+
+<header style="border-bottom:1px solid var(--line);">
+<div class="hm-wrap" style="padding-top:18px; padding-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 28px;">
+<a href="Home.dc.html" aria-label="Incognito Menswear and Tux Shop, home" style="display:flex; align-items:stretch; text-decoration:none;">
+<span style="display:flex; align-items:center; padding:6px 0;"><svg role="img" aria-label="Incognito Menswear and Tux Shop" viewBox="-4 0 539 141.51" style="display:block; height:52px; width:auto; overflow:visible; --lg-bg:#F4F1EA;"><text transform="translate(0 69.19) scale(1.14 1)" style="fill:#0A0A0B; font-family:cesso, Plaster, Jost, sans-serif; font-size:79.08px; letter-spacing:-.04em; white-space:pre;" xml:space="preserve">INCOGN   TO</text><polygon fill="#7A1318" points="357.86 10.51 383.03 10.51 370.44 22.7 357.86 10.51"></polygon><polygon fill="#7A1318" points="368.54 134.86 357.86 96.53 370.57 22.7 380.23 99.97 368.54 134.86"></polygon><polygon style="fill:#0A0A0B;" points="335.31 9.94 321.65 31.46 321.83 9.94 335.31 9.94"></polygon><polygon style="fill:var(--lg-bg);" points="412.79 7.11 391.56 33.58 392.7 6.76 412.79 7.11"></polygon><polygon style="fill:#0A0A0B;" points="399.94 9.94 410.51 30.21 423.55 9.94 399.94 9.94"></polygon><text transform="translate(237.19 102.61)" style="fill:#0A0A0B; font-family:cesso, Plaster, Jost, sans-serif; font-size:24px;"><tspan x="0" y="0">Mens</tspan><tspan x="63.29" y="0" style="letter-spacing:-.05em;">w</tspan><tspan x="80.28" y="0">ear</tspan><tspan x="152.16" y="0" style="letter-spacing:-.05em;">T</tspan><tspan x="165.07" y="0">ux Shop</tspan></text><text transform="translate(362.4 101.36)" fill="#FFFFFF" font-family="cesso, Plaster, Jost, sans-serif" font-size="18">&amp;</text></svg></span>
+</a>
+<nav aria-label="Main" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 26px;">
+<span class="hm-nav-links" style="display:flex; gap:26px;">
+<a href="Home.dc.html#visit" class="hm-link" style="font-size:15px;">The store</a>
+<a href="Home.dc.html#shop" class="hm-link" style="font-size:15px;">Shop online</a>
+<a href="Main.dc.html" class="hm-link" style="font-size:15px;">Wedding parties</a>
+</span>
+<a href="Book.dc.html" class="hb is-small">Book a visit</a>
+</nav>
+</div>
+</header>
+
+<main>
+
+<section class="wf-head" aria-labelledby="wf-h">
+<div class="hm-wrap">
+<a href="WedLook.dc.html" class="wf-back"><span aria-hidden="true">←</span> The look</a>
+<div class="wf-title">
+<div style="display:flex; flex-direction:column; align-items:flex-start; gap:14px;">
+<span class="ap-kicker"><span class="ap-kicker-n">03</span> Wedding · Register the party</span>
+<h1 id="wf-h" class="hm-title wf-h1">Book a visit</h1>
+</div>
+<p class="ap-intro">Bring the groom and anyone else who wants a say. We’ll walk through styles, colours and timing for your date.</p>
+</div>
+</div>
+<nav class="wf-film" aria-label="Registration progress">
+<div class="wf-band" aria-hidden="true"></div>
+<div class="wf-film-row">
+<span class="wf-counter" aria-hidden="true"><b>FRAME</b><span class="wf-lcd">04</span></span>
+<ol class="wf-steps">
+<li class="wf-step is-done"><a href="WedRegister.dc.html"><span class="wf-step-edge"><span>Step ▶ 01</span><span>Done</span></span><span class="wf-step-name">The wedding</span></a></li>
+<li class="wf-step is-done"><a href="WedParty.dc.html"><span class="wf-step-edge"><span>Step ▶ 02</span><span>Done</span></span><span class="wf-step-name">The party</span></a></li>
+<li class="wf-step is-done"><a href="WedLook.dc.html"><span class="wf-step-edge"><span>Step ▶ 03</span><span>Done</span></span><span class="wf-step-name">The look</span></a></li>
+<li class="wf-step is-now" aria-current="step"><span class="wf-step-edge"><span>Step ▶ 04</span><span>Now</span></span><span class="wf-step-name">Book a visit</span></li>
+</ol>
+</div>
+<div class="wf-band" aria-hidden="true"></div>
+</nav>
+</section>
+
+<div class="hm-wrap wf-body">
+
+<section class="wf-form" aria-labelledby="wf-step-h">
+<div class="wf-intro">
+<h2 id="wf-step-h" class="hm-title wf-h2">Book your first visit</h2>
+<p class="ap-intro" style="max-width:560px;">About an hour in the shop on Penfield Road. Closed Tuesdays.</p>
+</div>
+
+<fieldset class="wf-set">
+<legend class="wf-legend"><span>i</span>Type of visit</legend>
+<div class="wl-types wb-types">
+<sc-for list="{{visits}}" as="v" hint-placeholder-count="3">
+<button type="button" class="{{v.cls}}" aria-pressed="{{v.on}}" onClick="{{v.pick}}">
+<span class="wl-type-top"><span class="hm-title wl-type-name">{{v.name}}</span><span class="wl-radio" aria-hidden="true"></span></span>
+<span class="wl-type-note">{{v.note}}</span>
+</button>
+</sc-for>
+</div>
+</fieldset>
+
+<fieldset class="wf-set">
+<legend class="wf-legend"><span>ii</span>Day and time</legend>
+<div class="wb-when">
+<div class="wb-cal">
+<div class="wb-cal-head">
+<button type="button" class="wb-nav" aria-label="Previous month" disabled="{{cal.prevOff}}" onClick="{{cal.prev}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<span class="wb-cal-title"><span class="wf-lcd wb-cal-lcd" aria-hidden="true">{{calMonth}}</span><span class="hm-title" aria-live="polite">{{cal.title}}</span></span>
+<button type="button" class="wb-nav" aria-label="Next month" disabled="{{cal.nextOff}}" onClick="{{cal.next}}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 6l6 6-6 6"></path></svg></button>
+</div>
+<div class="wb-wd" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+<div class="wb-days">
+<sc-for list="{{cal.cells}}" as="d" hint-placeholder-count="35"><button type="button" class="{{d.cls}}" aria-label="{{d.aria}}" aria-pressed="{{d.sel}}" disabled="{{d.off}}" onClick="{{d.pick}}">{{d.n}}</button></sc-for>
+</div>
+<p class="wb-key"><span><i class="wb-key-today" aria-hidden="true"></i>Today</span><span><s>12</s> Closed</span></p>
+</div>
+
+<div class="wb-times">
+<span class="wf-label">{{slotTitle}}</span>
+<sc-if value="{{hasDay}}" hint-placeholder-val="{{true}}">
+<div class="wb-slots" role="group" aria-label="Open times">
+<sc-for list="{{slots}}" as="t" hint-placeholder-count="7"><button type="button" class="{{t.cls}}" aria-label="{{t.aria}}" aria-pressed="{{t.on}}" disabled="{{t.taken}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</div>
+<span class="wf-hint">{{hoursNote}}</span>
+</sc-if>
+<sc-if value="{{noDay}}" hint-placeholder-val="{{false}}">
+<div class="wb-neg"><span class="wb-neg-mark" aria-hidden="true">UNDEVELOPED</span><span>Pick a day to see open times.</span></div>
+</sc-if>
+</div>
+</div>
+</fieldset>
+
+<div class="wf-edge" aria-hidden="true"><span>INCOGNITO 400 ▶ 04A</span></div>
+<div class="wf-actions">
+<a href="WedLook.dc.html" class="hb-line ap-line"><span aria-hidden="true">←</span>&nbsp; Back</a>
+<span class="wf-hint" style="font-size:15px;">Can’t find a time? Call <a href="tel:+15855867846" class="wl-later">(585) 586-7846</a></span>
+</div>
+</section>
+
+<aside class="wf-side wb-side" aria-label="Visit summary">
+<div class="wf-side-in">
+<span class="ap-kicker">Your visit</span>
+<dl class="wl-sum wb-sum">
+<div><dt class="wf-label">Visit</dt><dd class="hm-title wb-visit">{{visitName}}</dd></div>
+<div><dt class="wf-label">When</dt><sc-if value="{{whenStamp}}" hint-placeholder-val="{{true}}"><span class="wf-date" aria-hidden="true">{{whenStamp}}</span></sc-if><dd aria-live="polite" style="color:{{whenColor}};">{{whenText}}</dd></div>
+<div><dt class="wf-label">Where</dt><dd>Incognito Menswear &amp; Tux Shop<br>1823 Penfield Rd, Penfield, NY 14526</dd></div>
+</dl>
+</div>
+<dc-import name="PlaceMap" theme="birch" kind="Our shop" caption="link" height="200px" hint-size="100%,270px"></dc-import>
+<div class="wf-side-in">
+<span id="g-who" class="wf-label">Who’s coming</span>
+<div class="wb-whos" role="group" aria-labelledby="g-who">
+<span class="wb-who is-you">Daniel (you)</span>
+<sc-for list="{{guests}}" as="g" hint-placeholder-count="4"><button type="button" class="{{g.cls}}" aria-pressed="{{g.on}}" onClick="{{g.pick}}">{{g.name}}</button></sc-for>
+</div>
+<sc-if value="{{ready}}" hint-placeholder-val="{{true}}"><a href="BirchStatus.dc.html" class="hb wf-shutter wb-confirm">Confirm &amp; finish <span aria-hidden="true">→</span></a></sc-if>
+<sc-if value="{{notReady}}" hint-placeholder-val="{{false}}"><button type="button" class="hb wf-shutter wb-confirm" disabled>Pick a time to finish</button></sc-if>
+<p class="wf-hint" style="margin:0;">We’ll text a confirmation to (585) 555-0142. You can move the visit anytime from your party page.</p>
+</div>
+</aside>
+
+</div>
+</main>
+
+<footer class="ap-foot">
+<div class="hm-wrap" style="padding-top:28px; padding-bottom:28px; display:flex; flex-wrap:wrap; gap:12px 40px; justify-content:space-between; font-size:13px; line-height:1.6;">
+<span>Incognito Menswear &amp; Tux Shop · 1823 Penfield Rd, Penfield, NY 14526</span>
+<span>Mon, Wed, Thu 12–7 · Fri &amp; Sat 10–5 · Sun 12–5 · Tue closed</span>
+<a href="tel:+15855867846" class="ap-foot-link" style="font-weight:600;">(585) 586-7846</a>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { visit: 'consult', y: 2026, m: 10, day: 18, time: 17, who: { claire: true, james: false, victor: false, richard: false } };
+  }
+  fmt(t) {
+    const h = t > 12 ? t - 12 : t;
+    return h + ':00 ' + (t >= 12 ? 'PM' : 'AM');
+  }
+  shift(delta) {
+    let m = this.state.m + delta;
+    let y = this.state.y;
+    if (m < 0) { m = 11; y -= 1; }
+    if (m > 11) { m = 0; y += 1; }
+    this.setState({ y: y, m: m, day: null, time: null });
+  }
+  renderVals() {
+    const s = this.state;
+    const TODAY = new Date(2026, 10, 13);
+    const HOURS = [[12, 17], [12, 19], null, [12, 19], [12, 19], [10, 17], [10, 17]];
+    const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const WDS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const CLOSED = { '2026-10-26': true, '2026-11-25': true, '2027-0-1': true };
+
+    const VISITS = [
+      { id: 'consult', name: 'Wedding consultation', note: 'Styles, colors and timing for your date. Start here.' },
+      { id: 'measure', name: 'Group measuring', note: 'Bring the party in to be measured together.' },
+      { id: 'private', name: 'Private shopping', note: 'One-on-one time to browse and try things on.' }
+    ];
+    const visits = VISITS.map((v) => {
+      const on = s.visit === v.id;
+      return { name: v.name, note: v.note, on: on, cls: on ? 'wl-type is-on' : 'wl-type', bg: on ? '#F7F2E7' : '#F5F0E3', bd: on ? '#C9A24B' : '#DBD1BC', rim: on ? '#C9A24B' : '#8F9396', dot: on ? '#C9A24B' : 'transparent', pick: () => this.setState({ visit: v.id }) };
+    });
+    const visitName = (VISITS.find((v) => v.id === s.visit) || VISITS[0]).name;
+
+    const lead = new Date(s.y, s.m, 1).getDay();
+    const dim = new Date(s.y, s.m + 1, 0).getDate();
+    const cells = [];
+    for (let i = 0; i < lead; i++) {
+      cells.push({ n: '', off: true, sel: false, cls: 'wb-day is-blank', vis: 'hidden', aria: 'Empty', bg: 'transparent', fg: 'transparent', bd: 'transparent', dot: 'transparent', weight: 400, deco: 'none', cursor: 'default', pick: () => {} });
+    }
+    for (let d = 1; d <= dim; d++) {
+      const date = new Date(s.y, s.m, d);
+      const dow = date.getDay();
+      const past = date < TODAY;
+      const closed = !HOURS[dow] || !!CLOSED[s.y + '-' + s.m + '-' + d];
+      const off = past || closed;
+      const sel = s.day === d;
+      const isToday = date.getTime() === TODAY.getTime();
+      cells.push({
+        n: d,
+        off: off,
+        sel: sel,
+        cls: 'wb-day' + (sel ? ' is-on' : '') + (past ? ' is-past' : closed ? ' is-closed' : '') + (isToday ? ' is-today' : ''),
+        vis: 'visible',
+        aria: WD[dow] + ', ' + MONTHS[s.m] + ' ' + d + (past ? ', unavailable' : closed ? ', closed' : ''),
+        bg: sel ? '#C9A24B' : off ? 'transparent' : '#F5F0E3',
+        fg: sel ? '#0A0A0B' : off ? '#4A4B4E' : '#1E1A15',
+        bd: sel ? '#C9A24B' : off ? 'transparent' : '#E2DAC9',
+        dot: isToday ? (sel ? '#0A0A0B' : '#C9A24B') : 'transparent',
+        weight: sel ? 600 : 400,
+        deco: closed && !past ? 'line-through' : 'none',
+        cursor: off ? 'default' : 'pointer',
+        pick: () => this.setState({ day: d, time: null })
+      });
+    }
+    const prevOff = s.y === 2026 && s.m === 10;
+    const nextOff = s.y === 2027 && s.m === 0;
+
+    const hasDay = !!s.day;
+    let slots = [];
+    let slotTitle = 'Open times';
+    let hoursNote = '';
+    if (hasDay) {
+      const dow = new Date(s.y, s.m, s.day).getDay();
+      const h = HOURS[dow];
+      slotTitle = 'Open times · ' + WDS[dow] + ', ' + MONTHS[s.m].slice(0, 3) + ' ' + s.day;
+      for (let t = h[0]; t < h[1]; t++) {
+        const taken = (s.day * 7 + t * 3) % 5 === 0;
+        const on = s.time === t;
+        slots.push({
+          label: this.fmt(t),
+          aria: this.fmt(t) + (taken ? ', booked' : ''),
+          taken: taken,
+          on: on,
+          cls: 'wb-slot' + (on ? ' is-on' : '') + (taken ? ' is-taken' : ''),
+          bg: on ? '#C9A24B' : 'transparent',
+          fg: on ? '#0A0A0B' : taken ? '#6B6E71' : '#1E1A15',
+          bd: on ? '#C9A24B' : taken ? '#E2DAC9' : '#6B6E71',
+          deco: taken ? 'line-through' : 'none',
+          cursor: taken ? 'default' : 'pointer',
+          pick: () => this.setState({ time: t })
+        });
+      }
+      hoursNote = WD[dow] + ' hours ' + this.fmt(h[0]) + ' to ' + this.fmt(h[1]) + '. Struck-through times are booked.';
+    }
+
+    const ready = hasDay && s.time !== null && s.time !== undefined;
+    let whenText = 'Pick a day and a time';
+    let whenStamp = '';
+    if (hasDay) {
+      whenStamp = '’' + String(s.y).slice(-2) + ' ' + (s.m + 1) + ' ' + s.day + (ready ? ' · ' + this.fmt(s.time) : '');
+      const dow = new Date(s.y, s.m, s.day).getDay();
+      whenText = WD[dow] + ', ' + MONTHS[s.m] + ' ' + s.day + (ready ? ' at ' + this.fmt(s.time) : ' · pick a time');
+    }
+
+    const GUESTS = [
+      { id: 'claire', name: 'Claire' },
+      { id: 'james', name: 'James · best man' },
+      { id: 'victor', name: 'Victor' },
+      { id: 'richard', name: 'Richard' }
+    ];
+    const guests = GUESTS.map((g) => {
+      const on = !!s.who[g.id];
+      return {
+        name: g.name, on: on,
+        cls: on ? 'wb-who is-on' : 'wb-who',
+        bg: on ? '#F7F2E7' : 'transparent',
+        fg: on ? '#1E1A15' : '#6B5D4B',
+        bd: on ? '#C9A24B' : '#DBD1BC',
+        pick: () => this.setState({ who: Object.assign({}, s.who, { [g.id]: !on }) })
+      };
+    });
+
+    return {
+      visits: visits,
+      visitName: visitName,
+      cal: {
+        title: MONTHS[s.m] + ' ' + s.y,
+        cells: cells,
+        prevOff: prevOff,
+        nextOff: nextOff,
+        prevOpacity: prevOff ? 0.35 : 1,
+        nextOpacity: nextOff ? 0.35 : 1,
+        prev: () => this.shift(-1),
+        next: () => this.shift(1)
+      },
+      hasDay: hasDay,
+      noDay: !hasDay,
+      slots: slots,
+      slotTitle: slotTitle,
+      hoursNote: hoursNote,
+      ready: ready,
+      notReady: !ready,
+      whenText: whenText,
+      whenStamp: whenStamp,
+      whenColor: ready ? '#1E1A15' : '#9D7B2F',
+      calMonth: String(s.m + 1).padStart(2, '0'),
+      guests: guests
+    };
+  }
+}
+</script>
+</body>
+</html>

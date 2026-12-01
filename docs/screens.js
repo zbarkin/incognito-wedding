@@ -13,6 +13,7 @@ window.SCREEN_GROUPS = [
     ['wed-register', 'WedRegister', 'Wedding · 1 Register the wedding', 'The registration sequence in the final styling, step 1'],
     ['wed-party', 'WedParty', 'Wedding · 2 The party', 'The registration sequence in the final styling, step 2'],
     ['wed-look', 'WedLook', 'Wedding · 3 The look', 'The registration sequence in the final styling, step 3'],
+    ['wed-book', 'WedBook', 'Wedding · 4 Book a visit', 'The registration sequence in the final styling, step 4'],
     ['home-split', 'HomeSplit', 'Home page · side by side (earlier)', 'The earlier layout: store and online shop as two halves']
   ]],
   ['For the client', [
