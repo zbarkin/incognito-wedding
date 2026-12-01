@@ -6,6 +6,10 @@ window.SCREEN_GROUPS = [
     ['home', 'Home', 'Home page', 'The welcome and the four online departments, then a visit band with the storefront, then the store'],
     ['aperitif', 'ShopAperitif', 'Aperitif · lookbook and shop', 'The first department: four looks for day one, the suits to buy, and the Finger Lakes guide (placeholders)'],
     ['rehearsal', 'ShopRehearsal', 'Rehearsal · lookbook and shop', 'The second department: four looks for the night before, the suits to buy, and the dress codes decoded'],
+    ['wedding', 'ShopWedding', 'Wedding · three ways in', 'The third department: getting married, in the wedding, or attending'],
+    ['wedding-couple', 'WeddingCouple', 'Wedding · I’m getting married', 'Looks for the groom, how registering works, and suits to buy'],
+    ['wedding-party', 'WeddingParty', 'Wedding · I’m in the wedding', 'Join the party, the four steps, looks and roles'],
+    ['wedding-guest', 'WeddingGuest', 'Wedding · I’m attending', 'Dress codes, guest looks and suits to buy'],
     ['home-split', 'HomeSplit', 'Home page · side by side (earlier)', 'The earlier layout: store and online shop as two halves']
   ]],
   ['For the client', [
