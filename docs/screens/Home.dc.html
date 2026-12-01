@@ -45,6 +45,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 .hm-store-half{min-height:760px}
 .hm-store-p{max-width:300px}
 .hm-storefront{position:absolute;right:1.5%;bottom:0;width:min(48%,350px);aspect-ratio:454/590;pointer-events:none;transition:transform .8s;transform-origin:right bottom}
+.hm-storefront{container-type:inline-size}
+/* Card signs hung in the windows on two strings: open or closed on the left, the season on the right. */
+.hm-sign{position:absolute;top:9%;z-index:2;padding:.5cqw 1.3cqw;background:#FBF8F1;border:1px solid #1F1A14;box-shadow:0 1px 2px rgba(0,0,0,.25);font:600 3cqw/1.2 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.hm-sign::before,.hm-sign::after{content:"";position:absolute;bottom:100%;width:1px;height:60px;background:#8A6F33}
+.hm-sign::before{left:18%}.hm-sign::after{right:18%}
+.hm-sign-l{left:7%}.hm-sign-r{right:7%;color:#8A6F33}
 .hm-storefront > img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hm-store-half:hover .hm-storefront{transform:scale(1.02)}
 /* The two shop windows: lit from inside, each showing one look at a time, changing every 6 seconds. */
@@ -102,8 +108,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <section aria-label="Two ways to shop" class="hm-split">
 <a class="hm-half hm-store-half" href="#store">
 <span class="hm-storefront" role="img" aria-label="The Incognito shopfront on Penfield Road, a two-storey clapboard building with the Incognito sign over the door and a suit on display in each window">
-<span class="hm-win hm-win-l" aria-hidden="true"><sc-for list="{{winL}}" as="w" hint-placeholder-count="4"><span class="hm-look" style="animation-delay:{{w.delay}};"><svg viewBox="{{w.fig.vb}}" preserveAspectRatio="xMidYMax meet"><image href="{{w.fig.render}}" x="{{w.fig.rx}}" y="{{w.fig.ry}}" width="{{w.fig.rw}}" height="{{w.fig.rh}}"></image><image href="{{w.fig.cut}}" x="0" y="0" width="{{w.fig.w}}" height="{{w.fig.h}}" mask="url(#hm-fade)"></image></svg></span></sc-for></span>
-<span class="hm-win hm-win-r" aria-hidden="true"><sc-for list="{{winR}}" as="w" hint-placeholder-count="4"><span class="hm-look" style="animation-delay:{{w.delay}};"><svg viewBox="{{w.fig.vb}}" preserveAspectRatio="xMidYMax meet"><image href="{{w.fig.render}}" x="{{w.fig.rx}}" y="{{w.fig.ry}}" width="{{w.fig.rw}}" height="{{w.fig.rh}}"></image><image href="{{w.fig.cut}}" x="0" y="0" width="{{w.fig.w}}" height="{{w.fig.h}}" mask="url(#hm-fade)"></image></svg></span></sc-for></span>
+<span class="hm-win hm-win-l" aria-hidden="true"><span class="hm-sign hm-sign-l" style="color:{{sign.color}};">{{sign.open}}</span><sc-for list="{{winL}}" as="w" hint-placeholder-count="4"><span class="hm-look" style="animation-delay:{{w.delay}};"><svg viewBox="{{w.fig.vb}}" preserveAspectRatio="xMidYMax meet"><image href="{{w.fig.render}}" x="{{w.fig.rx}}" y="{{w.fig.ry}}" width="{{w.fig.rw}}" height="{{w.fig.rh}}"></image><image href="{{w.fig.cut}}" x="0" y="0" width="{{w.fig.w}}" height="{{w.fig.h}}" mask="url(#hm-fade)"></image></svg></span></sc-for></span>
+<span class="hm-win hm-win-r" aria-hidden="true"><span class="hm-sign hm-sign-r">{{sign.season}}</span><sc-for list="{{winR}}" as="w" hint-placeholder-count="4"><span class="hm-look" style="animation-delay:{{w.delay}};"><svg viewBox="{{w.fig.vb}}" preserveAspectRatio="xMidYMax meet"><image href="{{w.fig.render}}" x="{{w.fig.rx}}" y="{{w.fig.ry}}" width="{{w.fig.rw}}" height="{{w.fig.rh}}"></image><image href="{{w.fig.cut}}" x="0" y="0" width="{{w.fig.w}}" height="{{w.fig.h}}" mask="url(#hm-fade)"></image></svg></span></sc-for></span>
 <img src="../art/storefront.webp" width="454" height="590" alt="">
 </span>
 <span style="position:relative; display:flex; justify-content:space-between; gap:12px; font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);"><span>In person</span><span style="color:var(--gold);">1823 Penfield Rd</span></span>
@@ -302,7 +308,8 @@ class Component extends DCLogic {
     // ahead of the left. Swap these lists to dress the windows for the season.
     const looks = ['solid-burgundy-suit-0', 'hunter-green-suit-0', 'arlan-tux-dinner-jacket-0', 'natural-linen-suit-0'];
     const win = (start) => looks.map((k, i) => ({ fig: fig(looks[(start + i) % 4]), delay: (i * 6) + 's' }));
-    return { open: open, hours: hours, depts: depts, services: services, hero: fig('arlan-tux-dinner-jacket-0'), winL: win(0), winR: win(2) };
+    return { open: open, hours: hours, depts: depts, services: services, hero: fig('arlan-tux-dinner-jacket-0'), winL: win(0), winR: win(2),
+      sign: { open: isOpen ? 'Open' : 'Closed', color: isOpen ? '#2F6B45' : '#A33A2F', season: ['Winter', 'Winter', 'Spring', 'Spring', 'Spring', 'Summer', 'Summer', 'Summer', 'Fall', 'Fall', 'Fall', 'Winter'][ny.getMonth()] } };
   }
 }
 </script>
