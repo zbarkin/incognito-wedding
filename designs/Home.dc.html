@@ -78,7 +78,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 /* Stacked layout: the online welcome and its four departments first, then a full-width visit band
    with the storefront filling its own column, standing on the band's bottom edge. */
 .hs-welcome{padding:64px 0 80px}
-.hs-welcome .hm-depts .hm-frame > span:nth-child(2){aspect-ratio:1 / 1 !important}
+/* The department strip runs the full width of the window, edge to edge, like a length of film. */
+.hs-film{margin-top:40px;background:#1C1C1E}
+.hs-film .hm-sprockets{height:18px;background-size:28px 18px;background-image:radial-gradient(ellipse 7px 5px at 50% 50%,var(--cream) 0 98%,transparent 100%)}
+.hs-film .hm-frame + .hm-frame{border-left:2px solid #1C1C1E}
+.hs-welcome .hm-depts .hm-frame > span:nth-child(2){aspect-ratio:auto !important;height:clamp(300px,27vw,520px)}
+.hs-welcome .hm-depts .hm-frame > span:last-child{padding-left:max(20px,2vw) !important;padding-right:max(20px,2vw) !important}
 .hs-visit-band{border-top:1px solid var(--line);background:linear-gradient(180deg,#F4F1EA 0%,#ECE5D8 100%);overflow:hidden}
 .hs-visit{display:grid;grid-template-columns:1fr minmax(0,500px);gap:56px;align-items:center;padding-top:64px}
 .hs-visit-text{display:flex;flex-direction:column;gap:22px;padding-bottom:40px}
@@ -124,7 +129,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 
 <main>
 
-<section id="shop" aria-labelledby="shop-h" class="hs-welcome">
+<section id="shop" aria-labelledby="shop-h" class="hs-welcome" style="padding-bottom:0;">
 <div class="hm-wrap" style="display:flex; flex-direction:column; gap:34px;">
 <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:22px 48px;">
 <div style="display:flex; flex-direction:column; gap:16px;">
@@ -136,8 +141,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <a href="ShopBirch.dc.html" class="hb-line">See everything</a>
 </div>
 </div>
+</div>
 
-<div>
+<div class="hs-film">
 <div class="hm-sprockets" aria-hidden="true"></div>
 <div class="hm-depts">
 <sc-for list="{{depts}}" as="d" hint-placeholder-count="4">
@@ -157,7 +163,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 </sc-for>
 </div>
 <div class="hm-sprockets" aria-hidden="true"></div>
-</div>
 </div>
 </section>
 
