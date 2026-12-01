@@ -88,6 +88,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 .hs-welcome .hm-depts .hm-frame > span:nth-child(2){aspect-ratio:auto !important;height:clamp(380px,34vw,620px)}
 /* Just the pictures until you point at one: then its name, words and button rise over the lower
    part of the frame. Touch screens can't hover, so there the words stay under each picture. */
+/* Black banner under the department strip, joined to the strip's bottom band. */
+.hs-banner{background:#F4EEE1;color:#1E1A15}
+.hs-banner-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;gap:20px 56px;padding-top:52px;padding-bottom:56px}
+.hs-banner-h{font-size:44px;line-height:1.02}
+.hs-banner-p{margin:0;max-width:440px;font-size:17px;line-height:1.55;color:#6B5D4B;border-left:1px solid #C9A24B;padding-left:20px}
+@media (max-width:900px){.hs-banner-in{grid-template-columns:1fr;padding-top:40px;padding-bottom:44px}.hs-banner-h{font-size:34px}}
 .hs-film .hm-frame{position:relative}
 /* Prom: a single wide frame on the same black film, in Silver Birch like the Wedding frame (black,
    cream type, gold rule). The Miami colours show only when you point at the button. */
@@ -180,6 +186,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <div class="hm-sprockets" aria-hidden="true"></div>
 </div>
 
+<div class="hs-banner">
+<div class="hm-wrap hs-banner-in">
+<h2 class="hm-title hs-banner-h">The right fit, from welcome drinks to the honeymoon.</h2>
+<p class="hs-banner-p">Explore our shops to find the best looks for every stage of the wedding weekend.</p>
+</div>
+</div>
 </section>
 
 <section id="visit" aria-labelledby="visit-h" class="hs-visit-band">
