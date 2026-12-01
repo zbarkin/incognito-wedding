@@ -89,7 +89,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
    part of the frame. Touch screens can't hover, so there the words stay under each picture. */
 .hs-film .hm-frame{position:relative}
 /* Prom: a single wide frame on the same black film, in Silver Birch like the Wedding frame (black,
-   cream type, gold rule). Miami nights shows only when you point at the button. */
+   cream type, gold rule). The Miami colours show only when you point at the button. */
 .hs-prom-frame{display:block;background:#0A0A0B;color:#F4F1EA;text-decoration:none}
 .hs-prom-body{display:grid;grid-template-columns:1fr minmax(0,46%);min-height:360px}
 .hs-prom-text{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:40px max(24px,5vw)}
@@ -97,11 +97,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 .hs-prom-cta{background:#F4F1EA;color:#0A0A0B;transition:background .25s,color .25s,box-shadow .25s}
 .hs-prom-frame:hover .hs-prom-cta,.hs-prom-frame:focus-visible .hs-prom-cta{background:linear-gradient(90deg,#FF4FA3 0%,#B455F5 34%,#FF7A3D 68%,#FFC233 100%);color:#14081F;box-shadow:0 0 18px rgba(255,79,163,.45)}
 .hs-prom-stage{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:2%;overflow:hidden;border-left:1px solid #2E2F31;background:radial-gradient(ellipse at 50% 32%,#2A2A2C 0%,#111112 62%,#050506 100%)}
-.hs-prom-fig{position:relative;width:34%;height:92%;transition:transform .5s}
-.hs-prom-fig svg{position:absolute;inset:0;width:100%;height:100%}
-.hs-prom-frame:hover .hs-prom-fig{transform:scale(1.02)}
-@media (max-width:820px){.hs-prom-body{grid-template-columns:1fr}.hs-prom-stage{height:320px;border-left:0;border-top:1px solid #2E2F31}.hs-prom-fig{width:46%;height:96%}.hs-prom-h{font-size:40px}.hs-prom-h br{display:none}}
-@media (prefers-reduced-motion:reduce){.hs-prom-fig,.hs-prom-cta{transition:none}}
+.hs-prom-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform .6s}
+.hs-prom-frame:hover .hs-prom-photo{transform:scale(1.03)}
+@media (max-width:820px){.hs-prom-body{grid-template-columns:1fr}.hs-prom-stage{height:320px;border-left:0;border-top:1px solid #2E2F31}.hs-prom-h{font-size:40px}.hs-prom-h br{display:none}}
+@media (prefers-reduced-motion:reduce){.hs-prom-photo,.hs-prom-cta{transition:none}}
 .hs-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .hm-frame:hover .hs-photo{transform:scale(1.03)}
 .hs-shade{position:absolute;left:0;right:0;top:0;height:38%;background:linear-gradient(180deg,rgba(10,10,11,.6) 0%,rgba(10,10,11,0) 100%);pointer-events:none}
@@ -202,17 +201,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <section aria-labelledby="prom-h" class="hs-film hs-prom">
 <div class="hm-sprockets" aria-hidden="true"></div>
 <a class="hs-prom-frame" href="PromBirchMiami.dc.html">
-<span class="hm-edge" aria-hidden="true" style="padding:10px 16px; border-bottom:1px solid #2E2F31; color:#C9A24B;"><span>PROM 2027 · MIAMI NIGHTS</span><span>▶ 05</span></span>
+<span class="hm-edge" aria-hidden="true" style="padding:10px 16px; border-bottom:1px solid #2E2F31; color:#C9A24B;"><span>PROM 2027</span><span>▶ 05</span></span>
 <span class="hs-prom-body">
 <span class="hs-prom-text">
-<span style="font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#C9A24B;">Prom this year · Miami nights</span>
+<span style="font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:#C9A24B;">Prom this year</span>
 <h2 id="prom-h" class="hm-title hs-prom-h">Black tie.<br> Ocean Drive.</h2>
 <span style="max-width:440px; font-size:16px; line-height:1.55; color:#B9BDBF;">Pastel sunsets, chrome and a crew in sharp tuxes. Sign up your crew, get everyone measured, and roll up like you own the boulevard.</span>
 <span style="margin-top:6px;"><span class="hb hs-prom-cta">Sign up your crew</span></span>
 </span>
-<span class="hs-prom-stage" role="img" aria-label="Two prom looks on chrome stands, a blue sharkskin suit and an off-white dinner jacket, ">
-<span class="hs-prom-fig"><svg viewBox="{{promA.vb}}" preserveAspectRatio="xMidYMax meet"><image href="{{promA.render}}" x="{{promA.rx}}" y="{{promA.ry}}" width="{{promA.rw}}" height="{{promA.rh}}"></image><image href="{{promA.cut}}" x="0" y="0" width="{{promA.w}}" height="{{promA.h}}" mask="url(#hm-fade)"></image></svg></span><span class="hs-prom-fig"><svg viewBox="{{promB.vb}}" preserveAspectRatio="xMidYMax meet"><image href="{{promB.render}}" x="{{promB.rx}}" y="{{promB.ry}}" width="{{promB.rw}}" height="{{promB.rh}}"></image><image href="{{promB.cut}}" x="0" y="0" width="{{promB.w}}" height="{{promB.h}}" mask="url(#hm-fade)"></image></svg></span>
-</span>
+<span class="hs-prom-stage"><img src="../art/prom.webp" alt="A prom group laughing and hugging outside, the boys in dark suits and tuxedos with boutonnieres, the girls in pastel dresses with wrist corsages" loading="lazy" class="hs-prom-photo"></span>
 </span>
 </a>
 <div class="hm-sprockets" aria-hidden="true"></div>
@@ -397,7 +394,7 @@ class Component extends DCLogic {
       { n: 'v', name: 'Proms', text: 'Crew sign-ups, group measuring and pickups the week of the dance.' },
       { n: 'vi', name: 'Private shopping', text: 'An hour with one of us and the whole store to yourself.' }
     ];
-    return { open: open, hours: hours, depts: depts, services: services, hero: fig('arlan-tux-dinner-jacket-0'), promA: fig('blue-sharkskin-suit-0'), promB: fig('off-white-dinner-jacket-0'), display: display, winL: fig(display.left), winR: fig(display.right),
+    return { open: open, hours: hours, depts: depts, services: services, hero: fig('arlan-tux-dinner-jacket-0'), display: display, winL: fig(display.left), winR: fig(display.right),
       sign: { open: isOpen ? 'Open' : 'Closed', color: isOpen ? '#2F6B45' : '#A33A2F', season: display.name } };
   }
 }
