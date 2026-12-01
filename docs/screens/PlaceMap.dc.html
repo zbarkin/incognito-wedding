@@ -45,7 +45,8 @@ class Component extends DCLogic {
       },
       birch: {
         panel: '#121213', border: '1px solid #2E2F31', pad: '0', shadow: 'none', radius: '0',
-        mapBg: '#1B1B1D', filter: 'grayscale(1) invert(.92) contrast(.95) brightness(.95)',
+        // A night map with its colour kept: parks green, water blue, the shop's pin red.
+        mapBg: '#1B1B1D', filter: 'invert(.9) hue-rotate(180deg) saturate(1.15) contrast(.95) brightness(.98)',
         innerShadow: 'inset 0 -1px 0 #C9A24B', capPad: '16px 18px',
         body: 'Jost, sans-serif', kickerFont: 'Jost, sans-serif', titleFont: 'Jost, sans-serif', titleStyle: 'normal', titleWeight: 500, titleSize: '19px',
         accent: '#C9A24B', text: '#F4F1EA', muted: '#B9BDBF',
