@@ -185,6 +185,70 @@ await test('the review queue and approving need the staff secret off localhost',
   assert(r1.status === 401 && r2.status === 200 && r3.status === 200, [r1.status, r2.status, r3.status].join(' '));
 });
 
+console.log('Prom crews (one crew per person)');
+
+const prom = { school: 'Penfield High School', prom_date: '2027-05-15' };
+let flamingo;
+await test('a driver starts a crew and gets a private link for each rider', async () => {
+  const r = await call('POST', '/api/prom/crew', { ...prom, crew_name: 'Crew Flamingo', dress: 'burgundy', leader: { first_name: 'Marcus', phone: '(585) 555-0190' }, riders: ['Jayden', 'Tyler', 'Andre'] });
+  assert(r.status === 200 && r.body.crew.size === 4 && r.body.crew.riding === 1, JSON.stringify(r.body));
+  flamingo = r.body.crew;
+  assert(flamingo.members.filter((m) => m.role === 'Rider').every((m) => m.code && m.code.length === 10), 'missing invite codes');
+});
+
+const code = (crew, name) => crew.members.find((m) => m.name === name).code;
+await test('a rider joins with their link; the answer shows no one else’s link', async () => {
+  const r = await call('POST', '/api/prom/join', { code: code(flamingo, 'Jayden'), first_name: 'Jayden', phone: '585-555-0111' });
+  assert(r.status === 200 && r.body.crew.riding === 2, JSON.stringify(r.body));
+  assert(r.body.crew.members.every((m) => !('code' in m)), 'leaked invite codes');
+});
+
+await test('opening your own link again is fine; someone else using it is refused', async () => {
+  assert((await call('POST', '/api/prom/join', { code: code(flamingo, 'Jayden'), first_name: 'Jayden', phone: '5855550111' })).status === 200);
+  const r = await call('POST', '/api/prom/join', { code: code(flamingo, 'Jayden'), first_name: 'Kyle', phone: '585-555-0177' });
+  assert(r.status === 409 && r.body.code === 'seat_taken', JSON.stringify(r.body));
+});
+
+let biscayne;
+await test('nobody can ride in two crews for the same prom', async () => {
+  const b = await call('POST', '/api/prom/crew', { ...prom, crew_name: 'Crew Biscayne', leader: { first_name: 'Devin', phone: '585-555-0122' }, riders: ['Jayden', 'Marcus'] });
+  assert(b.status === 200, JSON.stringify(b.body));
+  biscayne = b.body.crew;
+  const j = await call('POST', '/api/prom/join', { code: code(biscayne, 'Jayden'), first_name: 'Jayden', phone: '(585) 555-0111' });
+  assert(j.status === 409 && j.body.code === 'already_in_crew' && /Crew Flamingo/.test(j.body.message), JSON.stringify(j.body));
+  const d = await call('POST', '/api/prom/join', { code: code(biscayne, 'Marcus'), first_name: 'Marcus', phone: '585 555 0190' });
+  assert(d.status === 409 && d.body.code === 'already_in_crew', 'the Flamingo driver joined another crew');
+});
+
+await test('a driver can’t start a second crew for the same prom', async () => {
+  const r = await call('POST', '/api/prom/crew', { ...prom, crew_name: 'Crew Neon Palm', leader: { first_name: 'Marcus', phone: '+15855550190' }, riders: [] });
+  assert(r.status === 409 && r.body.code === 'already_in_crew', JSON.stringify(r.body));
+});
+
+await test('a different school’s prom is a different crew', async () => {
+  const r = await call('POST', '/api/prom/crew', { school: 'Fairport High School', prom_date: '2027-05-15', crew_name: 'Crew Ocean Drive', leader: { first_name: 'Jayden', phone: '585-555-0111' }, riders: [] });
+  assert(r.status === 200, JSON.stringify(r.body));
+});
+
+await test('leaving a crew frees you to join another', async () => {
+  const l = await call('POST', '/api/prom/leave', { code: code(flamingo, 'Jayden') });
+  assert(l.status === 200 && l.body.crew.riding === 1, JSON.stringify(l.body));
+  const j = await call('POST', '/api/prom/join', { code: code(biscayne, 'Jayden'), first_name: 'Jayden', phone: '585-555-0111' });
+  assert(j.status === 200 && j.body.crew.riding === 2, JSON.stringify(j.body));
+  const d = await call('POST', '/api/prom/leave', { code: code(flamingo, 'Marcus') });
+  assert(d.status === 409 && d.body.code === 'driver_cannot_leave');
+});
+
+await test('two links opened at once for the same person still give one seat', async () => {
+  const a = await call('POST', '/api/prom/crew', { ...prom, crew_name: 'Crew Pastel Coast', leader: { first_name: 'Ana', phone: '585-555-0133' }, riders: ['Sam'] });
+  const b = await call('POST', '/api/prom/crew', { ...prom, crew_name: 'Crew Vice', leader: { first_name: 'Bo', phone: '585-555-0144' }, riders: ['Sam'] });
+  const [x, y] = await Promise.all([
+    call('POST', '/api/prom/join', { code: code(a.body.crew, 'Sam'), first_name: 'Sam', phone: '585-555-0155' }),
+    call('POST', '/api/prom/join', { code: code(b.body.crew, 'Sam'), first_name: 'Sam', phone: '585-555-0155' })
+  ]);
+  assert([x.status, y.status].sort().join() === '200,409', x.status + ' ' + y.status);
+});
+
 await test('the sync can\'t be triggered from outside without the secret', async () => {
   const strict = await apiFromEnv({ ...process.env, LOCAL_DB_DIR: 'memory', CRON_SECRET: 's3cret' });
   const r1 = await strict(new Request('https://shop.example/api/sync/run'));
