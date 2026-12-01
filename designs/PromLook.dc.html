@@ -104,6 +104,52 @@ body{margin:0;background:#0E0A1A}
 .lk-preview .lk-card{border-color:#FF4FA3;box-shadow:0 0 24px rgba(255,79,163,.45)}
 .lk-preview .lk-pic{padding:14px 40px 0}
 .lk-note{margin:0;font-size:14px;line-height:1.5;color:#B7A9D6}
+/* Create your own, as a car's dashboard. */
+.dk{gap:18px;padding:22px;background:radial-gradient(120% 80% at 50% 0%,#231936 0%,#120C20 55%,#0A0712 100%);border:1px solid #3E3166;border-radius:18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.06),inset 0 -20px 40px rgba(0,0,0,.5),0 20px 40px rgba(0,0,0,.35)}
+.dk-plate{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;padding:5px 10px;border-radius:4px;background:linear-gradient(180deg,#2C2440,#1A1428);border:1px solid #4A3E66;box-shadow:inset 0 1px 0 rgba(255,255,255,.08);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#C9BEE6}
+.dk-plate b{font-family:cesso,Plaster,Jost,sans-serif;font-size:15px;font-weight:400;letter-spacing:0;text-transform:none;color:#FF6FB5}
+.dk-start{display:flex;flex-direction:column;gap:14px;padding-bottom:18px;border-bottom:1px solid #2A2145}
+.dk-starters{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px 10px}
+.dk-starter{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;background:none;border:0;cursor:pointer;color:#B7A9D6;font:600 11px/1.2 Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.dk-ring{position:relative;display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#3A3150 0%,#15101F 70%);box-shadow:0 0 0 3px #0A0712,0 0 0 5px #8F86A6,0 0 0 6px #4A4258,0 6px 12px rgba(0,0,0,.6),inset 0 -6px 12px rgba(0,0,0,.6),inset 0 2px 2px rgba(255,255,255,.15);transition:transform .12s,box-shadow .2s}
+.dk-ring::after{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid transparent}
+.dk-ic{width:42px;height:42px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.dk-starter:hover .dk-ring{box-shadow:0 0 0 3px #0A0712,0 0 0 5px #C9C2DC,0 0 0 6px #4A4258,0 6px 12px rgba(0,0,0,.6),inset 0 -6px 12px rgba(0,0,0,.6),inset 0 2px 2px rgba(255,255,255,.15)}
+.dk-starter:active .dk-ring{transform:scale(.94)}
+.dk-starter.is-on{color:#F7F1FF}
+.dk-starter.is-on .dk-ring{box-shadow:0 0 0 3px #0A0712,0 0 0 5px #FF4FA3,0 0 18px 6px rgba(255,79,163,.55),inset 0 -6px 12px rgba(0,0,0,.6),inset 0 2px 2px rgba(255,255,255,.15)}
+.dk-starter.is-on .dk-ring::after{border-color:#FF4FA3;box-shadow:0 0 10px #FF4FA3}
+.dk-cluster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dk-pod{display:flex;flex-direction:column;gap:12px;padding:14px;border-radius:12px;background:linear-gradient(180deg,#1B1429,#100B1A);border:1px solid #2E2546;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),inset 0 -8px 16px rgba(0,0,0,.4)}
+.dk-led{width:7px;height:7px;border-radius:50%;background:#2A2145;box-shadow:inset 0 1px 1px rgba(0,0,0,.6);flex:0 0 auto}
+.is-on > .dk-led{background:#2DE2E6;box-shadow:0 0 6px #2DE2E6,0 0 12px rgba(45,226,230,.7)}
+.dk-gear{position:relative;display:flex;flex-direction:column;gap:6px;padding:6px 6px 6px 34px;border-radius:10px;background:#07050C;border:1px solid #2E2546}
+.dk-gear-knob{position:absolute;left:8px;top:8px;width:18px;height:40px;border-radius:9px;background:linear-gradient(90deg,#8F86A6,#F7F1FF 45%,#6B6280);box-shadow:0 3px 6px rgba(0,0,0,.6);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.dk-gear::before{content:"";position:absolute;left:15px;top:14px;bottom:14px;width:4px;border-radius:2px;background:#1E1630}
+.dk-gear-opt{display:flex;align-items:baseline;gap:8px;height:40px;padding:0 10px;border:0;border-radius:6px;background:transparent;color:#6B6280;font:600 12px Jost,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;align-items:center}
+.dk-gear-opt b{font:700 20px/1 'Courier New',monospace}
+.dk-gear-opt.is-on{color:#FFC233;text-shadow:0 0 8px rgba(255,194,51,.7);background:rgba(255,194,51,.06)}
+.dk-knob-wrap{display:grid;grid-template-columns:1fr;justify-items:center;gap:6px}
+.dk-knob{display:grid;place-items:center;width:84px;height:84px;margin:2px 0 6px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#3E3166 0 2deg,transparent 2deg 15deg),radial-gradient(circle,#0A0712 60%,#1B1429 61%)}
+.dk-knob-cap{position:relative;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F7F1FF 0%,#B8B0CE 25%,#5E5578 70%,#2A2145 100%);box-shadow:0 4px 10px rgba(0,0,0,.7),inset 0 -3px 6px rgba(0,0,0,.4);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.dk-knob-cap i{position:absolute;left:50%;top:5px;width:4px;height:16px;margin-left:-2px;border-radius:2px;background:#FF4FA3;box-shadow:0 0 8px #FF4FA3}
+.dk-knob-opt,.dk-sw-opt{display:flex;align-items:center;gap:8px;width:100%;height:30px;padding:0 8px;border:0;border-radius:5px;background:transparent;color:#8A7DAE;font:600 12px Jost,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-align:left}
+.dk-knob-opt:hover,.dk-sw-opt:hover{color:#F7F1FF}
+.dk-knob-opt.is-on,.dk-sw-opt.is-on{color:#F7F1FF}
+.dk-switch{display:flex;flex-direction:column;gap:8px}
+.dk-sw-opt{height:44px;border:1px solid #2E2546;background:linear-gradient(180deg,#1E1630,#0E0A18);box-shadow:0 3px 0 #07050C,inset 0 1px 0 rgba(255,255,255,.06)}
+.dk-sw-opt.is-on{transform:translateY(2px);box-shadow:0 1px 0 #07050C,inset 0 2px 6px rgba(0,0,0,.6);border-color:#2DE2E6}
+.dk-banks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dk-bank{min-width:0}
+.dk-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.dk-key{display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 3px 6px;border:1px solid #2E2546;border-radius:6px;background:linear-gradient(180deg,#1E1630,#0E0A18);box-shadow:0 3px 0 #07050C,inset 0 1px 0 rgba(255,255,255,.06);cursor:pointer;color:#8A7DAE;font:600 10px/1.1 Jost,sans-serif;letter-spacing:0;text-align:center}
+.dk-key i{display:block;width:100%;height:12px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);opacity:.75}
+.dk-key span{display:block;min-height:20px;overflow-wrap:normal;word-break:normal;hyphens:none}
+.dk-key:hover{color:#F7F1FF}
+.dk-key.is-on{transform:translateY(2px);border-color:#2DE2E6;color:#F7F1FF;box-shadow:0 1px 0 #07050C,0 0 12px rgba(45,226,230,.45),inset 0 2px 6px rgba(0,0,0,.6)}
+.dk-key.is-on i{opacity:1;box-shadow:0 0 10px 1px currentColor,inset 0 0 0 1px rgba(255,255,255,.4)}
+@media (max-width:1180px){.dk-cluster{grid-template-columns:repeat(2,minmax(0,1fr))}.dk-banks{grid-template-columns:1fr}}
+@media (max-width:520px){.dk{padding:14px;border-radius:14px}.dk-starters{grid-template-columns:repeat(3,minmax(0,1fr))}.dk-ring{width:62px;height:62px}.dk-cluster{gap:8px}.dk-pod{padding:10px}.dk-knob{width:70px;height:70px}.dk-knob-cap{width:50px;height:50px}}
 @media (max-width:1080px){.lk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.lk-build{grid-template-columns:1fr}.lk-preview{position:static;order:-1}.lk-preview .lk-pic{padding:12px 70px 0}}
 @media (max-width:620px){.lk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lk-main{padding-top:28px}.lk-preview .lk-pic{padding:10px calc(50% - 70px) 0}.lk-h2{font-size:28px}}
@@ -138,29 +184,25 @@ body{margin:0;background:#0E0A1A}
 <section id="build" class="lk-sec" aria-labelledby="lk-build-h">
 <div class="lk-sec-head"><h2 id="lk-build-h" class="lk-h2">Create your own<small>Start from one of our looks, then change anything. We fit it in the shop like the rest.</small></h2></div>
 <div class="lk-build">
-<div class="lk-ctrls">
-<fieldset class="lk-set"><legend><span>i</span>Start from</legend>
-<div class="lk-opts" role="group" aria-label="Start from"><sc-for list="{{froms}}" as="o" hint-placeholder-count="9"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></div>
-</fieldset>
-<fieldset class="lk-set"><legend><span>ii</span>Tuxedo or suit</legend>
-<div class="lk-opts" role="radiogroup" aria-label="Tuxedo or suit"><sc-for list="{{kinds}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="{{o.cls}}" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></div>
-</fieldset>
-<fieldset class="lk-set"><legend><span>iii</span>Jacket</legend>
-<div class="lk-sws" role="radiogroup" aria-label="Jacket colour"><sc-for list="{{jackets}}" as="c" hint-placeholder-count="12"><button type="button" role="radio" class="{{c.cls}}" aria-checked="{{c.on}}" onClick="{{c.pick}}"><i style="background:{{c.hex}};"></i>{{c.name}}</button></sc-for></div>
-</fieldset>
-<fieldset class="lk-set"><legend><span>iv</span>Lapel</legend>
-<div class="lk-opts" role="radiogroup" aria-label="Lapel"><sc-for list="{{lapels}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="{{o.cls}}" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></div>
-<sc-if value="{{isTux}}" hint-placeholder-val="{{true}}"><span class="lk-sub">Satin lapel colour</span>
-<div class="lk-sws" role="radiogroup" aria-label="Lapel colour"><sc-for list="{{lapelColors}}" as="c" hint-placeholder-count="12"><button type="button" role="radio" class="{{c.cls}}" aria-checked="{{c.on}}" onClick="{{c.pick}}"><i style="background:{{c.hex}};"></i>{{c.name}}</button></sc-for></div></sc-if><sc-if value="{{isSuit}}" hint-placeholder-val="{{false}}"><span class="lk-sub">Suits have lapels in the jacket fabric.</span></sc-if>
-</fieldset>
-<fieldset class="lk-set"><legend><span>v</span>Vest or cummerbund</legend>
-<div class="lk-opts" role="radiogroup" aria-label="Vest or cummerbund"><sc-for list="{{layers}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="{{o.cls}}" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></div>
-<sc-if value="{{hasLayer}}" hint-placeholder-val="{{true}}"><div class="lk-sws" role="radiogroup" aria-label="Vest colour"><sc-for list="{{layerColors}}" as="c" hint-placeholder-count="12"><button type="button" role="radio" class="{{c.cls}}" aria-checked="{{c.on}}" onClick="{{c.pick}}"><i style="background:{{c.hex}};"></i>{{c.name}}</button></sc-for></div></sc-if>
-</fieldset>
-<fieldset class="lk-set"><legend><span>vi</span>Neckwear</legend>
-<div class="lk-opts" role="radiogroup" aria-label="Neckwear"><sc-for list="{{necks}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="{{o.cls}}" aria-checked="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></div>
-<div class="lk-sws" role="radiogroup" aria-label="Neckwear colour"><sc-for list="{{neckColors}}" as="c" hint-placeholder-count="12"><button type="button" role="radio" class="{{c.cls}}" aria-checked="{{c.on}}" onClick="{{c.pick}}"><i style="background:{{c.hex}};"></i>{{c.name}}</button></sc-for></div>
-</fieldset>
+<div class="lk-ctrls dk">
+<div class="dk-start">
+<span class="dk-plate"><b>i</b>Push to start from a look</span>
+<div class="dk-starters" role="group" aria-label="Start from">
+<sc-for list="{{froms}}" as="o" hint-placeholder-count="9"><button type="button" class="{{o.dk}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}"><span class="dk-ring"><svg viewBox="0 0 48 48" aria-hidden="true" class="dk-ic"><path d="M7 46 L9.5 15 L19 8.5 L24 19 L29 8.5 L38.5 15 L41 46 Z" fill="{{o.ic.jacket}}" stroke="{{o.ic.line}}" stroke-width=".8"></path><path d="M19 8.5 L24 19 L29 8.5 Z" fill="#FBFAF6"></path><path display="{{o.ic.vestShow}}" d="M20.6 11.5 L24 20 L27.4 11.5 L27.6 27 L20.4 27 Z" fill="{{o.ic.vest}}"></path><path display="{{o.ic.cumShow}}" d="M19.5 25 L28.5 25 L28.3 29 L19.7 29 Z" fill="{{o.ic.vest}}"></path><path d="M19 8.5 L15.5 13 L22 33 L24 19 Z M29 8.5 L32.5 13 L26 33 L24 19 Z" fill="{{o.ic.lapel}}" stroke="{{o.ic.line}}" stroke-width=".6"></path><path display="{{o.ic.bowShow}}" d="M20 8.6 L24 10.6 L28 8.6 L28 12.8 L24 10.8 L20 12.8 Z" fill="{{o.ic.neck}}"></path><path display="{{o.ic.tieShow}}" d="M23 10 L25 10 L26.2 24 L24 26.5 L21.8 24 Z" fill="{{o.ic.neck}}"></path></svg></span><span class="dk-start-name">{{o.name}}</span></button></sc-for>
+</div>
+</div>
+<div class="dk-cluster">
+<div class="dk-pod"><span class="dk-plate"><b>ii</b>Gear</span><div class="dk-gear" role="radiogroup" aria-label="Tuxedo or suit"><sc-for list="{{kinds}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" class="{{o.dk}}" aria-checked="{{o.on}}" onClick="{{o.pick}}"><b>{{o.short}}</b><span>{{o.name}}</span></button></sc-for><span class="dk-gear-knob" style="transform:translateY({{gearY}}px);" aria-hidden="true"></span></div></div>
+<div class="dk-pod"><span class="dk-plate"><b>iv</b>Lapel</span><div class="dk-knob-wrap" role="radiogroup" aria-label="Lapel"><div class="dk-knob" aria-hidden="true"><div class="dk-knob-cap" style="transform:rotate({{lapelDeg}}deg);"><i></i></div></div><sc-for list="{{lapels}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="{{o.dk}}" aria-checked="{{o.on}}" onClick="{{o.pick}}"><span class="dk-led" aria-hidden="true"></span>{{o.name}}</button></sc-for></div></div>
+<div class="dk-pod"><span class="dk-plate"><b>v</b>Vest</span><div class="dk-knob-wrap" role="radiogroup" aria-label="Vest or cummerbund"><div class="dk-knob" aria-hidden="true"><div class="dk-knob-cap" style="transform:rotate({{layerDeg}}deg);"><i></i></div></div><sc-for list="{{layers}}" as="o" hint-placeholder-count="3"><button type="button" role="radio" class="{{o.dk}}" aria-checked="{{o.on}}" onClick="{{o.pick}}"><span class="dk-led" aria-hidden="true"></span>{{o.name}}</button></sc-for></div></div>
+<div class="dk-pod"><span class="dk-plate"><b>vi</b>Neckwear</span><div class="dk-switch" role="radiogroup" aria-label="Neckwear"><sc-for list="{{necks}}" as="o" hint-placeholder-count="2"><button type="button" role="radio" class="{{o.dk}}" aria-checked="{{o.on}}" onClick="{{o.pick}}"><span class="dk-led" aria-hidden="true"></span>{{o.name}}</button></sc-for></div></div>
+</div>
+<div class="dk-banks">
+<div class="dk-pod dk-bank"><span class="dk-plate"><b>iii</b>Jacket</span><div class="dk-keys" role="radiogroup" aria-label="Jacket colour"><sc-for list="{{jackets}}" as="c" hint-placeholder-count="12"><button type="button" role="radio" class="{{c.dk}}" aria-checked="{{c.on}}" onClick="{{c.pick}}" title="{{c.name}}"><i style="background:{{c.hex}};"></i><span>{{c.name}}</span></button></sc-for></div></div>
+<sc-if value="{{isTux}}" hint-placeholder-val="{{true}}"><div class="dk-pod dk-bank"><span class="dk-plate"><b></b>Satin lapel</span><div class="dk-keys" role="radiogroup" aria-label="Lapel colour"><sc-for list="{{lapelColors}}" as="c" hint-placeholder-count="12"><button type="button" role="radio" class="{{c.dk}}" aria-checked="{{c.on}}" onClick="{{c.pick}}" title="{{c.name}}"><i style="background:{{c.hex}};"></i><span>{{c.name}}</span></button></sc-for></div></div></sc-if>
+<sc-if value="{{hasLayer}}" hint-placeholder-val="{{true}}"><div class="dk-pod dk-bank"><span class="dk-plate"><b></b>{{layerLabel}} colour</span><div class="dk-keys" role="radiogroup" aria-label="Vest colour"><sc-for list="{{layerColors}}" as="c" hint-placeholder-count="12"><button type="button" role="radio" class="{{c.dk}}" aria-checked="{{c.on}}" onClick="{{c.pick}}" title="{{c.name}}"><i style="background:{{c.hex}};"></i><span>{{c.name}}</span></button></sc-for></div></div></sc-if>
+<div class="dk-pod dk-bank"><span class="dk-plate"><b></b>Neckwear colour</span><div class="dk-keys" role="radiogroup" aria-label="Neckwear colour"><sc-for list="{{neckColors}}" as="c" hint-placeholder-count="12"><button type="button" role="radio" class="{{c.dk}}" aria-checked="{{c.on}}" onClick="{{c.pick}}" title="{{c.name}}"><i style="background:{{c.hex}};"></i><span>{{c.name}}</span></button></sc-for></div></div>
+</div>
 </div>
 <aside class="lk-preview" aria-label="Your look">
 <figure class="lk-card">
@@ -284,8 +326,10 @@ class Component extends DCLogic {
     const P = this.lookPalettes();
     const same = (L) => !!(s.look && (s.look.custom ? false : s.look.name === L.name));
     const TABS = [['all', 'All'], ['black', 'Black tux'], ['white', 'White and ivory'], ['colour', 'Colour'], ['suit', 'Suits']];
-    const opt = (list, key) => list.map(([id, name]) => ({ name: name, on: b[key] === id, cls: 'lk-opt' + (b[key] === id ? ' is-on' : ''), pick: () => this.setB({ [key]: id }) }));
-    const sw = (list, key) => list.map(([name, hex]) => { const on = String(b[key]).toLowerCase() === hex.toLowerCase(); return { name: name, hex: hex, on: on, cls: 'lk-sw' + (on ? ' is-on' : ''), pick: () => this.setB({ [key]: hex }) }; });
+    const opt = (list, key, dk) => list.map(([id, name]) => ({ name: name, on: b[key] === id, cls: 'lk-opt' + (b[key] === id ? ' is-on' : ''), dk: (dk || 'dk-knob-opt') + (b[key] === id ? ' is-on' : ''), pick: () => this.setB({ [key]: id }) }));
+    const knob = (list, key) => { const i = Math.max(0, list.findIndex((x) => x[0] === b[key])); const n = list.length; return n === 1 ? 0 : -60 + 120 * i / (n - 1); };
+    const icon = (L) => { const v = this.lookPv(L); return { jacket: v.jacket, line: v.line, lapel: v.lapel, vest: L.layer === 'cummerbund' ? v.cum : v.vest, vestShow: v.vestShow, cumShow: v.cumShow, bowShow: v.bowShow, tieShow: v.tieShow, neck: v.neck }; };
+    const sw = (list, key) => list.map(([name, hex]) => { const on = String(b[key]).toLowerCase() === hex.toLowerCase(); return { name: name, hex: hex, on: on, cls: 'lk-sw' + (on ? ' is-on' : ''), dk: 'dk-key' + (on ? ' is-on' : ''), pick: () => this.setB({ [key]: hex }) }; });
     const mine = this.built();
     const wearingOwn = !!(s.look && s.look.custom && this.lookText(s.look) === mine.desc);
     const driver = s.player && s.player.role === 'Driver';
@@ -298,16 +342,20 @@ class Component extends DCLogic {
         name: L.name, desc: L.desc, pv: this.lookPv(L), on: on, tag: on ? 'Our look' : (L.kind === 'suit' ? 'Suit' : 'Tuxedo'),
         cls: 'lk-card' + (on ? ' is-on' : ''), btnCls: 'lk-pick' + (on ? ' is-on' : ''), label: on ? '✓ Our look' : 'Wear this look',
         wear: () => this.wear(L), edit: () => { this.setState({ b: this.toBuild(L) }); try { document.getElementById('build').scrollIntoView({ behavior: 'smooth' }); } catch (e) {} } }; }),
-      froms: LOOKS.map((L) => ({ name: L.name, on: b.from === L.id, cls: 'lk-opt' + (b.from === L.id ? ' is-on' : ''), pick: () => this.setState({ b: this.toBuild(L) }) })),
-      kinds: [['tux', 'Tuxedo'], ['suit', 'Suit']].map(([id, name]) => ({ name: name, on: b.kind === id, cls: 'lk-opt' + (b.kind === id ? ' is-on' : ''), pick: () => this.setB(id === 'suit' ? { kind: 'suit', lapel: b.lapel === 'shawl' ? 'notch' : b.lapel } : { kind: 'tux' }) })),
+      froms: LOOKS.map((L) => ({ name: L.name, ic: icon(L), on: b.from === L.id, cls: 'lk-opt' + (b.from === L.id ? ' is-on' : ''), dk: 'dk-starter' + (b.from === L.id ? ' is-on' : ''), pick: () => this.setState({ b: this.toBuild(L) }) })),
+      gearY: b.kind === 'suit' ? 46 : 0,
+      kinds: [['tux', 'Tuxedo'], ['suit', 'Suit']].map(([id, name]) => ({ name: name, short: id === 'tux' ? 'T' : 'S', on: b.kind === id, cls: 'lk-opt' + (b.kind === id ? ' is-on' : ''), dk: 'dk-gear-opt' + (b.kind === id ? ' is-on' : ''), pick: () => this.setB(id === 'suit' ? { kind: 'suit', lapel: b.lapel === 'shawl' ? 'notch' : b.lapel } : { kind: 'tux' }) })),
       isTux: b.kind !== 'suit', isSuit: b.kind === 'suit',
       jackets: sw(P.jackets, 'jacket'),
+      lapelDeg: knob(b.kind === 'suit' ? [['notch'], ['peak']] : [['peak'], ['shawl'], ['notch']], 'lapel'),
       lapels: opt(b.kind === 'suit' ? [['notch', 'Notch'], ['peak', 'Peak']] : [['peak', 'Peak'], ['shawl', 'Shawl'], ['notch', 'Notch']], 'lapel'),
       lapelColors: sw([['Black', '#0A0A0B'], ['White', '#FFFFFF'], ['Match the jacket', b.jacket]], 'lapelColor'),
       layers: opt([['vest', 'Vest'], ['cummerbund', 'Cummerbund'], ['none', 'Neither']], 'layer'),
+      layerDeg: knob([['vest'], ['cummerbund'], ['none']], 'layer'),
+      layerLabel: b.layer === 'cummerbund' ? 'Cummerbund' : 'Vest',
       hasLayer: b.layer !== 'none',
       layerColors: sw(P.accents.concat([['Match the jacket', b.jacket]]), 'layerColor'),
-      necks: opt([['bow', 'Bow tie'], ['long', 'Long tie']], 'neck'),
+      necks: opt([['bow', 'Bow tie'], ['long', 'Long tie']], 'neck', 'dk-sw-opt'),
       neckColors: sw(P.accents, 'neckColor'),
       pantsOpts: [['Black', '#0A0A0B'], ['Match the jacket', pantsMatch], ['White', '#F4F1EA'], ['Tan', '#CDAE84']].filter((x, i, a) => a.findIndex((y) => y[1] === x[1]) === i)
         .map(([name, hex]) => { const on = String(b.pants).toLowerCase() === hex.toLowerCase(); return { name: name, on: on, cls: 'lk-opt' + (on ? ' is-on' : ''), pick: () => this.setB({ pants: hex }) }; }),
