@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://use.typekit.net/euq1ofl.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&amp;family=Plaster&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&amp;family=Plaster&amp;family=Permanent+Marker&amp;display=swap">
 <style>
 /* Incognito home. Silver Birch type (Cesso titles, Jost) and Silver Birch buttons (flat square bar,
    small caps) throughout, on cream. Each department wears its own style: Aperitif in Kodak,
@@ -215,6 +215,36 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 @media (max-width:1080px){.sv-links{grid-template-columns:repeat(3,minmax(0,1fr))}.sv-cols{grid-template-columns:1fr}.sv-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:820px){.sv-hero{grid-template-columns:1fr;gap:36px;padding-top:32px;padding-bottom:48px}.sv-pic{aspect-ratio:4 / 3}.sv-pic.is-draw{aspect-ratio:auto}.sv-pic.is-dark{aspect-ratio:3 / 4;max-height:520px}}
 @media (max-width:640px){.sv-grid,.sv-links{grid-template-columns:1fr}.sv-h2{font-size:32px}.sv-acts,.sv-acts a{width:100%}}
+/* All suits: the shop's collection as Kodak prints, on a darkroom band. */
+.as{background:#121110;color:#EEE7D9}
+.as-in{display:flex;flex-direction:column;gap:30px;padding-top:64px;padding-bottom:72px}
+.as-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+.as-k{color:#C29E62}
+.as-h2{color:#EEE7D9}
+.as-note{margin:0;max-width:520px;font-size:16px;line-height:1.55;color:#A39A8B}
+.as-filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.as-seg{display:flex;flex-wrap:wrap;gap:6px}
+.as-opt{height:40px;padding:0 16px;background:transparent;border:1px solid #38322A;border-radius:2px;color:#A39A8B;font:600 13px Jost,sans-serif;cursor:pointer}
+.as-opt:hover{color:#EEE7D9;border-color:#8C7247}
+.as-opt.is-on{background:#C29E62;border-color:#C29E62;color:#15130F}
+.as-count{font:600 11px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#A39A8B}
+.as-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:30px 22px}
+.as-card{display:flex;flex-direction:column;gap:12px;min-width:0}
+.as-mount{position:relative;display:block;padding:14px 14px 50px;border-radius:8px;background:linear-gradient(160deg,#F4EEDF,#EDE6D6);box-shadow:0 10px 22px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.08);color:#2A241C;text-decoration:none;transition:transform .2s}
+.as-mount:hover,.as-mount:focus-visible{transform:rotate(-1deg) translateY(-3px)}
+.as-win{position:relative;display:block;aspect-ratio:4 / 5;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 36%,#3A342C 0%,#1C1916 55%,#0F0E0D 100%);box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.as-fig{position:absolute;inset:0;width:100%;height:100%}
+.as-out{position:absolute;left:10px;top:10px;padding:4px 8px;background:#C8574B;color:#F4EEDF;font:700 10px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.as-hand{position:absolute;left:14px;right:28px;bottom:14px;font:16px/1.15 'Permanent Marker',cursive;color:#22324F;transform:rotate(-1.5deg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.as-print{position:absolute;right:3px;top:50%;transform:translate(50%,-50%) rotate(90deg);font:700 8px/1 Jost,sans-serif;letter-spacing:.18em;color:#8C7E66;white-space:nowrap;pointer-events:none}
+.as-meta{display:flex;flex-direction:column;gap:5px}
+.as-kick{font:600 11px Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#A39A8B}
+.as-line{display:flex;align-items:center;gap:10px;font-size:13px;color:#A39A8B}
+.as-dot{width:12px;height:12px;border-radius:50%;border:1px solid #5E5548}
+.as-low{padding:3px 8px;border:1px solid #E8963A;color:#E8963A;font:700 10px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.as-foot{display:flex;flex-wrap:wrap;gap:12px}
+.as .hb-line.as-line-btn{color:#EEE7D9;border-color:#5E5548}
+@media (max-width:640px){.as-in{padding-top:48px;padding-bottom:56px}.as-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.as-mount{padding:9px 9px 48px}.as-hand{font-size:12.5px;line-height:1.1;left:10px;right:16px;bottom:9px;white-space:normal}.as-foot a{width:100%}}
 </style>
 </helmet>
 <div style="min-height:100vh; background:var(--cream); color:var(--ink); font-family:Jost, 'Century Gothic', sans-serif;">
@@ -251,6 +281,42 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 </div>
 <figure class="sv-pic"><img src="../art/store-racks.webp" alt="Suits on the racks in the store"><figcaption aria-hidden="true">Hampton and Madison</figcaption></figure>
 </section>
+
+<section class="as" id="all-suits" aria-labelledby="as-h">
+<div class="hm-wrap as-in">
+<div class="as-head">
+<div style="display:flex; flex-direction:column; gap:12px;">
+<span class="hm-kicker as-k">The collection</span>
+<h2 id="as-h" class="hm-title sv-h2 as-h2">All suits</h2>
+<p class="as-note">Every suit and dinner jacket we sell, fitted in the store before it goes home. Tap one for sizes, colours and the price.</p>
+</div>
+<div class="as-filters">
+<div class="as-seg" role="group" aria-label="Type"><sc-for list="{{types}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></div>
+<div class="as-seg" role="group" aria-label="Collection"><sc-for list="{{lines}}" as="o" hint-placeholder-count="3"><button type="button" class="{{o.cls}}" aria-pressed="{{o.on}}" onClick="{{o.pick}}">{{o.name}}</button></sc-for></div>
+<span class="as-count" aria-live="polite">{{countLine}}</span>
+</div>
+</div>
+<sc-if value="{{loading}}" hint-placeholder-val="{{false}}"><p class="as-note">Loading the collection…</p></sc-if>
+<sc-if value="{{hasError}}" hint-placeholder-val="{{false}}"><p class="as-note" role="alert">{{error}}</p></sc-if>
+<div class="as-grid">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="8">
+<article class="as-card">
+<a class="as-mount" href="{{p.href}}" aria-label="{{p.aria}}">
+<span class="as-win">
+<svg viewBox="{{p.vb}}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" class="as-fig"><image href="{{p.img}}" x="{{p.rx}}" y="{{p.ry}}" width="{{p.rw}}" height="{{p.rh}}" display="{{p.standShow}}"></image><image href="{{p.cut}}" x="0" y="0" width="{{p.w}}" height="{{p.h}}"></image></svg>
+<sc-if value="{{p.soldOut}}" hint-placeholder-val="{{false}}"><span class="as-out">Sold out</span></sc-if>
+</span>
+<span class="as-hand" aria-hidden="true">{{p.title}} · {{p.price}}</span>
+<span class="as-print" aria-hidden="true">INCOGNITO PROCESSING · PENFIELD NY</span>
+</a>
+<div class="as-meta"><span class="as-kick">{{p.kicker}}</span><span class="as-line"><span class="as-dot" style="background:{{p.dot}};" aria-hidden="true"></span><span class="{{p.sizeCls}}">{{p.sizeLine}}</span></span></div>
+</article>
+</sc-for>
+</div>
+<div class="as-foot"><a href="Shop.dc.html" class="hb as-hb">Open the full shop</a><a href="Visit.dc.html?type=private" class="hb-line as-line-btn">Book a visit to try them on</a></div>
+</div>
+</section>
+
 
 
 
@@ -295,7 +361,55 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
 class Component extends DCLogic {
-  renderVals() { return {}; }
+  constructor(...args) {
+    super(...args);
+    this.state = { loading: true, error: '', catalog: null, renders: {}, type: 'all', line: 'all' };
+  }
+  componentDidMount() {
+    Promise.all([
+      fetch('../shop/catalog.json').then((r) => { if (!r.ok) throw new Error('The collection couldn’t load. Refresh to try again.'); return r.json(); }),
+      fetch('../shop/render/manifest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    ]).then(([catalog, m]) => this.setState({ loading: false, catalog: catalog, renders: (m && m.renders) || {} }))
+      .catch((e) => this.setState({ loading: false, error: e.message }));
+  }
+  // The suit on the Kodak chrome stand, framed like the shop's prints: cut at the hem of the suit.
+  frame(p) {
+    const im = p.images.find((i) => i.kind === 'photo' && i.fig);
+    if (!im) { const src = (p.images[0] || {}).src || ''; return { standShow: 'none', cut: src.replace(/^img\//, '../shop/img/'), w: 500, h: 500, img: '', vb: '0 0 500 500', rx: 0, ry: 0, rw: 500, rh: 500 }; }
+    const f = im.fig;
+    const key = im.cut.replace(/^img\//, '').replace(/-cut\.webp$/, '');
+    const r = ((this.state.renders || {})[key] || {}).kodak;
+    const img = r && r.file ? '../shop/render/' + r.file.replace(/\.png$/, '.webp') : '';
+    const fr = r && r.frame ? r.frame : [0, 0, f.w, f.h];
+    const y0 = r && r.frame ? r.frame[1] : f.top - 0.62 * f.sw, bottom = Math.min(f.h, f.hem + 2), H = bottom - y0, W = 0.8 * H;
+    return { standShow: r && r.file ? 'inline' : 'none', cut: im.cut.replace(/^img\//, '../shop/img/'), w: f.w, h: f.h, img: img, vb: [f.cx - W / 2, y0, W, H].map((x) => Math.round(x * 10) / 10).join(' '), rx: fr[0], ry: fr[1], rw: fr[2], rh: fr[3] };
+  }
+  renderVals() {
+    const s = this.state;
+    const FAM = { blue: '#2A4A7A', gray: '#8C8F94', black: '#121212', brown: '#A88660', green: '#2F4A35', red: '#6B1E2E', white: '#F2EFE6' };
+    const all = s.catalog ? s.catalog.products.filter((p) => !p.hidden) : [];
+    const list = all.filter((p) => (s.type === 'all' || p.type === s.type) && (s.line === 'all' || p.line === s.line)).slice().sort((a, b) => b.available - a.available);
+    const money = (n) => '$' + Number(n).toLocaleString('en-US');
+    const seg = (opts, key) => opts.map(([id, name]) => ({ name: name, on: s[key] === id, cls: 'as-opt' + (s[key] === id ? ' is-on' : ''), pick: () => this.setState({ [key]: id }) }));
+    return {
+      loading: s.loading, hasError: !!s.error, error: s.error,
+      types: seg([['all', 'All'], ['suit', 'Suits'], ['dinner-jacket', 'Dinner jackets']], 'type'),
+      lines: seg([['all', 'Every collection'], ['Hampton', 'Hampton'], ['Madison', 'Madison']], 'line'),
+      countLine: s.catalog ? list.length + ' of ' + all.length + ' pieces' : '',
+      products: list.map((p) => {
+        const avail = p.variants.filter((v) => v.available).length;
+        const low = p.available && avail < 5;
+        return Object.assign(this.frame(p), {
+          title: p.title.replace(/ Wedding Suit$/, ''), price: money(p.price),
+          kicker: (p.line ? p.line + ' · ' : '') + (p.type === 'suit' ? 'Suit' : 'Dinner jacket'),
+          dot: FAM[p.colorFamily] || '#8C8F94', soldOut: !p.available,
+          sizeLine: !p.available ? 'Sold out' : low ? (avail === 1 ? '1 size left' : avail + ' sizes left') : 'Sizes 36S–60L', sizeCls: low ? 'as-low' : '',
+          href: 'Shop.dc.html?item=' + encodeURIComponent(p.handle),
+          aria: p.title + ', ' + money(p.price) + (p.available ? '' : ', sold out') + '. Open in the shop'
+        });
+      })
+    };
+  }
 }
 </script>
 </body>
