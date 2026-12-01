@@ -5,6 +5,14 @@
 //   GET  /api/prom/crew?code=FLMG-4827   what a crew code leads to, before joining (first names only)
 //   POST /api/prom/join   { crew_code | code, first_name, phone, email? }   join with the crew code, or take the seat a personal link holds
 //   POST /api/prom/leave  { code }                              give the seat up (frees you to join another crew)
+//   GET  /api/prom/mission?code=FLMG-4827   the crew's mission: steps, points, ride and discount
+//   POST /api/prom/look   { code, look }    the driver (with their own invite code) sets the crew's look
+//   POST /api/prom/suitup { code, score }   a rider's Suit Up score (with their invite code)
+//   GET  /api/prom/suitup/top              Suit Up's top 10 across every crew (first names and crews only)
+//
+// Points come from what the records show, so they can't be typed in. Suit Up scores are sent by
+// the game in the browser; a determined cheat could send a fake one, so the shop should check the
+// top 10 before awarding anything big (or move scoring to the server later).
 //
 // Each person can ride in one crew per prom (a school and its date); the database enforces it.
 
@@ -48,9 +56,29 @@ export function createPromApi({ db }) {
         const crew = await db.rpc('leave_prom_crew', { p_code: clean(b.code, 20) });
         return json(200, { ok: true, crew: publicCrew(crew) });
       }
+      if (path === '/api/prom/mission' && req.method === 'GET') {
+        const m = await db.rpc('crew_mission_by_code', { p_crew_code: clean(url.searchParams.get('code'), 20) });
+        if (!m) return json(404, { ok: false, code: 'bad_code', message: 'We can’t find a crew with that code.' });
+        return json(200, { ok: true, mission: m });
+      }
+      if (path === '/api/prom/look' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        const look = b.look && typeof b.look === 'object' ? { name: clean(b.look.name, 40), jacket: clean(b.look.jacket, 40), vest: clean(b.look.vest, 40), lapel: clean(b.look.lapel, 20) } : null;
+        if (!look || !look.name) return json(400, { ok: false, message: 'Pick a look first.' });
+        return json(200, { ok: true, mission: await db.rpc('set_crew_look', { p_code: clean(b.code, 20), p_look: look }) });
+      }
+      if (path === '/api/prom/suitup' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({}));
+        const score = Math.round(Number(b.score));
+        if (!Number.isFinite(score)) return json(400, { ok: false, message: 'No score to save.' });
+        return json(200, { ok: true, ...(await db.rpc('record_suit_up', { p_code: clean(b.code, 20), p_score: score })) });
+      }
+      if (path === '/api/prom/suitup/top' && req.method === 'GET') {
+        return json(200, { ok: true, top: await db.rpc('suit_up_top', { p_limit: 10 }) });
+      }
       return json(404, { ok: false, message: 'Not found.' });
     } catch (e) {
-      const known = { bad_code: 404, crew_full: 409, already_in_crew: 409, seat_taken: 409, bad_invite: 404, driver_cannot_leave: 409, missing_prom: 400, missing_leader: 400 };
+      const known = { not_driver: 403, not_rider: 403, bad_score: 400, bad_code: 404, crew_full: 409, already_in_crew: 409, seat_taken: 409, bad_invite: 404, driver_cannot_leave: 409, missing_prom: 400, missing_leader: 400 };
       if (known[e.code]) return json(known[e.code], { ok: false, code: e.code, message: e.hint || 'That didn’t work.' });
       console.error('[prom]', e.message);
       return json(502, { ok: false, message: 'Crew sign-up is having trouble right now. Please try again, or call the shop.' });

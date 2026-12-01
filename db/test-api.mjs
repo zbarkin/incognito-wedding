@@ -282,6 +282,64 @@ await test('the one-crew rule holds for codes too', async () => {
   assert(r.status === 409 && r.body.code === 'already_in_crew' && /Crew Neon Palm/.test(r.body.message), JSON.stringify(r.body));
 });
 
+console.log('Prom mission (points, ride, discount, Suit Up top 10)');
+
+let sun, sunDriver;
+const missionOf = async (code) => (await call('GET', '/api/prom/mission?code=' + code)).body.mission;
+const step = (m, id) => m.steps.find((x) => x.id === id);
+await test('a new crew starts with 100 points, in the Bug, no discount', async () => {
+  const r = await call('POST', '/api/prom/crew', { school: 'Webster High School', prom_date: '2027-05-29', crew_name: 'Crew Sunset', logo: 'sun', leader: { first_name: 'Ana', phone: '585-555-0170' }, riders: ['Bea', 'Cal'] });
+  sun = r.body.crew;
+  sunDriver = sun.members.find((m) => m.role === 'Driver').code;
+  const m = await missionOf(sun.code);
+  assert(m.points === 100 && m.tier.name === 'The Bug' && m.tier.off === 0 && m.next.name === 'Roadster', JSON.stringify(m));
+});
+
+await test('riders joining, the look and a booking add points and move the crew up a ride', async () => {
+  await call('POST', '/api/prom/join', { crew_code: sun.code, first_name: 'Bea', phone: '585-555-0171' });
+  await call('POST', '/api/prom/join', { crew_code: sun.code, first_name: 'Cal', phone: '585-555-0172' });
+  let m = await missionOf(sun.code);
+  assert(m.points === 200 && m.tier.name === 'Roadster' && m.tier.off === 5, 'after riders: ' + m.points + ' ' + m.tier.name);
+  const look = await call('POST', '/api/prom/look', { code: sunDriver, look: { name: 'Flamingo', jacket: 'pink', vest: 'yellow', lapel: 'shawl' } });
+  assert(look.status === 200 && look.body.mission.points === 300, JSON.stringify(look.body));
+  await sql(`insert into appointments (appt_kind, event_id, starts_at, minutes) values ('group_measure', $1, now() + interval '20 days', 60)`, [sun.event_id]);
+  m = await missionOf(sun.code);
+  assert(m.points === 450 && m.tier.name === 'Luxury SUV' && step(m, 'booked').done, 'after booking: ' + m.points);
+});
+
+await test('only the driver can set the look', async () => {
+  const notDriver = sun.members.find((m) => m.name === 'Bea').code;
+  assert((await call('POST', '/api/prom/look', { code: notDriver, look: { name: 'Vice' } })).status === 403);
+});
+
+await test('Suit Up scores count once per player, and the top 10 is across every crew', async () => {
+  const bea = sun.members.find((m) => m.name === 'Bea').code;
+  const cal = sun.members.find((m) => m.name === 'Cal').code;
+  const a = await call('POST', '/api/prom/suitup', { code: bea, score: 9200 });
+  assert(a.status === 200 && a.body.rank === 1, JSON.stringify(a.body));
+  await call('POST', '/api/prom/suitup', { code: bea, score: 4000 });          // a worse game doesn't count twice
+  await call('POST', '/api/prom/suitup', { code: cal, score: 7000 });
+  const m = await missionOf(sun.code);
+  // 450 + two players (2 × 25) + 1st (300) + 2nd (250)
+  assert(step(m, 'played').count === 2 && step(m, 'top10').points === 550 && m.points === 1050 && m.tier.name === 'Stretch Limo', JSON.stringify(m.points) + ' ' + m.tier.name);
+  const top = (await call('GET', '/api/prom/suitup/top')).body.top;
+  assert(top[0].name === 'Bea' && top[0].crew === 'Crew Sunset' && top[0].bonus === 300 && !JSON.stringify(top).includes('555'), JSON.stringify(top));
+});
+
+await test('a score from someone who hasn’t joined is refused', async () => {
+  const invited = (await call('POST', '/api/prom/crew', { school: 'Webster High School', prom_date: '2027-05-29', crew_name: 'Crew Wave', leader: { first_name: 'Dee', phone: '585-555-0173' }, riders: ['Eli'] })).body.crew;
+  const eli = invited.members.find((m) => m.name === 'Eli').code;
+  assert((await call('POST', '/api/prom/suitup', { code: eli, score: 99999 })).status === 403);
+});
+
+await test('when a rider leaves, their points go with them', async () => {
+  const cal = sun.members.find((m) => m.name === 'Cal').code;
+  await call('POST', '/api/prom/leave', { code: cal });
+  const m = await missionOf(sun.code);
+  // loses 50 (rider) + 25 (player) + 250 (2nd place)
+  assert(m.points === 725 && m.tier.name === 'Limo', m.points + ' ' + m.tier.name);
+});
+
 await test('the sync can\'t be triggered from outside without the secret', async () => {
   const strict = await apiFromEnv({ ...process.env, LOCAL_DB_DIR: 'memory', CRON_SECRET: 's3cret' });
   const r1 = await strict(new Request('https://shop.example/api/sync/run'));

@@ -81,7 +81,7 @@ body{margin:0;background:#F5F0E4}
 <span class="pj-ticket-crew"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="{{logo.d1}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{logo.d2}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{c.crew}}</span>
 <span class="pj-ticket-line">Driver: <strong>{{c.driver}}</strong> · {{c.school}}</span>
 <span class="pj-ticket-line">{{whenWhere}}</span>
-<span class="pj-ticket-line">Ride: <strong>{{ride.name}}</strong> · {{ride.size}} in the car</span>
+<span class="pj-ticket-line">Ride: <strong>{{ride.name}}</strong> · {{ride.pts}} points · {{ride.size}} in the car</span>
 </div>
 <div class="pj-stub" aria-label="{{ride.offLabel}}"><span>Crew</span><b>{{ride.off}}</b><span>off</span></div>
 </div>
@@ -112,7 +112,7 @@ class Component extends DCLogic {
     super(...args);
     let code = '';
     try { code = (new URLSearchParams(location.search).get('code') || '').toUpperCase(); } catch (e) {}
-    this.state = { code: code, crew: null, err: '', busy: false, joined: false, f: { name: '', phone: '' } };
+    this.state = { code: code, crew: null, mission: null, err: '', busy: false, joined: false, f: { name: '', phone: '' } };
   }
   base() {
     const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && location.port;
@@ -125,8 +125,12 @@ class Component extends DCLogic {
     if (!this.base()) { this.setState({ err: 'Joining runs on the shop’s server. Open this page on the test site.' }); return; }
     this.setState({ busy: true, err: '', joined: false });
     fetch(this.base() + '/crew?code=' + encodeURIComponent(code)).then((r) => r.json())
-      .then((d) => this.setState({ busy: false, crew: d.ok ? d.crew : null, err: d.ok ? '' : (d.message || 'We can’t find that crew.') }))
+      .then((d) => { this.setState({ busy: false, crew: d.ok ? d.crew : null, err: d.ok ? '' : (d.message || 'We can’t find that crew.') }); if (d.ok) this.loadMission(code); })
       .catch(() => this.setState({ busy: false, err: 'We couldn’t reach the shop. Please try again.' }));
+  }
+  loadMission(code) {
+    fetch(this.base() + '/mission?code=' + encodeURIComponent(code)).then((r) => r.json())
+      .then((d) => { if (d.ok) this.setState({ mission: d.mission }); }).catch(() => {});
   }
   join() {
     const s = this.state;
@@ -139,6 +143,7 @@ class Component extends DCLogic {
         if (!d.ok) { this.setState({ busy: false, err: d.message || 'That didn’t work.' }); return; }
         const riders = (d.crew.members || []).filter((m) => m.joined).map((m) => m.name);
         this.setState({ busy: false, joined: true, crew: Object.assign({}, s.crew, { size: d.crew.size, riding: d.crew.riding, riders: riders }) });
+        this.loadMission(s.crew.code);
       })
       .catch(() => this.setState({ busy: false, err: 'We couldn’t reach the shop. Please try again.' }));
   }
@@ -154,11 +159,12 @@ class Component extends DCLogic {
       dice: ['M14 14h20v20H14z', 'M19 19h.01M29 19h.01M24 24h.01M19 29h.01M29 29h.01']
     };
     const lg = LOGOS[c.logo] || LOGOS.flamingo;
-    // Same rides and DRAFT discounts as the sign-up page.
-    const R = [['The Bug', 1, 2, 0], ['Roadster', 3, 4, 5], ['Luxury SUV', 5, 6, 10], ['Limo', 7, 9, 15], ['Stretch Limo', 10, 13, 20], ['Party Bus', 14, 99, 25]];
+    // The ride and discount come from the crew's mission points (worked out on the server).
     const size = c.size || 1;
-    const i = Math.max(0, R.findIndex((r) => size >= r[1] && size <= r[2]));
-    const cur = R[i], nxt = R[i + 1];
+    const m = s.mission;
+    const pts = m ? m.points : 0;
+    const cur = m && m.tier ? [m.tier.name, 0, 0, m.tier.off] : ['The Bug', 0, 0, 0];
+    const nxt = m && m.next ? [m.next.name, m.next.min, 0, m.next.off] : null;
     const d = c.prom_date ? new Date(String(c.prom_date).slice(0, 10) + 'T12:00:00') : null;
     const when = d && !isNaN(d) ? d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : '';
     return {
@@ -171,8 +177,8 @@ class Component extends DCLogic {
       c: c,
       logo: { d1: lg[0], d2: lg[1] },
       whenWhere: [when, c.venue].filter(Boolean).join(' · ') || 'Prom 2027',
-      ride: { name: cur[0], size: size, off: cur[3] + '%', offLabel: 'Crew discount: ' + cur[3] + ' percent off for everyone in the crew',
-        nextText: nxt ? (nxt[1] - size) + ' more to upgrade to the ' + nxt[0] + ' (' + nxt[3] + '% off for everyone).' : 'Top of the line: everyone gets ' + cur[3] + '% off.' },
+      ride: { name: cur[0], size: size, pts: pts, off: cur[3] + '%', offLabel: 'Crew discount: ' + cur[3] + ' percent off for everyone in the crew',
+        nextText: pts + ' mission points. ' + (nxt ? (nxt[1] - pts) + ' more to upgrade to the ' + nxt[0] + ' (' + nxt[3] + '% off for everyone). Joining adds 50.' : 'Top of the line: everyone gets ' + cur[3] + '% off.') },
       riders: (c.riders || []).map((n) => ({ name: n })),
       canJoin: !!s.crew && !s.joined,
       joined: s.joined,
@@ -181,7 +187,7 @@ class Component extends DCLogic {
       setPhone: (e) => this.setState({ f: Object.assign({}, this.state.f, { phone: e.target.value }) }),
       join: (e) => { if (e && e.preventDefault) e.preventDefault(); this.join(); },
       joinLabel: s.busy ? 'Joining…' : 'Take my seat',
-      okText: 'You’re in ' + (c.crew || 'the crew') + '. ' + size + ' in the car now: the ' + cur[0] + ', ' + cur[3] + '% off for everyone.'
+      okText: 'You’re in ' + (c.crew || 'the crew') + '. ' + pts + ' points now: the ' + cur[0] + ', ' + cur[3] + '% off for everyone. Play Suit Up to add more.'
     };
   }
 }
