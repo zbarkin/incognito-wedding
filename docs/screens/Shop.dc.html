@@ -61,10 +61,10 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 </a>
 </sc-if>
 <nav aria-label="Main" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 22px; font-size:15px;">
-<a href="{{t.home}}" style="color:{{t.muted}}; text-decoration:none;">Weddings</a>
+<a href="{{t.wed}}" style="color:{{t.muted}}; text-decoration:none;">Weddings</a>
 <a href="{{t.prom}}" style="color:{{t.muted}}; text-decoration:none;">Prom</a>
 <a href="{{t.self}}" aria-current="page" style="color:{{t.text}}; text-decoration:none; border-bottom:2px solid {{t.accent}}; padding-bottom:2px;">Shop</a>
-<a href="Book.dc.html" style="color:{{t.muted}}; text-decoration:none;">Book a fitting</a>
+<a href="Visit.dc.html" style="color:{{t.muted}}; text-decoration:none;">Book a fitting</a>
 <button type="button" class="sh-ghost" onClick="{{openCart}}" aria-label="{{cartAria}}" style="height:44px; padding:0 16px; display:inline-flex; align-items:center; gap:10px; background:transparent; color:{{t.text}}; border:1px solid {{t.border}}; border-radius:2px; font-family:{{t.body}}; font-weight:600; font-size:14px; cursor:pointer;">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{t.brand}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>
 Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; border-radius:11px; background:{{cartBadgeBg}}; color:{{t.onAccent}}; font-size:12px; font-weight:700;">{{cartCount}}</span>
@@ -208,7 +208,7 @@ Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-b
 <div role="radiogroup" aria-labelledby="sh-size-h" style="display:flex; flex-direction:column; gap:10px;">
 <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
 <span id="sh-size-h" style="font-family:{{t.body}}; font-stretch:125%; font-weight:600; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:{{t.muted}};">Size · {{detail.sizeName}}</span>
-<a href="Measure.dc.html" style="font-size:13px; color:{{t.brand}};">Not sure? Measure online</a>
+<a href="Visit.dc.html?type=fitting" style="font-size:13px; color:{{t.brand}};">Not sure? Book a fitting</a>
 </div>
 <sc-for list="{{detail.sizeRows}}" as="row" hint-placeholder-count="3">
 <div style="display:flex; flex-direction:column; gap:6px;">
@@ -225,7 +225,7 @@ Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-b
 
 <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
 <button type="button" class="{{k.btn}}" onClick="{{detail.add}}" disabled="{{detail.addDisabled}}" style="{{detail.addStyle}}"><sc-if value="{{k.on}}" hint-placeholder-val="{{false}}"><span class="kk-dot" aria-hidden="true"></span></sc-if>{{detail.addLabel}}</button>
-<a href="Book.dc.html" class="{{k.leader}}" style="{{k.bookStyle}}">Book a fitting</a>
+<a href="Visit.dc.html" class="{{k.leader}}" style="{{k.bookStyle}}">Book a fitting</a>
 </div>
 <span aria-live="polite" style="font-size:14px; color:{{detail.noteColor}};">{{detail.note}}</span>
 </div>
@@ -335,7 +335,7 @@ class Component extends DCLogic {
     const T = {
       kodak: {
         kicker: 'The shop', title: 'SUITS TO OWN', sub: 'The wedding suits and dinner jackets we fit in Penfield, to buy and keep. Order online, then come in and we’ll tailor it to you.',
-        home: 'Main.dc.html', prom: 'PromKodak.dc.html', self: 'Shop.dc.html', scheme: 'dark', radius: '2px', kit: true,
+        home: 'Home.dc.html', wed: 'ShopWedding.dc.html', prom: 'PromBirchMiami.dc.html', self: 'Shop.dc.html', scheme: 'dark', radius: '2px', kit: true,
         bg: '#121110', bar: '#0C0B0A', line: '#2E2923', line2: '#38322A', brand: '#C9A66B', brandDim: '#8C7247', red: '#E86A5E', text: '#EEE7D9', muted: '#A39A8B',
         border: '#4A4237', accent: '#C29E62', onAccent: '#15130F', field: '#0F0E0D', panel: '#1A1816', desc: '#D9D2C2', note: '#7E7668', disabled: '#5E574C', ring: 'rgba(238,231,217,.3)',
         head: 'norman-stencil-fat, Rokkitt, serif', headWeight: 800, display: 'Rokkitt, serif', body: 'Archivo, sans-serif',
@@ -343,7 +343,7 @@ class Component extends DCLogic {
       },
       birch: {
         kicker: 'The collection', title: 'Dressed for the occasion.', sub: 'Our wedding suits and dinner jackets, to buy and keep. Order here, then come to Penfield for the final fit.',
-        home: 'SilverBirchSignup.dc.html', prom: 'PromBirch.dc.html', self: 'ShopBirch.dc.html', scheme: 'dark', radius: '0', kit: false,
+        home: 'SilverBirchSignup.dc.html', wed: 'SilverBirchSignup.dc.html', prom: 'PromBirch.dc.html', self: 'ShopBirch.dc.html', scheme: 'dark', radius: '0', kit: false,
         bg: '#0A0A0B', bar: '#050506', line: '#2E2F31', line2: '#2E2F31', brand: '#C9A24B', brandDim: '#6B6E71', red: '#E0584C', text: '#F4F1EA', muted: '#B9BDBF',
         border: '#3A3B3E', accent: '#C9A24B', onAccent: '#0A0A0B', field: '#111112', panel: '#111112', desc: '#D7D9DA', note: '#8F9396', disabled: '#4A4B4E', ring: 'rgba(244,241,234,.3)',
         head: 'cesso, Plaster, Jost, sans-serif', headWeight: 400, display: 'Jost, sans-serif', body: 'Jost, sans-serif',
@@ -351,7 +351,7 @@ class Component extends DCLogic {
       },
       park: {
         kicker: 'The wardrobe', title: 'The Wardrobe', sub: 'Evening and wedding dress from our own rail, to purchase and keep. Order here, and we shall finish the fit in Penfield.',
-        home: 'TuxedoParkSignup.dc.html', prom: 'PromPark.dc.html', self: 'ShopPark.dc.html', scheme: 'dark', radius: '0', kit: false,
+        home: 'TuxedoParkSignup.dc.html', wed: 'TuxedoParkSignup.dc.html', prom: 'PromPark.dc.html', self: 'ShopPark.dc.html', scheme: 'dark', radius: '0', kit: false,
         bg: '#13241D', bar: '#0E1B16', line: '#2F463A', line2: '#2F463A', brand: '#C6A867', brandDim: '#8F7440', red: '#E0806F', text: '#F2EAD8', muted: '#A9B39F',
         border: '#3D5A4B', accent: '#C6A867', onAccent: '#1F1A14', field: '#0E1B16', panel: '#0E1B16', desc: '#E2D9C4', note: '#8C9A88', disabled: '#4E6357', ring: 'rgba(242,234,216,.35)',
         head: "vivaldi-mn, 'Playfair Display', Georgia, serif", headWeight: 400, display: "'Playfair Display', Georgia, serif", body: "'EB Garamond', Georgia, serif",
