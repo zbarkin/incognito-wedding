@@ -42,9 +42,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 .hm-half + .hm-half{border-left:1px solid var(--line)}
 /* The store half: the shop floor behind a cream wash, solid where the words are and clearing
    toward the counter on the right. */
-.hm-store-photo{position:absolute;inset:0;background:url(../art/store-racks.webp) 60% 42% / cover no-repeat;transition:transform .8s}
-.hm-store-wash{position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,241,234,.97) 0%,rgba(244,241,234,.94) 52%,rgba(244,241,234,.55) 74%,rgba(244,241,234,.08) 100%)}
-.hm-store-half:hover .hm-store-photo{transform:scale(1.02)}
+.hm-storefront{position:absolute;right:4%;bottom:0;width:min(40%,300px);height:auto;pointer-events:none;transition:transform .8s;transform-origin:right bottom}
+.hm-store-half:hover .hm-storefront{transform:scale(1.02)}
 .hm-depts{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
 .hm-frame{display:flex;flex-direction:column;text-decoration:none;transition:filter .25s}
 .hm-frame:hover{filter:brightness(1.06)}
@@ -56,8 +55,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 .hm-svc > div:nth-child(even){padding:22px 0 22px 28px;border-left:1px solid var(--line)}
 @media (max-width:1080px){.hm-depts{grid-template-columns:repeat(2,1fr)}.hm-store{grid-template-columns:1fr}}
 @media (max-width:820px){.hm-split{grid-template-columns:1fr}.hm-half{min-height:0;padding:40px 22px}.hm-half + .hm-half{border-left:0;border-top:1px solid var(--line)}.hm-wrap{padding-left:20px;padding-right:20px}.hm-nav-links{display:none !important}.hm-hero-fig{display:none}
-  .hm-store-wash{background:linear-gradient(180deg,rgba(244,241,234,.9) 0%,rgba(244,241,234,.8) 55%,rgba(244,241,234,.55) 100%)}}
-@media (prefers-reduced-motion:reduce){.hm-store-photo{transition:none}}
+  .hm-storefront{display:none}}
+@media (prefers-reduced-motion:reduce){.hm-storefront{transition:none}}
 @media (max-width:560px){.hm-depts{grid-template-columns:1fr}.hm-svc{grid-template-columns:1fr}.hm-svc > div:nth-child(even){padding-left:0;border-left:0}.hm-h1{font-size:40px !important}.hm-h1 br{display:none}}
 @media (prefers-reduced-motion:reduce){.hm-fig,.hm-frame{transition:none}}
 </style>
@@ -90,11 +89,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 
 <section aria-label="Two ways to shop" class="hm-split">
 <a class="hm-half hm-store-half" href="#store">
-<span class="hm-store-photo" role="img" aria-label="Inside the shop on Penfield Road: two long racks of suit jackets in every colour above an old wood floor"></span>
-<span class="hm-store-wash" aria-hidden="true"></span>
+<img class="hm-storefront" src="../art/storefront.webp" width="526" height="661" alt="The Incognito shopfront on Penfield Road: a two-storey clapboard building with the Incognito sign over the door">
 <span style="position:relative; display:flex; justify-content:space-between; gap:12px; font-weight:600; font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);"><span>In person</span><span style="color:var(--gold);">1823 Penfield Rd</span></span>
 <h1 class="hm-title hm-h1" style="position:relative; margin-top:18px; font-size:56px;">Visit us in person<br> at our shop on<br> Penfield Road</h1>
-<p style="position:relative; margin:0; max-width:410px; font-size:18px; line-height:1.55; color:var(--muted);">Suits and tuxedos to rent or buy. Our staff has been fitting and altering them here since 1985. Come in, get measured, and leave looking sharp.</p>
+<p style="position:relative; margin:0; max-width:340px; font-size:18px; line-height:1.55; color:var(--muted);">Suits and tuxedos to rent or buy. Our staff has been fitting and altering them here since 1985. Come in, get measured, and leave looking sharp.</p>
 <span style="position:relative; display:inline-flex; align-self:flex-start; align-items:center; gap:10px; padding:8px 14px; border:1px solid var(--line); background:#FBF9F4; font-size:14px;"><span aria-hidden="true" style="width:8px; height:8px; border-radius:50%; background:{{open.dot}};"></span>{{open.text}}</span>
 <span style="position:relative; margin-top:auto;"><span class="hb">Visit the store</span></span>
 </a>
