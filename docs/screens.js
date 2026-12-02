@@ -7,6 +7,7 @@ window.SCREEN_GROUPS = [
     ['aperitif', 'ShopAperitif', 'Aperitif · lookbook and shop', 'The first department: four looks for day one, the suits to buy, and the Finger Lakes guide (placeholders)'],
     ['rehearsal', 'ShopRehearsal', 'Rehearsal · lookbook and shop', 'The second department: four looks for the night before, the suits to buy, and the dress codes decoded'],
     ['wedding', 'ShopWedding', 'Wedding · three ways in', 'The third department: getting married, in the wedding, or attending'],
+    ['honeymoon', 'ShopHoneymoon', 'Honeymoon · lookbook and shop', 'The fourth department: four looks for the getaway, the suits to buy, what to pack and what to wear by destination (first draft)'],
     ['wedding-couple', 'WeddingCouple', 'Wedding · I’m getting married', 'Looks for the groom, how registering works, and suits to buy'],
     ['wedding-party', 'WeddingParty', 'Wedding · I’m in the wedding', 'Join the party, the four steps, looks and roles'],
     ['wedding-guest', 'WeddingGuest', 'Wedding · I’m attending', 'Dress codes, guest looks and suits to buy'],
