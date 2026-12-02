@@ -15,7 +15,7 @@ async function test(name, fn) {
   catch (e) { failed++; console.log('  FAIL ' + name + '\n       ' + String(e.stack || e).split('\n').slice(0, 3).join('\n       ')); }
 }
 const assert = (c, m) => { if (!c) throw new Error(m || 'assertion failed'); };
-function next(w, after = 3) { const d = new Date(); d.setDate(d.getDate() + after); while (d.getDay() !== w) d.setDate(d.getDate() + 1); return d.toISOString().slice(0, 10); }
+function next(w, after = 3) { const d = new Date(); d.setDate(d.getDate() + after); while (d.getDay() !== w) d.setDate(d.getDate() + 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
 const sat = next(6);
 
 async function serve(pg, port) {

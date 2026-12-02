@@ -13,10 +13,11 @@ async function rejects(p, re) {
   throw new Error('expected an error');
 }
 // The next date (at least 3 days out, so notice rules pass) that falls on weekday w (0 = Sunday).
+// Written as the local calendar date: in the evening the UTC date is already tomorrow.
 function next(w, after = 3) {
   const d = new Date(); d.setDate(d.getDate() + after);
   while (d.getDay() !== w) d.setDate(d.getDate() + 1);
-  return d.toISOString().slice(0, 10);
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 const sat = next(6), tue = next(2), mon = next(1);
 
