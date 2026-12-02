@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>The Shop · Incognito</title>
+<title>The shop · Incognito Menswear &amp; Tux Shop</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../dc-lite.js"></script>
 <script src="../../shop/commerce.js"></script>
@@ -11,7 +11,7 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="https://use.typekit.net/euq1ofl.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Rokkitt:wght@400;600;700&amp;family=Jost:wght@300;400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Pinyon+Script&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Rokkitt:wght@400;600;700&amp;family=Jost:wght@300;400;500;600;700&amp;family=Plaster&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Pinyon+Script&amp;display=swap">
 <link rel="stylesheet" href="../../kodak-kit.light.css">
 <style>
 body{margin:0}
@@ -24,6 +24,30 @@ body{margin:0}
 .sh-size:not([disabled]):hover{border-color:#B08D55 !important}
 a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #B08D55;outline-offset:3px}
 @media (prefers-reduced-motion: reduce){.sh-card .sh-swap{transition:none}}
+/* The final-style shop: the site's shell, on cream. */
+:root{--ink:#0A0A0B;--cream:#1E1A15;--sand:#433A2F;--line:#D5C9B2;--muted:#655C4F;--gold:#8A6F33;--gold-hi:#9D7B2F;--red:#C9473D}
+.hm-wrap{max-width:1280px;margin:0 auto;box-sizing:border-box;padding-left:32px;padding-right:32px}
+.hm-edge{display:flex;justify-content:space-between;gap:16px;overflow:hidden;white-space:nowrap;font:600 10px/1 Jost,sans-serif;letter-spacing:.32em}
+.hm-title{margin:0;font-family:Cesso,cesso,Plaster,Jost,sans-serif;font-weight:400;line-height:.98}
+.hb{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;border:0;border-radius:0;cursor:pointer;text-decoration:none;
+  font:600 13px/1.15 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;background:var(--b-bg,#F4EEE1);color:var(--b-fg,#1E1A15);transition:background .2s,color .2s}
+.hb:hover{background:var(--b-hov,#C9A24B);color:var(--b-hfg,#0A0A0B)}
+.hb.is-small{min-height:44px;padding:0 18px;font-size:12px;letter-spacing:.18em}
+.hb-line{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;box-sizing:border-box;border:1px solid var(--l-c,#EBE6DA);border-radius:0;cursor:pointer;text-decoration:none;
+  font:600 12px/1.1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--l-c,#0A0A0B);background:transparent;transition:background .2s,color .2s}
+.hb-line:hover{background:var(--l-c,#F4EEE1);color:var(--l-h,#1E1A15)}
+.hm-link{color:var(--ink);font-weight:500;text-decoration:underline;text-decoration-color:var(--gold-hi);text-decoration-thickness:1px;text-underline-offset:5px}
+.hm-link:hover{text-decoration-color:var(--ink)}
+.shf a:focus-visible,.shf button:focus-visible,.shf select:focus-visible,.shf input:focus-visible,.shf summary:focus-visible{outline-color:#EBE6DA}
+.shf .sh-ghost:hover,.shf .sh-size:not([disabled]):hover{border-color:#EBE6DA !important}
+.shf .kk-mount{box-shadow:0 10px 22px rgba(243,236,221,0.22),0 1px 3px rgba(243,236,221,0.18),inset 0 0 0 1px rgba(243,236,221,0.08)}
+.shf .hb[disabled]{opacity:.4;cursor:not-allowed;background:#F4EEE1;color:#1E1A15}
+.shf-cart{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px;box-sizing:border-box;background:transparent;border:1px solid var(--ink);color:var(--ink);font:600 12px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s}
+.shf-cart:hover{background:var(--ink);color:var(--cream)}
+.shf-count{min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border-radius:10px;background:var(--ink);color:var(--cream);font:700 11px/1 Jost,sans-serif;letter-spacing:0}
+.shf-cart:hover .shf-count{background:var(--cream);color:var(--ink)}
+@media (max-width:820px){.hm-wrap{padding-left:20px;padding-right:20px}.hm-nav-links{display:none !important}}
+@media (max-width:640px){.sh-main{padding:32px 20px 56px !important}.shf .sh-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:22px 12px !important}.shf .kk-mount{padding:9px 9px 48px !important}.shf .kk-mount-hand{font-size:12.5px;left:10px;right:16px;bottom:9px}.shf-cart{height:44px}}
 </style>
 </helmet>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute; width:0; height:0; overflow:hidden;">
@@ -36,11 +60,31 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 <linearGradient id="mk-linen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9AE95"></stop><stop offset=".45" stop-color="#E8DFC9"></stop><stop offset="1" stop-color="#A69A7E"></stop></linearGradient>
 </defs>
 </svg>
-<div style="min-height:100vh; background:{{t.bg}}; color:{{t.text}}; font-family:{{t.body}}; color-scheme:{{t.scheme}}; display:flex; flex-direction:column;">
+<div class="{{t.cls}}" style="min-height:100vh; background:{{t.bg}}; color:{{t.text}}; font-family:{{t.body}}; color-scheme:{{t.scheme}}; display:flex; flex-direction:column;">
 
+<sc-if value="{{lg.final}}" hint-placeholder-val="{{true}}">
+<style>.nvm{position:relative}.nvm-btn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;box-sizing:border-box;border:1px solid var(--ink);color:var(--ink);background:transparent;cursor:pointer;list-style:none;transition:background .2s,color .2s}.nvm-btn::-webkit-details-marker{display:none}.nvm-btn:hover,.nvm[open] .nvm-btn{background:var(--ink);color:var(--cream)}.nvm-ic{transition:transform .2s}.nvm[open] .nvm-ic{transform:rotate(180deg)}.nvm-panel{position:absolute;right:0;top:calc(100% + 14px);z-index:70;width:min(980px,calc(100vw - 48px));box-sizing:border-box;display:grid;grid-template-columns:1.1fr 1fr 1.1fr 1fr;gap:28px;padding:28px;background:var(--cream);border:1px solid var(--line);box-shadow:0 24px 48px rgba(60,45,25,0.049)}.nvm-col{display:flex;flex-direction:column;gap:2px;min-width:0}.nvm-h{font:600 11px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}.nvm-sub{font-size:12px;color:var(--muted);margin:-4px 0 4px}.nvm-a{display:flex;flex-direction:column;gap:1px;padding:7px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid transparent}.nvm-a b{font-size:15px;font-weight:500}.nvm-a b i{font-style:normal;font:600 11px Jost,sans-serif;letter-spacing:.12em;color:var(--gold);margin-right:10px}.nvm-a span{font-size:12px;color:var(--muted)}.nvm-a:hover b{text-decoration:underline;text-underline-offset:3px}.nvm-rule{display:block;height:1px;background:var(--line);margin:8px 0}.nvm-custom{display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--ink);color:var(--cream);text-decoration:none}.nvm-custom .nvm-h{color:#87672F}.nvm-custom b{font-size:26px;font-weight:400;line-height:1.05}.nvm-custom > span:nth-of-type(2){flex:1 1 auto;font-size:14px;line-height:1.5;color:#685A49}.nvm-go{font-size:13px;font-weight:600;border-bottom:1px solid #B08D55;align-self:flex-start;padding-bottom:2px}@media (max-width:960px){.nvm-panel{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.nvm-btn{width:44px;height:44px}.nvm-panel{top:calc(100% + 10px);width:calc(100vw - 32px);max-height:calc(100vh - 140px);overflow:auto;grid-template-columns:1fr;gap:20px;padding:20px}}</style>
+<header class="hm-menu" style="border-bottom:1px solid var(--line); position:sticky; top:0; z-index:20; background:var(--cream);">
+<div class="hm-wrap" style="padding-top:18px; padding-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 28px;">
+<a href="Home.dc.html" aria-label="Incognito Menswear and Tux Shop, home" style="display:flex; align-items:stretch; text-decoration:none;">
+<span style="display:flex; align-items:center; padding:6px 0;"><svg role="img" aria-label="Incognito Menswear and Tux Shop" viewBox="-4 0 539 141.51" style="display:block; height:52px; width:auto; overflow:visible; --lg-bg:#F4F1EA;"><text transform="translate(0 69.19) scale(1.14 1)" style="fill:#0A0A0B; font-family:cesso, Plaster, Jost, sans-serif; font-size:79.08px; letter-spacing:-.04em; white-space:pre;" xml:space="preserve">INCOGN   TO</text><polygon fill="#7A1318" points="357.86 10.51 383.03 10.51 370.44 22.7 357.86 10.51"></polygon><polygon fill="#7A1318" points="368.54 134.86 357.86 96.53 370.57 22.7 380.23 99.97 368.54 134.86"></polygon><polygon style="fill:#0A0A0B;" points="335.31 9.94 321.65 31.46 321.83 9.94 335.31 9.94"></polygon><polygon style="fill:var(--lg-bg);" points="412.79 7.11 391.56 33.58 392.7 6.76 412.79 7.11"></polygon><polygon style="fill:#0A0A0B;" points="399.94 9.94 410.51 30.21 423.55 9.94 399.94 9.94"></polygon><text transform="translate(237.19 102.61)" style="fill:#0A0A0B; font-family:cesso, Plaster, Jost, sans-serif; font-size:24px;"><tspan x="0" y="0">Mens</tspan><tspan x="63.29" y="0" style="letter-spacing:-.05em;">w</tspan><tspan x="80.28" y="0">ear</tspan><tspan x="152.16" y="0" style="letter-spacing:-.05em;">T</tspan><tspan x="165.07" y="0">ux Shop</tspan></text><text transform="translate(362.4 101.36)" fill="#FFFFFF" font-family="cesso, Plaster, Jost, sans-serif" font-size="18">&amp;</text></svg></span>
+</a>
+<nav aria-label="Main" style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 26px;">
+<span class="hm-nav-links" style="display:flex; gap:26px;">
+<a href="Home.dc.html#visit" class="hm-link" style="font-size:15px;">The store</a>
+<a href="Home.dc.html#shop" class="hm-link" style="font-size:15px;">Shop online</a>
+<a href="ShopWedding.dc.html" class="hm-link" style="font-size:15px;">Wedding parties</a>
+</span>
+<a href="Visit.dc.html" class="hb is-small">Book a visit</a><details class="nvm"><summary class="nvm-btn" aria-label="Site menu" title="Site menu"><svg class="nvm-ic" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M5 9l7 7 7-7"></path></svg></summary><div class="nvm-panel"><div class="nvm-col"><span class="nvm-h">Wedding</span><a class="nvm-a" href="ShopWedding.dc.html"><b>The wedding</b><span>Three ways in</span></a><a class="nvm-a" href="WeddingCouple.dc.html"><b>I’m getting married</b></a><a class="nvm-a" href="WeddingParty.dc.html"><b>I’m in the wedding</b></a><a class="nvm-a" href="WeddingGuest.dc.html"><b>I’m attending</b></a><a class="nvm-a" href="WedRegister.dc.html"><b>Register a wedding party</b></a><a class="nvm-a" href="WedStatus.dc.html"><b>Party status</b></a></div><div class="nvm-col"><span class="nvm-h">Prom</span><a class="nvm-a" href="PromBirchMiami.dc.html"><b>Your crew</b><span>Start a crew or join one</span></a><a class="nvm-a" href="PromLook.dc.html"><b>The looks</b><span>Nine looks, or build your own</span></a></div><div class="nvm-col"><span class="nvm-h">The shop</span><span class="nvm-sub">By department</span><a class="nvm-a" href="ShopAperitif.dc.html"><b><i>01</i>Aperitif</b><span>Welcome drinks</span></a><a class="nvm-a" href="ShopRehearsal.dc.html"><b><i>02</i>Rehearsal</b><span>The night before</span></a><a class="nvm-a" href="ShopWedding.dc.html"><b><i>03</i>Wedding</b><span>The day</span></a><a class="nvm-a" href="Home.dc.html#shop"><b><i>04</i>Honeymoon</b><span>The getaway</span></a><span class="nvm-rule" aria-hidden="true"></span><a class="nvm-a" href="ServiceSuits.dc.html"><b>Buy a suit</b><span>Suits on hand, ready to tailor</span></a></div><a class="nvm-custom" href="ServicePrivate.dc.html"><span class="nvm-h">Custom</span><b class="hm-title">Build out your wardrobe</b><span>Custom suits and private appointments with a style expert.</span><span class="nvm-go">Book a private appointment →</span></a></div></details>
+<button type="button" class="shf-cart" onClick="{{openCart}}" aria-label="{{cartAria}}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>Cart<span class="shf-count">{{cartCount}}</span></button>
+</nav>
+</div>
+</header>
+</sc-if>
+<sc-if value="{{lg.legacy}}" hint-placeholder-val="{{false}}">
 <header style="background:{{t.bar}}; border-bottom:1px solid {{t.line}}; position:sticky; top:0; z-index:20;">
 <div style="max-width:1280px; margin:0 auto; box-sizing:border-box; padding:14px 32px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 24px;">
-<sc-if value="{{lg.kodak}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{lg.kodak}}" hint-placeholder-val="{{false}}">
 <a href="{{t.home}}" aria-label="Incognito Menswear and Tux Shop" style="display:flex; align-items:stretch; text-decoration:none;">
 <span style="display:flex; border:1px solid {{t.brand}}; padding:3px;">
 <span style="display:flex; flex-direction:column; align-items:center; border:1px solid {{t.brand}}; padding:4px 10px 3px;"><svg role="img" aria-label="Incognito Menswear and Tux Shop" viewBox="0 0 505 136.55" style="display:block; height:44px; width:auto; overflow:visible; --lg-bg:{{t.bar}};"><text transform="translate(0 73.4) scale(1.14 1)" style="fill:{{t.text}}; font-family:Norman, norman, norman-stencil, Rokkitt, serif; font-weight:700; font-size:79.08px;"><tspan x="0" y="0" xml:space="preserve">INCOGN   </tspan><tspan x="326.98" y="0">T</tspan><tspan x="369.07" y="0">O</tspan></text><polygon fill="#7A1318" points="337.76 5.55 362.94 5.55 350.35 17.74 337.76 5.55"></polygon><polygon fill="#7A1318" points="348.44 129.9 337.76 91.57 350.48 17.74 360.14 95.01 348.44 129.9"></polygon><polygon style="fill:{{t.text}};" points="324.34 6.25 311.12 27.08 311.3 5.55 324.34 6.25"></polygon><polygon style="fill:var(--lg-bg);" points="392.7 2.15 371.47 28.62 372.6 1.8 392.7 2.15"></polygon><polygon style="fill:{{t.text}};" points="372.49 5.48 376.99 22.74 390.03 6.22 372.49 5.48"></polygon><polygon style="fill:var(--lg-bg);" points="367.59 31.84 390.03 11.65 389.33 26.52 367.59 31.84"></polygon><text transform="translate(229.02 98.2)" style="fill:{{t.text}}; font-family:Norman, norman, norman-stencil, Rokkitt, serif; font-weight:700; font-size:24px;"><tspan x="0" y="0">Mens</tspan><tspan x="49.57" y="0">w</tspan><tspan x="67.27" y="0">ear</tspan><tspan x="139.01" y="0" style="letter-spacing:-.04em;">T</tspan><tspan x="151.06" y="0">ux Shop</tspan></text><text transform="translate(343.64 99.3)" fill="#FFFFFF" font-family="Norman, norman, norman-stencil, Rokkitt, serif" font-weight="700" font-size="18">&amp;</text></svg>
@@ -64,7 +108,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 <a href="{{t.wed}}" style="color:{{t.muted}}; text-decoration:none;">Weddings</a>
 <a href="{{t.prom}}" style="color:{{t.muted}}; text-decoration:none;">Prom</a>
 <a href="{{t.self}}" aria-current="page" style="color:{{t.text}}; text-decoration:none; border-bottom:2px solid {{t.accent}}; padding-bottom:2px;">Shop</a>
-<a href="Visit.dc.html" style="color:{{t.muted}}; text-decoration:none;">Book a fitting</a>
+<a href="{{t.book}}" style="color:{{t.muted}}; text-decoration:none;">Book a fitting</a>
 <button type="button" class="sh-ghost" onClick="{{openCart}}" aria-label="{{cartAria}}" style="height:44px; padding:0 16px; display:inline-flex; align-items:center; gap:10px; background:transparent; color:{{t.text}}; border:1px solid {{t.border}}; border-radius:2px; font-family:{{t.body}}; font-weight:600; font-size:14px; cursor:pointer;">
 <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{t.brand}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7Z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg>
 Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-box; display:inline-flex; align-items:center; justify-content:center; border-radius:11px; background:{{cartBadgeBg}}; color:{{t.onAccent}}; font-size:12px; font-weight:700;">{{cartCount}}</span>
@@ -72,8 +116,9 @@ Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-b
 </nav>
 </div>
 </header>
+</sc-if>
 
-<main style="flex:1 0 auto; width:100%; max-width:1280px; margin:0 auto; box-sizing:border-box; padding:48px 32px 72px; display:flex; flex-direction:column; gap:28px;">
+<main class="sh-main" style="flex:1 0 auto; width:100%; max-width:1280px; margin:0 auto; box-sizing:border-box; padding:48px 32px 72px; display:flex; flex-direction:column; gap:28px;">
 <sc-if value="{{paidNote}}" hint-placeholder-val="{{false}}">
 <p role="status" style="margin:0; padding:14px 16px; border:1px solid {{t.brand}}; color:{{t.text}}; font-size:15px; line-height:1.5;">{{paidNote}}</p>
 </sc-if>
@@ -144,7 +189,7 @@ Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-b
 </sc-if>
 </sc-if>
 
-<section aria-label="Products" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap:28px 22px;">
+<section aria-label="Products" class="sh-grid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap:28px 22px;">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="8">
 <article class="sh-card" style="display:flex; flex-direction:column; gap:12px; min-width:0;">
 <div class="{{k.mount}}" style="{{k.mountStyle}}">
@@ -153,15 +198,15 @@ Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-b
 <img class="sh-swap" src="{{p.swatch}}" alt="" loading="lazy" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:{{t.stage}};">
 <sc-if value="{{p.soldOut}}" hint-placeholder-val="{{false}}"><sc-if value="{{k.on}}" hint-placeholder-val="{{true}}"><span class="kk-dx is-out" style="position:absolute; left:10px; top:10px; z-index:1;">Sold out</span></sc-if><sc-if value="{{k.off}}" hint-placeholder-val="{{false}}"><span style="position:absolute; left:10px; top:10px; padding:5px 9px; background:{{t.onAccent}}; color:{{t.text}}; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;">Sold out</span></sc-if></sc-if>
 </button>
-<sc-if value="{{k.on}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{k.print}}" hint-placeholder-val="{{true}}">
 <button type="button" class="kk-mount-hand" onClick="{{p.open}}" tabindex="-1" aria-hidden="true" style="padding:0; background:none; border:0; text-align:left; white-space:normal; text-overflow:clip; line-height:1.15; cursor:pointer;">{{p.title}} · {{p.price}}</button>
 <span class="kk-mount-print" aria-hidden="true">INCOGNITO PROCESSING · PENFIELD NY</span>
 </sc-if>
 </div>
 <div style="display:flex; flex-direction:column; gap:4px;">
 <span style="font-family:{{t.body}}; font-stretch:125%; font-weight:600; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:{{t.muted}};">{{p.kicker}}</span>
-<sc-if value="{{k.off}}" hint-placeholder-val="{{false}}"><button type="button" class="sh-name" onClick="{{p.open}}" style="padding:0; background:none; border:0; text-align:left; color:{{t.text}}; font-family:{{t.display}}; font-weight:600; font-size:22px; line-height:1.15; cursor:pointer;">{{p.title}}</button></sc-if>
-<span style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:15px;"><sc-if value="{{k.off}}" hint-placeholder-val="{{false}}"><span style="font-weight:700; font-variant-numeric:tabular-nums;">{{p.price}}</span></sc-if><span aria-hidden="true" style="width:12px; height:12px; border-radius:50%; background:{{p.dot}}; border:1px solid {{t.ring}};"></span><span class="{{p.sizeCls}}" style="{{p.sizeStyle}}">{{p.sizeLine}}</span></span>
+<sc-if value="{{k.plain}}" hint-placeholder-val="{{false}}"><button type="button" class="sh-name" onClick="{{p.open}}" style="padding:0; background:none; border:0; text-align:left; color:{{t.text}}; font-family:{{t.display}}; font-weight:600; font-size:22px; line-height:1.15; cursor:pointer;">{{p.title}}</button></sc-if>
+<span style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; font-size:15px;"><sc-if value="{{k.plain}}" hint-placeholder-val="{{false}}"><span style="font-weight:700; font-variant-numeric:tabular-nums;">{{p.price}}</span></sc-if><span aria-hidden="true" style="width:12px; height:12px; border-radius:50%; background:{{p.dot}}; border:1px solid {{t.ring}};"></span><span class="{{p.sizeCls}}" style="{{p.sizeStyle}}">{{p.sizeLine}}</span></span>
 </div>
 </article>
 </sc-for>
@@ -169,6 +214,17 @@ Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-b
 
 <p style="margin:0; font-size:13px; line-height:1.5; color:{{t.note}}; max-width:760px;">{{previewNote}}</p>
 </main>
+<sc-if value="{{lg.final}}" hint-placeholder-val="{{true}}">
+<footer style="border-top:1px solid var(--line); background:var(--sand);">
+<style>.smap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 32px;padding-top:44px;padding-bottom:36px;border-bottom:1px solid var(--line)}.smap-col{display:flex;flex-direction:column;gap:9px;min-width:0}.smap-h{font:600 11px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}.smap a{color:inherit;text-decoration:none;font-size:14px;line-height:1.35}.smap a:hover{text-decoration:underline;text-underline-offset:3px}.smap-all{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:13px}.smap-all a{font-weight:600;font-size:13px}@media (max-width:900px){.smap{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:560px){.smap{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}}</style><nav class="hm-wrap smap" aria-label="Site map"><div class="smap-col"><span class="smap-h">Wedding</span><a href="ShopWedding.dc.html">The wedding</a><a href="WeddingCouple.dc.html">I’m getting married</a><a href="WeddingParty.dc.html">I’m in the wedding</a><a href="WeddingGuest.dc.html">I’m attending</a><a href="WedRegister.dc.html">Register a wedding party</a><a href="WedStatus.dc.html">Party status</a></div><div class="smap-col"><span class="smap-h">Prom</span><a href="PromBirchMiami.dc.html">Your crew</a><a href="PromLook.dc.html">The looks</a><a href="PromGameMiami.dc.html">Suit Up</a></div><div class="smap-col"><span class="smap-h">The shop</span><a href="ShopAperitif.dc.html">01 Aperitif</a><a href="ShopRehearsal.dc.html">02 Rehearsal</a><a href="ShopWedding.dc.html">03 Wedding</a><a href="Home.dc.html#shop">04 Honeymoon</a><a href="ServiceSuits.dc.html">Buy a suit</a><a href="Deals.dc.html">Shop our deals</a><a href="Shop.dc.html">The full shop</a></div><div class="smap-col"><span class="smap-h">In the store</span><a href="ServiceRental.dc.html">Tux and suit rental</a><a href="ServiceAlterations.dc.html">Fittings and alterations</a><a href="Visit.dc.html">Book a visit</a><a href="Home.dc.html#visit">The store</a></div><div class="smap-col"><span class="smap-h">Custom</span><a href="ServicePrivate.dc.html">Private and custom appointments</a><a href="Visit.dc.html?type=custom">Start a custom suit</a></div><div class="smap-all"><a href="SiteMap.dc.html">Full site map →</a><a href="tel:+15855867846">(585) 586-7846</a></div></nav>
+<div class="hm-wrap" style="padding-top:28px; padding-bottom:28px; display:flex; flex-wrap:wrap; gap:12px 40px; justify-content:space-between; font-size:13px; line-height:1.6; color:var(--muted);">
+<span>Incognito Menswear &amp; Tux Shop · 1823 Penfield Rd, Penfield, NY 14526</span>
+<span>Mon, Wed, Thu 12–7 · Fri &amp; Sat 10–5 · Sun 12–5 · Tue closed</span>
+<a href="tel:+15855867846" style="color:var(--ink); text-decoration:none; font-weight:600;">(585) 586-7846</a>
+</div>
+<div class="hm-wrap hm-edge" style="padding-top:0; padding-bottom:14px; color:var(--gold);" aria-hidden="true"><span>INCOGNITO 400</span><span>▶ END OF ROLL</span><span>SINCE 1985</span></div>
+</footer>
+</sc-if>
 
 <sc-if value="{{detail.show}}" hint-placeholder-val="{{false}}">
 <div onClick="{{closeAll}}" style="position:fixed; inset:0; z-index:40; background:rgba(243,236,221,0.72);"></div>
@@ -189,7 +245,7 @@ Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-b
 <div style="flex:1 1 360px; min-width:0; display:flex; flex-direction:column; gap:18px;">
 <div style="display:flex; flex-direction:column; gap:8px;">
 <span style="font-family:{{t.body}}; font-stretch:125%; font-weight:600; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:{{t.brand}};">{{detail.kicker}}</span>
-<h2 id="sh-d-title" style="margin:0; font-family:{{t.display}}; font-weight:700; font-size:32px; line-height:1.1;">{{detail.title}}</h2>
+<h2 id="sh-d-title" style="margin:0; font-family:{{t.display}}; font-weight:{{t.dW}}; font-size:32px; line-height:1.1;">{{detail.title}}</h2>
 <span style="font-size:22px; font-weight:700; font-variant-numeric:tabular-nums;">{{detail.price}}</span>
 </div>
 <p style="margin:0; font-size:16px; line-height:1.6; color:{{t.desc}};">{{detail.description}}</p>
@@ -208,7 +264,7 @@ Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-b
 <div role="radiogroup" aria-labelledby="sh-size-h" style="display:flex; flex-direction:column; gap:10px;">
 <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px;">
 <span id="sh-size-h" style="font-family:{{t.body}}; font-stretch:125%; font-weight:600; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:{{t.muted}};">Size · {{detail.sizeName}}</span>
-<a href="Visit.dc.html?type=fitting" style="font-size:13px; color:{{t.brand}};">Not sure? Book a fitting</a>
+<a href="{{t.fit}}" style="font-size:13px; color:{{t.brand}};">Not sure? Book a fitting</a>
 </div>
 <sc-for list="{{detail.sizeRows}}" as="row" hint-placeholder-count="3">
 <div style="display:flex; flex-direction:column; gap:6px;">
@@ -225,7 +281,7 @@ Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-b
 
 <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
 <button type="button" class="{{k.btn}}" onClick="{{detail.add}}" disabled="{{detail.addDisabled}}" style="{{detail.addStyle}}"><sc-if value="{{k.on}}" hint-placeholder-val="{{false}}"><span class="kk-dot" aria-hidden="true"></span></sc-if>{{detail.addLabel}}</button>
-<a href="Visit.dc.html" class="{{k.leader}}" style="{{k.bookStyle}}">Book a fitting</a>
+<a href="{{t.book}}" class="{{k.leader}}" style="{{k.bookStyle}}">Book a fitting</a>
 </div>
 <span aria-live="polite" style="font-size:14px; color:{{detail.noteColor}};">{{detail.note}}</span>
 </div>
@@ -237,7 +293,7 @@ Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-b
 <div onClick="{{closeAll}}" style="position:fixed; inset:0; z-index:40; background:rgba(243,236,221,0.6);"></div>
 <aside role="dialog" aria-modal="true" aria-labelledby="sh-cart-h" style="position:fixed; z-index:41; top:0; right:0; bottom:0; width:min(440px, 100vw); box-sizing:border-box; background:{{t.panel}}; border-left:1px solid {{t.line2}}; display:flex; flex-direction:column; overflow-y:auto;">
 <div style="display:flex; justify-content:space-between; align-items:center; padding:20px 22px; border-bottom:1px solid {{t.line}};">
-<h2 id="sh-cart-h" style="margin:0; font-family:{{t.display}}; font-weight:700; font-size:26px;">Your cart</h2>
+<h2 id="sh-cart-h" style="margin:0; font-family:{{t.display}}; font-weight:{{t.dW}}; font-size:26px;">Your cart</h2>
 <button type="button" onClick="{{closeAll}}" aria-label="Close cart" style="width:44px; height:44px; padding:0; background:transparent; color:{{t.text}}; border:1px solid {{t.border}}; border-radius:2px; font-size:22px; cursor:pointer;">×</button>
 </div>
 <div style="flex:1 1 auto; overflow:auto; padding:8px 22px;">
@@ -247,7 +303,7 @@ Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-b
 <li style="display:flex; gap:14px; padding:16px 0; border-bottom:1px solid {{t.line}};">
 <img src="{{l.image}}" alt="" style="width:72px; height:72px; flex:0 0 72px; object-fit:contain; background:{{t.stage}}; border-radius:2px;">
 <div style="flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:6px;">
-<span style="font-family:{{t.display}}; font-weight:600; font-size:18px; line-height:1.15;">{{l.title}}</span>
+<span style="font-family:{{t.display}}; font-weight:{{t.dW2}}; font-size:18px; line-height:1.15;">{{l.title}}</span>
 <span style="font-size:13px; color:{{t.muted}};">{{l.detail}}</span>
 <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
 <div role="group" aria-label="{{l.qtyAria}}" style="display:flex; align-items:center; border:1px solid {{t.line2}};">
@@ -292,7 +348,7 @@ Cart<span style="min-width:22px; height:22px; padding:0 6px; box-sizing:border-b
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["kodak","birch","park"],"default":"kodak"},"$preview":{"width":1280,"height":960}}'>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["final","kodak","birch","park"],"default":"final"},"$preview":{"width":1280,"height":960}}'>
 class Component extends DCLogic {
   constructor(...args) {
     super(...args);
@@ -333,9 +389,18 @@ class Component extends DCLogic {
   money(n) { return '$' + Number(n).toFixed(2).replace(/\.00$/, ''); }
   theme() {
     const T = {
+      final: {
+        kicker: 'The shop', title: 'Suits on hand', sub: 'Every suit and dinner jacket we sell, pre-tailored and on hand. Order online and have it altered by any tailor near you, or visit us in Penfield and we’ll fit it in the store.',
+        home: 'Home.dc.html', wed: 'ShopWedding.dc.html', prom: 'PromBirchMiami.dc.html', self: 'Shop.dc.html', book: 'Visit.dc.html', fit: 'Visit.dc.html?type=fitting',
+        cls: 'shf', scheme: 'light', radius: '0', kit: false, print: true, renders: 'kodak', pill: '0', dW: 400, dW2: 400,
+        bg: '#F4F1EA', bar: '#F4F1EA', line: '#D8D2C6', line2: '#C9C2B4', brand: '#7A6128', brandDim: '#685A49', red: '#A8322A', text: '#0A0A0B', muted: '#5E5A52',
+        border: '#A8A195', accent: '#B08A4F', onAccent: '#1E1A15', field: '#FBF9F4', panel: '#F4F1EA', desc: '#2E2B26', note: '#5E5A52', disabled: '#87755F', ring: 'rgba(10,10,11,.28)',
+        head: 'Cesso, cesso, Plaster, Jost, sans-serif', headWeight: 400, display: 'Cesso, cesso, Plaster, Jost, sans-serif', body: 'Jost, sans-serif',
+        stage: 'radial-gradient(ellipse at 50% 36%, #3A342C 0%, #1C1916 55%, #0F0E0D 100%)', mannequin: 'metal', cropAtHem: true
+      },
       kodak: {
         kicker: 'The shop', title: 'SUITS TO OWN', sub: 'The wedding suits and dinner jackets we fit in Penfield, to buy and keep. Order online, then come in and we’ll tailor it to you.',
-        home: 'Home.dc.html', wed: 'ShopWedding.dc.html', prom: 'PromBirchMiami.dc.html', self: 'Shop.dc.html', scheme: 'light', radius: '2px', kit: true,
+        home: 'Main.dc.html', wed: 'Main.dc.html', prom: 'PromKodak.dc.html', self: 'ShopKodak.dc.html', scheme: 'light', radius: '2px', kit: true,
         bg: '#F3ECDD', bar: '#F3ECDD', line: '#E3D9C7', line2: '#D5C9B2', brand: '#87672F', brandDim: '#8C7247', red: '#B23F30', text: '#1E1A15', muted: '#655C4F',
         border: '#C6B89D', accent: '#B08A4F', onAccent: '#1E1A15', field: '#FFFDF8', panel: '#FBF7EE', desc: '#3A342C', note: '#7E7668', disabled: '#5E574C', ring: 'rgba(30,26,21,0.33)',
         head: 'norman-stencil-fat, Rokkitt, serif', headWeight: 800, display: 'Rokkitt, serif', body: 'Archivo, sans-serif',
@@ -358,7 +423,8 @@ class Component extends DCLogic {
         stage: 'radial-gradient(ellipse at 50% 35%, #F4ECDA 0%, #E5D9BE 60%, #D2C3A2 100%)', mannequin: 'wood'
       }
     };
-    return T[this.props.theme] || T.kodak;
+    // Shared defaults: the legacy themes book and measure on their own pages, and set their headings bold.
+    return Object.assign({ cls: '', book: 'Book.dc.html', fit: 'Book.dc.html', pill: '18px', dW: 700, dW2: 600 }, T[this.props.theme] || T.final);
   }
   // Draws a styled mannequin around a cut-out suit photo. f holds the photo's measurements
   // (collar top, shoulder width, hem). Returns the scene's viewBox and 14 path slots.
@@ -431,7 +497,7 @@ class Component extends DCLogic {
     const g = this.mannequin(kind, im.fig);
     const out = Object.assign({ figShow: 'block', vb: g.vb, m: g.m, cut: im.cut.replace(/^img\//, '../../shop/img/'), w: im.fig.w, h: im.fig.h }, none);
     const key = im.cut.replace(/^img\//, '').replace(/-cut\.webp$/, '');
-    const r = ((this.state.renders || {})[key] || {})[this.props.theme || 'kodak'];
+    const r = ((this.state.renders || {})[key] || {})[(this.t && this.t.renders) || this.props.theme || 'kodak'];
     if (r && r.file && r.frame) {
       const blank = { d: 'M0 0', fill: 'none', stroke: 'none', sw: 0, op: 0 };
       const m = {}; Object.keys(g.m).forEach((k) => { m[k] = blank; });
@@ -456,7 +522,7 @@ class Component extends DCLogic {
       const on = this.state[key] === o[0];
       // Kodak: the kit's dial-option class takes over, so the inline colours and the pill radius go empty.
       if (t.kit) return { name: o[1], on: on, cls: 'kk-dial-opt', bg: '', fg: '', bd: '', pill: '0', pick: () => this.setState(Object.assign({ [key]: o[0] }, extra || {})) };
-      return { name: o[1], on: on, cls: '', bg: on ? t.accent : 'transparent', fg: on ? t.onAccent : t.text, bd: on ? t.accent : t.border, pill: '18px', pick: () => this.setState(Object.assign({ [key]: o[0] }, extra || {})) };
+      return { name: o[1], on: on, cls: '', bg: on ? t.accent : 'transparent', fg: on ? t.onAccent : t.text, bd: on ? t.accent : t.border, pill: t.pill, pick: () => this.setState(Object.assign({ [key]: o[0] }, extra || {})) };
     });
   }
   openProduct(handle) {
@@ -551,7 +617,7 @@ class Component extends DCLogic {
         sizeName: s.size || 'pick one', sizeRows: rows,
         addLabel: !p.available ? 'Sold out' : s.size ? 'Add to cart · ' + this.money(p.price) : 'Pick a size',
         addDisabled: !ready, addBg: ready ? t.accent : t.border, addCursor: ready ? 'pointer' : 'not-allowed',
-        addStyle: t.kit ? 'flex:1 1 220px;' : 'flex:1 1 220px; height:54px; padding:0 22px; background:' + (ready ? t.accent : t.border) + '; color:' + t.onAccent + '; border:0; border-radius:2px; font-family:' + t.body + '; font-stretch:112%; font-weight:700; font-size:14px; letter-spacing:.08em; text-transform:uppercase; cursor:' + (ready ? 'pointer' : 'not-allowed') + ';',
+        addStyle: t.kit || t.print ? 'flex:1 1 220px;' : 'flex:1 1 220px; height:54px; padding:0 22px; background:' + (ready ? t.accent : t.border) + '; color:' + t.onAccent + '; border:0; border-radius:2px; font-family:' + t.body + '; font-stretch:112%; font-weight:700; font-size:14px; letter-spacing:.08em; text-transform:uppercase; cursor:' + (ready ? 'pointer' : 'not-allowed') + ';',
         add: () => this.addToCart(p),
         note: s.note, noteColor: s.noteOk ? t.brand : t.red
       };
@@ -570,20 +636,21 @@ class Component extends DCLogic {
 
     // Kit parts, Kodak only. Silver Birch and Tuxedo Park get their original classes and inline styles back.
     const k = t.kit ? {
-      on: true, off: false,
+      on: true, off: false, print: true, plain: false,
       mount: 'kk-mount', mountStyle: 'padding-bottom:56px;', win: 'kk-mount-win', winBorder: '0', winRadius: '10px',
       sizeCls: 'sh-size kk-pick', btn: 'kk-shutter', leader: 'kk-leader', bookStyle: 'flex:0 1 auto;'
     } : {
-      on: false, off: true,
-      mount: '', mountStyle: '', win: '', winBorder: this.props.theme === 'birch' ? '0' : '1px solid ' + t.line, winRadius: t.radius,
-      sizeCls: 'sh-size', btn: 'sh-btn', leader: 'sh-ghost',
-      bookStyle: 'flex:0 1 auto; height:54px; padding:0 20px; box-sizing:border-box; display:inline-flex; align-items:center; border:1px solid ' + t.border + '; border-radius:2px; color:' + t.text + '; text-decoration:none; font-weight:600; font-size:14px;'
+      on: false, off: true, print: !!t.print, plain: !t.print,
+      mount: t.print ? 'kk-mount' : '', mountStyle: t.print ? 'padding-bottom:56px;' : '', win: t.print ? 'kk-mount-win' : '',
+      winBorder: t.print || this.props.theme === 'birch' ? '0' : '1px solid ' + t.line, winRadius: t.print ? '10px' : t.radius,
+      sizeCls: 'sh-size', btn: t.print ? 'hb' : 'sh-btn', leader: t.print ? 'hb-line' : 'sh-ghost',
+      bookStyle: t.print ? 'flex:0 1 auto;' : 'flex:0 1 auto; height:54px; padding:0 20px; box-sizing:border-box; display:inline-flex; align-items:center; border:1px solid ' + t.border + '; border-radius:2px; color:' + t.text + '; text-decoration:none; font-weight:600; font-size:14px;'
     };
-    const checkoutStyle = t.kit ? '' : 'height:54px; background:' + (lines.length ? t.accent : t.border) + '; color:' + t.onAccent + '; border:0; border-radius:2px; font-family:' + t.body + '; font-stretch:112%; font-weight:700; font-size:14px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;';
+    const checkoutStyle = t.kit ? '' : t.print ? 'width:100%;' : 'height:54px; background:' + (lines.length ? t.accent : t.border) + '; color:' + t.onAccent + '; border:0; border-radius:2px; font-family:' + t.body + '; font-stretch:112%; font-weight:700; font-size:14px; letter-spacing:.08em; text-transform:uppercase; cursor:pointer;';
 
     return {
       t: t, k: k,
-      lg: { kodak: !this.props.theme || this.props.theme === 'kodak', birch: this.props.theme === 'birch', park: this.props.theme === 'park' },
+      lg: { final: !!t.print, legacy: !t.print, kodak: this.props.theme === 'kodak', birch: this.props.theme === 'birch', park: this.props.theme === 'park' },
       loading: s.loading, loadError: s.error,
       countLine: s.catalog ? list.length + ' of ' + all.length + ' pieces' : '',
       types: this.seg([['all', 'Everything'], ['suit', 'Suits'], ['dinner-jacket', 'Dinner jackets']], 'type'),

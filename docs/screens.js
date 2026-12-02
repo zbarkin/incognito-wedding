@@ -99,7 +99,8 @@ window.SCREEN_GROUPS = [
     ['staff-crew-names', 'StaffCrewNames', 'Crew names', 'Approve or reject the names prom crews type themselves'],
   ]],
   ['Shop', [
-    ['shop', 'Shop', 'The shop · Kodak', 'Every suit and dinner jacket to buy, on a retro chrome stand (checkout not connected yet)'],
+    ['shop', 'Shop', 'The shop', 'Every suit and dinner jacket to buy, in the final styling: print cards on cream, product pages and the cart (checkout not connected yet)'],
+    ['shop-kodak', 'ShopKodak', 'The shop · Kodak', 'The legacy Kodak shop, on a retro chrome stand'],
     ['shop-silver-birch', 'ShopBirch', 'The shop · Silver Birch', 'The collection on a modern faceted mannequin'],
     ['shop-tuxedo-park', 'ShopPark', 'The shop · Tuxedo Park', 'The wardrobe on a classic wooden dress form']
   ]]
