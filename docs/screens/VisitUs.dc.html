@@ -190,7 +190,7 @@ main{display:block;background:var(--k-bg);color:var(--k-text);--b-bg:var(--k-btn
 <main>
 
 <section class="vu-hero" aria-labelledby="ap-h">
-<video id="vu-film" class="vu-bg" autoplay muted loop playsinline preload="metadata" poster="../video/store-film.webp" aria-label="A slow walk through the shop: the suit racks, the tables, the fitting rooms, and a tie being knotted"><source src="../video/store-film.mp4" type="video/mp4"></video>
+<video id="vu-film" class="vu-bg" autoplay muted loop playsinline preload="metadata" poster="../video/store-film.webp?v=2" aria-label="A slow walk through the shop: the suit racks, the tables, the fitting rooms, and a tie being knotted"><source src="../video/store-film.mp4?v=2" type="video/mp4"></video>
 <div class="vu-layer" aria-hidden="true"></div>
 <div class="hm-wrap vu-hero-in">
 <div class="vu-hero-text">
@@ -321,11 +321,18 @@ class Component extends DCLogic {
   }
   componentDidUpdate() { this.applyFilm(); }
   componentDidMount() {
+    const v = document.getElementById('vu-film');
+    if (!v) return;
     // Hold the film still for anyone who has asked for less motion.
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const v = document.getElementById('vu-film');
-      if (v) { v.removeAttribute('autoplay'); v.pause(); this.setState({ paused: true }); }
+      v.removeAttribute('autoplay'); v.pause(); this.setState({ paused: true });
+      return;
     }
+    // Start as the page opens and keep going round, even where a browser ignores the attributes.
+    v.muted = true; v.loop = true;
+    v.addEventListener('ended', () => { if (!this.state.paused) { v.currentTime = 0; this.applyFilm(); } });
+    v.addEventListener('canplay', () => { if (!this.state.paused && v.paused) this.applyFilm(); });
+    this.applyFilm();
   }
   renderVals() {
     // Opening hours, Sunday first, as on the home page. Hours are the shop's, in Penfield time.
