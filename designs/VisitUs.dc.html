@@ -106,18 +106,17 @@ main{display:block;background:var(--k-bg);color:var(--k-text);--b-bg:var(--k-btn
 @media (max-width:1080px){.ap-codes{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.ap-codes{grid-template-columns:1fr}}
 /* Visit us */
-.vu-hero{border-bottom:1px solid var(--k-line)}
-.vu-hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-top:72px;padding-bottom:80px}
-.vu-hero-text{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
-.vu-h1{font-size:112px;line-height:.95}
+.vu-hero{position:relative;overflow:hidden;border-bottom:1px solid var(--k-line);background:#0A0A0B}
+.vu-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.vu-layer{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,11,.62) 0%,rgba(10,10,11,.38) 55%,rgba(10,10,11,.2) 100%),linear-gradient(0deg,rgba(10,10,11,.45),rgba(10,10,11,0) 40%)}
+.vu-hero-in{position:relative;display:flex;align-items:center;min-height:min(760px,calc(100vh - 90px));padding-top:72px;padding-bottom:88px}
+.vu-hero-text{display:flex;flex-direction:column;align-items:flex-start;gap:18px;max-width:600px;padding:40px 44px;background:rgba(244,241,234,.93);border:1px solid var(--k-line);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.vu-h1{font-size:104px;line-height:.95}
 .vu-lede{margin:0;max-width:500px;font-size:19px;line-height:1.55;color:var(--k-muted)}
 .vu-open{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--k-line);background:var(--k-panel);font-size:14px}
 .vu-open i{width:8px;height:8px;border-radius:50%}
-.vu-film{position:relative;justify-self:end;width:100%;max-width:372px;margin:0;border:1px solid var(--k-line);background:#0A0A0B;padding:10px 10px 0}
-.vu-film video{display:block;width:100%;aspect-ratio:9 / 16;object-fit:cover;background:#0A0A0B}
-.vu-film figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4px;font:600 10px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#C9C2B4}
-.vu-film button{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 10px;border:1px solid #5E5A52;background:transparent;color:#F4F1EA;cursor:pointer;font:600 10px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase}
-.vu-film button:hover{border-color:#C9A24B}
+.vu-film-btn{position:absolute;right:24px;bottom:24px;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border:1px solid rgba(244,241,234,.55);background:rgba(10,10,11,.55);color:#F4F1EA;cursor:pointer;font:600 10px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.vu-film-btn:hover{border-color:#C9A24B}
 .vu-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 .vu-story-text{display:flex;flex-direction:column;gap:18px}
 .vu-story-text p{margin:0;font-size:18px;line-height:1.6;color:var(--k-muted);max-width:520px}
@@ -149,8 +148,8 @@ main{display:block;background:var(--k-bg);color:var(--k-text);--b-bg:var(--k-btn
 .vu-expect-pics .vu-pic:first-child img{height:100%;aspect-ratio:2 / 3}
 .vu-expect-pics .vu-pic img{aspect-ratio:1}
 .vu-steps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:1080px){.vu-h1{font-size:84px}.vu-hero-in{gap:36px}.vu-expect{grid-template-columns:1fr}}
-@media (max-width:820px){.vu-hero-in{grid-template-columns:1fr;padding-top:44px;padding-bottom:56px}.vu-film{justify-self:start}.vu-h1{font-size:min(76px,18vw)}.vu-story,.vu-find{grid-template-columns:1fr;gap:28px}
+@media (max-width:1080px){.vu-h1{font-size:84px}.vu-expect{grid-template-columns:1fr}}
+@media (max-width:820px){.vu-hero-in{min-height:620px;padding-top:40px;padding-bottom:84px}.vu-hero-text{padding:28px 24px}.vu-h1{font-size:min(72px,17vw)}.vu-story,.vu-find{grid-template-columns:1fr;gap:28px}
   .vu-time-row{grid-template-columns:96px 20px minmax(0,1fr);gap:0 14px}.vu-year{font-size:34px;padding:24px 0}.vu-dot::after{top:34px}}
 @media (max-width:560px){.vu-steps{grid-template-columns:1fr}}
 .so-help{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:20px;align-items:stretch}
@@ -190,6 +189,8 @@ main{display:block;background:var(--k-bg);color:var(--k-text);--b-bg:var(--k-btn
 <main>
 
 <section class="vu-hero" aria-labelledby="ap-h">
+<video id="vu-film" class="vu-bg" autoplay muted loop playsinline preload="metadata" poster="../video/store-film.webp" aria-label="A slow walk through the shop: the suit racks, the tables, the fitting rooms, and a tie being knotted"><source src="../video/store-film.mp4" type="video/mp4"></video>
+<div class="vu-layer" aria-hidden="true"></div>
 <div class="hm-wrap vu-hero-in">
 <div class="vu-hero-text">
 <span class="ap-kicker">In person · 1823 Penfield Rd, Penfield, NY</span>
@@ -198,11 +199,8 @@ main{display:block;background:var(--k-bg);color:var(--k-text);--b-bg:var(--k-btn
 <span class="vu-open"><i aria-hidden="true" style="background:{{open.dot}};"></i>{{open.text}}</span>
 <span style="display:flex; flex-wrap:wrap; gap:12px; margin-top:6px;"><a href="Visit.dc.html" class="hb">Book with us</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Incognito%20Menswear%2C%201823%20Penfield%20Rd%2C%20Penfield%2C%20NY%2014526" target="_blank" rel="noopener" class="hb-line ap-line">Get directions</a></span>
 </div>
-<figure class="vu-film">
-<video id="vu-film" autoplay muted loop playsinline preload="metadata" poster="../video/store-film.webp" aria-label="A slow walk through the shop: the suit racks, the tables, the fitting rooms, and a tie being knotted"><source src="../video/store-film.mp4" type="video/mp4"></video>
-<figcaption><span>Inside the shop</span><button type="button" onClick="{{toggleFilm}}" aria-pressed="{{paused}}">{{filmLabel}}</button></figcaption>
-</figure>
 </div>
+<button type="button" class="vu-film-btn" onClick="{{toggleFilm}}" aria-pressed="{{paused}}">{{filmLabel}}</button>
 </section>
 
 <section id="story" aria-labelledby="story-h" class="ap-section" style="border-top:0;">
