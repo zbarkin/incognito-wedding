@@ -102,6 +102,7 @@ window.SCREEN_GROUPS = [
     ['staff-crew-names', 'StaffCrewNames', 'Crew names', 'Approve or reject the names prom crews type themselves'],
   ]],
   ['Shop', [
+    ['shop-online', 'ShopOnline', 'The online shop · front page', 'The shop’s own front page: collections, the four departments, eight suits to start with and how ordering works, under a header of Visit us, Shop, Weddings and Appointment'],
     ['shop', 'Shop', 'The shop', 'Every suit and dinner jacket to buy, in the final styling: print cards on cream, product pages and the cart (checkout not connected yet)'],
     ['shop-kodak', 'ShopKodak', 'The shop · Kodak', 'The legacy Kodak shop, on a retro chrome stand'],
     ['shop-silver-birch', 'ShopBirch', 'The shop · Silver Birch', 'The collection on a modern faceted mannequin'],
