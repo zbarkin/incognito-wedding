@@ -142,7 +142,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 .hs-visit-text{display:flex;flex-direction:column;gap:22px;padding-bottom:40px}
 /* The building stands on a dark kerb that runs the width of the band. */
 .hs-visit-band::after{content:"";display:block;height:10px;background:#F9F6EE;border-top:3px solid #9AA0A4}
-.hs-visit .hm-storefront{align-self:end}
+.hs-visit .hm-storefront{align-self:end;display:block;pointer-events:auto;cursor:pointer;color:inherit;text-decoration:none}
+.hs-visit .hm-storefront:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .hs-store{padding:72px 0 96px;background:var(--sand)}
 .hs-info{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:20px;align-items:stretch}
 .hs-racks{display:block;width:100%;height:100%;min-height:420px;object-fit:cover;object-position:60% 45%;border:1px solid var(--line);box-sizing:border-box}
@@ -249,11 +250,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-of
 <span style="display:inline-flex; align-self:flex-start; align-items:center; gap:10px; padding:8px 14px; border:1px solid var(--line); background:#FBF9F4; font-size:14px;"><span aria-hidden="true" style="width:8px; height:8px; border-radius:50%; background:{{open.dot}};"></span>{{open.text}}</span>
 <span style="display:flex; flex-wrap:wrap; gap:12px; margin-top:8px;"><a href="Visit.dc.html" class="hb">Book a visit</a><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Incognito%20Menswear%2C%201823%20Penfield%20Rd%2C%20Penfield%2C%20NY%2014526" target="_blank" rel="noopener" class="hb-line">Get directions</a></span>
 </div>
-<span class="hm-storefront" role="img" aria-label="The Incognito shopfront on Penfield Road, a two-storey clapboard building with the Incognito sign over the door and a suit on display in each window, dressed for {{display.name}}">
+<a class="hm-storefront" href="VisitUs.dc.html" aria-label="Visit us. The Incognito shopfront on Penfield Road, a two-storey clapboard building with the Incognito sign over the door and a suit on display in each window, dressed for {{display.name}}">
 <span class="hm-win hm-win-l" aria-hidden="true"><span class="hm-sign hm-sign-l" style="color:{{sign.color}};">{{sign.open}}</span><span class="hm-look"><svg viewBox="{{winL.vb}}" preserveAspectRatio="xMidYMax meet"><image href="{{winL.render}}" x="{{winL.rx}}" y="{{winL.ry}}" width="{{winL.rw}}" height="{{winL.rh}}"></image><image href="{{winL.cut}}" x="0" y="0" width="{{winL.w}}" height="{{winL.h}}" mask="url(#hm-fade)"></image></svg></span></span>
 <span class="hm-win hm-win-r" aria-hidden="true"><span class="hm-sign hm-sign-r">{{sign.season}}</span><span class="hm-look"><svg viewBox="{{winR.vb}}" preserveAspectRatio="xMidYMax meet"><image href="{{winR.render}}" x="{{winR.rx}}" y="{{winR.ry}}" width="{{winR.rw}}" height="{{winR.rh}}"></image><image href="{{winR.cut}}" x="0" y="0" width="{{winR.w}}" height="{{winR.h}}" mask="url(#hm-fade)"></image></svg></span></span>
 <img src="../../art/storefront.webp" width="454" height="590" alt="">
-</span>
+</a>
 </div>
 </section>
 
