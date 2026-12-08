@@ -440,5 +440,82 @@ await test('if BridalLive is down, the booking still succeeds and the push waits
   assert(q2[0].status === 'done', 'retry did not go through: ' + q2[0].status);
 });
 
+
+console.log('Customer accounts (order status)');
+// On localhost with no Supabase project set, "dev:<email>" stands in for a verified sign-in.
+const acct = async (method, path, who, body, host = 'http://localhost') => {
+  const r = await api(new Request(host + path, { method, headers: { 'content-type': 'application/json', ...(who ? { authorization: 'Bearer dev:' + who } : {}) }, body: body ? JSON.stringify(body) : undefined }));
+  return { status: r.status, body: await r.json() };
+};
+await sql(`insert into customers (first_name, last_name, email, phone) values ('Ravi', 'Patel', 'ravi@example.com', '+15855550111'), ('Omar', 'Haddad', 'omar@example.com', null)`);
+const [ravi] = await sql(`select id from customers where email = 'ravi@example.com'`);
+const [omar] = await sql(`select id from customers where email = 'omar@example.com'`);
+const [wed] = await sql(`insert into events (event_kind, title, event_date, lead_customer_id) values ('wedding', 'Haddad & Rossi', current_date + 60, $1) returning id`, [omar.id]);
+const [mRavi] = await sql(`insert into party_members (event_id, customer_id, display_name, party_role, member_status) values ($1, $2, 'Ravi Patel', 'Groomsman', 'measured') returning id`, [wed.id, ravi.id]);
+const [mOmar] = await sql(`insert into party_members (event_id, customer_id, display_name, party_role, member_status) values ($1, $2, 'Omar Haddad', 'Groom', 'paid') returning id`, [wed.id, omar.id]);
+const [ord] = await sql(`insert into orders (order_number, order_kind, customer_id, event_id, order_status, pickup_on) values ('W-5001', 'wedding_rental', $1, $2, 'placed', current_date + 57) returning id`, [omar.id, wed.id]);
+await sql(`insert into order_lines (order_id, party_member_id, piece, size_requested, line_kind, price) values
+  ($1, $2, 'coat', '40R', 'rent', 120), ($1, $2, 'pants', '32x32', 'rent', 60), ($1, $3, 'coat', '44L', 'rent', 120), ($1, $3, 'pants', '36x34', 'rent', 60)`, [ord.id, mRavi.id, mOmar.id]);
+await sql(`insert into payments (order_id, party_member_id, payer_customer_id, payment_kind, amount, paid_at) values ($1, $2, $3, 'deposit', 50, now()), ($1, $4, $5, 'deposit', 180, now())`, [ord.id, mRavi.id, ravi.id, mOmar.id, omar.id]);
+
+await test('the sign-in page is told sign-in is off, with a stand-in on localhost only', async () => {
+  const a = await acct('GET', '/api/account/config');
+  assert(a.status === 200 && a.body.live === false && a.body.dev === true && a.body.key === null, JSON.stringify(a.body));
+  const b = await acct('GET', '/api/account/config', null, null, 'https://incognito.example');
+  assert(b.body.dev === false, JSON.stringify(b.body));
+});
+await test('no sign-in, no orders; and the stand-in sign-in is refused off localhost', async () => {
+  assert((await acct('GET', '/api/account/me')).status === 401);
+  assert((await acct('GET', '/api/account/me', 'ravi@example.com', null, 'https://incognito.example')).status === 401);
+  assert((await acct('GET', '/api/account/me', 'not-an-email')).status === 401);
+});
+await test('signing in with the email on file finds that customer and their order', async () => {
+  const r = await acct('GET', '/api/account/me', 'Ravi@Example.com');
+  assert(r.status === 200 && r.body.customer.first_name === 'Ravi', JSON.stringify(r.body).slice(0, 300));
+  const [c] = await sql(`select auth_user_id from customers where id = $1`, [ravi.id]);
+  assert(c.auth_user_id, 'account not tied to the customer');
+  assert(r.body.orders.length === 1 && r.body.orders[0].number === 'W-5001' && r.body.orders[0].event === 'Haddad & Rossi', JSON.stringify(r.body.orders));
+});
+await test('on a shared wedding order he sees his own pieces, payments and balance only', async () => {
+  const o = (await acct('GET', '/api/account/me', 'ravi@example.com')).body.orders[0];
+  assert(o.lines.length === 2 && o.lines.map((l) => l.size).join() === '40R,32x32', JSON.stringify(o.lines));
+  assert(o.total === 180 && o.paid === 50 && o.balance === 130, JSON.stringify([o.total, o.paid, o.balance]));
+});
+await test('he sees his wedding and his own progress in it', async () => {
+  const e = (await acct('GET', '/api/account/me', 'ravi@example.com')).body.events;
+  assert(e.length === 1 && e[0].title === 'Haddad & Rossi' && e[0].role === 'Groomsman' && e[0].my_status === 'measured' && e[0].lead === false, JSON.stringify(e));
+});
+await test('a booked visit shows under the account that booked it', async () => {
+  const day = next(4, 10);
+  const open = (await call('GET', `/api/schedule/slots?kind=consult&date=${day}`)).body.slots;
+  const b = await call('POST', '/api/schedule/book', { kind: 'consult', starts_at: open[0].starts_at, customer: { first_name: 'Ravi', last_name: 'Patel', email: 'ravi@example.com' } });
+  assert(b.status === 200 && b.body.ok, JSON.stringify(b.body));
+  const r = await acct('GET', '/api/account/me', 'ravi@example.com');
+  assert(r.status === 200 && r.body.visits.length === 1 && r.body.visits[0].label && r.body.visits[0].starts_at, JSON.stringify(r.body.visits));
+});
+await test('a new email gets an empty account, not somebody else\'s orders', async () => {
+  const r = await acct('GET', '/api/account/me', 'newperson@example.com');
+  assert(r.status === 200 && r.body.orders.length === 0 && r.body.events.length === 0 && r.body.customer.email === 'newperson@example.com', JSON.stringify(r.body));
+  const again = await acct('GET', '/api/account/me', 'newperson@example.com');
+  const n = await sql(`select count(*)::int n from customers where email = 'newperson@example.com'`);
+  assert(again.status === 200 && n[0].n === 1, 'signing in twice made ' + n[0].n + ' customers');
+});
+await test('a shipping address is saved, replaced on the next save, and a bad ZIP is refused', async () => {
+  const bad = await acct('POST', '/api/account/address', 'ravi@example.com', { recipient: 'Ravi Patel', line1: '12 Elm St', city: 'Penfield', region: 'ny', postal_code: '1452' });
+  assert(bad.status === 400 && /ZIP/.test(bad.body.message), JSON.stringify(bad.body));
+  const a = await acct('POST', '/api/account/address', 'ravi@example.com', { recipient: 'Ravi Patel', line1: '12 Elm St', city: 'Penfield', region: 'ny', postal_code: '14526' });
+  assert(a.status === 200 && a.body.address.region === 'NY', JSON.stringify(a.body));
+  await acct('POST', '/api/account/address', 'ravi@example.com', { recipient: 'Ravi Patel', line1: '40 Oak Ave', city: 'Webster', region: 'NY', postal_code: '14580' });
+  const me = await acct('GET', '/api/account/me', 'ravi@example.com');
+  const n = await sql(`select count(*)::int n from customer_addresses where customer_id = $1`, [ravi.id]);
+  assert(me.body.address.line1 === '40 Oak Ave' && n[0].n === 1, JSON.stringify(me.body.address));
+});
+await test('asking to pay says what is owed, and nothing is owed on an empty account', async () => {
+  const p = await acct('POST', '/api/account/pay', 'ravi@example.com');
+  assert(p.status === 200 && p.body.owed === 130 && (p.body.url || p.body.message), JSON.stringify(p.body));
+  const none = await acct('POST', '/api/account/pay', 'newperson@example.com');
+  assert(none.body.owed === 0, JSON.stringify(none.body));
+});
+
 console.log((failed ? 'FAILED ' : 'All passed: ') + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

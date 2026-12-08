@@ -70,3 +70,42 @@ Visit types, rooms and staff are matched to BridalLive's by name. Fix any that d
 - the cancel call's body
 - the calendar list's filter fields
 - how start times are written
+
+## Switching on Order status (customer sign-in)
+
+The Order status page (`designs/OrderStatus.dc.html`) and its server side (`server/account-api.mjs`, migration `20261208000018_account.sql`) are built and tested against the local database. Sign-in itself is Supabase Auth, which needs a Supabase project of the shop's own. Until that exists the page says sign-in isn't switched on and shows a sample.
+
+Nothing below has been run against a real Supabase project yet. Treat the first sign-in as a test.
+
+**1. Create the project** (you, in Supabase): a new organization for Incognito, one project. Free is fine for testing; Pro ($25 a month) before real customers, because free projects pause when idle. See [HOSTING.md](../HOSTING.md).
+
+**2. Load the database:** `DATABASE_URL=<the project's connection string> node scripts/db-migrate.mjs --seed`. Migration 6 switches on the who-sees-what rules; migration 18 adds the account functions, shipping addresses and shipping fields on orders.
+
+**3. Tell the server where it is.** In the host's environment settings (Vercel now, Cloudflare later):
+
+| Name | Value | Secret? |
+|---|---|---|
+| `DATABASE_URL` | the pooled connection string | yes |
+| `SUPABASE_URL` | `https://<project>.supabase.co` | no |
+| `SUPABASE_ANON_KEY` | the publishable (anon) key | no, it is made to be public |
+| `AUTH_METHODS` | which buttons to show: `email`, then add `google`, `apple`, `sms` as each is set up | no |
+
+Never put the service-role key in `SUPABASE_ANON_KEY`. The page receives that value.
+
+**4. Email codes** (works first, costs nothing): in Supabase, Authentication → Emails, edit the "Magic Link" template so it shows the code, `{{ .Token }}`, and not only a link. Supabase's built-in email is for testing and is tightly rate-limited; for real use connect Resend under Authentication → SMTP.
+
+**5. Where sign-in may return to:** Authentication → URL Configuration. Set the Site URL to the live site, and add the Order status page's full address (and the test site's) to the redirect list. Google and Apple send people back there.
+
+**6. Google:** create an OAuth client in Google Cloud (type: Web application), with Supabase's callback address `https://<project>.supabase.co/auth/v1/callback` as an authorized redirect. Paste the client ID and secret into Authentication → Providers → Google. Free. Then add `google` to `AUTH_METHODS`.
+
+**7. Apple:** needs an Apple Developer membership ($99 a year). Create a Services ID with the same Supabase callback address, and a Sign in with Apple key; paste them into Authentication → Providers → Apple. Apple's secret expires every six months and has to be made again. Then add `apple` to `AUTH_METHODS`.
+
+**8. Text codes:** Authentication → Providers → Phone, with Twilio. This needs the carrier registration described in HOSTING.md and costs about a cent a code. Leave it until texts are set up; email covers everyone meanwhile. Then add `sms` to `AUTH_METHODS`.
+
+**How an account finds its orders.** On first sign-in the server ties the account to the customer record with the same verified email (or a mobile number only one customer has). That is the same record the wedding party, the measurement form and bookings use, so a groomsman who joined with his email sees his party, his own pieces and his own balance. An email the shop has never seen gets an empty account.
+
+**Still to build:**
+- Online-shop orders live in BridalLive, not in the `orders` table, so they don't show under Order status yet. They need to be copied in at checkout or by the sync.
+- "Pay now" opens the customer's BridalLive Client Portal page. Whether that page takes the payment is one of the VERIFY items in `server/bridallive.mjs`.
+- Party status, Join your party and the measurement form still work by invite code and this phone's memory. They link to and from Order status, but don't yet read the signed-in account.
+- Staff have no screen yet for setting an order to "ship", with a carrier and tracking number.

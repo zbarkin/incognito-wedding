@@ -20,6 +20,7 @@ window.SCREEN_GROUPS = [
     ['wed-measure', 'WedMeasure', 'Wedding · Your measurements', 'Ten measurements entered at home, with an animated how-to behind every How? button'],
     ['deals', 'Deals', 'Shop our deals', 'Sale suits and dinner jackets, from docs/shop/deals.json'],
     ['site-map', 'SiteMap', 'Site map', 'Every page on the site, by wedding, prom, the shop, the store and custom'],
+    ['order-status', 'OrderStatus', 'Order status · sign in and track', 'Sign in with a code, Google or Apple, then see orders, what is paid and owed, pickup or shipping, and coming visits (shows a sample until sign-in is connected)'],
     ['visit-us', 'VisitUs', 'Visit us · the shop in person', 'Our story, a timeline, the hours and a map, what to expect on a visit, and a short film of the shop floor (story and timeline are a first draft)'],
     ['visit', 'Visit', 'Book a visit (final styling)', 'The general booking page: every kind of visit, live times'],
     ['svc-rental', 'ServiceRental', 'In the store · Tux and suit rental', 'Service page linked from the home page list'],
