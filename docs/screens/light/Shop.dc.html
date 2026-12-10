@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../dc-lite.js"></script>
 <script src="../../shop/commerce.js"></script>
+<script src="../../shop/inlay.js"></script>
 </head>
 <body>
 <x-dc>
@@ -371,8 +372,11 @@ class Component extends DCLogic {
       .then(([catalog, cart]) => {
         this.setState({ loading: false, catalog: catalog, cart: cart });
         // A link from a department page (?item=<handle>) opens that suit straight away.
+        // On the main shop the inlay (../../shop/inlay.js) opens it by itself; the older themed shops use the side panel.
         const item = new URLSearchParams(location.search).get('item');
-        if (item && catalog.products.some((x) => x.handle === item)) this.openProduct(item);
+        if (item && !this.inlay() && catalog.products.some((x) => x.handle === item)) this.openProduct(item);
+        // "Go to the cart" from an inlay lands here with ?cart=1.
+        if (new URLSearchParams(location.search).get('cart')) this.setState({ cartOpen: true });
       })
       .catch((e) => this.setState({ loading: false, error: e.message }));
     fetch('../../shop/render/manifest.json').then((r) => (r.ok ? r.json() : null)).then((m) => { if (m) this.setState({ renders: m.renders || {} }); }).catch(() => {});
@@ -530,7 +534,9 @@ class Component extends DCLogic {
       return { name: o[1], on: on, cls: '', bg: on ? t.accent : 'transparent', fg: on ? t.onAccent : t.text, bd: on ? t.accent : t.border, pill: t.pill, pick: () => this.setState(Object.assign({ [key]: o[0] }, extra || {})) };
     });
   }
+  inlay() { return !!(window.IncognitoInlay && this.theme().print); }
   openProduct(handle) {
+    if (this.inlay()) { window.IncognitoInlay.open(handle); return; }
     const p = this.state.catalog.products.find((x) => x.handle === handle);
     const colors = (p.options.find((o) => o.name === 'Color') || { values: [] }).values;
     this.setState({ open: handle, img: 0, color: colors[0] || '', size: '', note: '', noteOk: true, cartOpen: false });

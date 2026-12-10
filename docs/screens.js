@@ -18,6 +18,7 @@ window.SCREEN_GROUPS = [
     ['wed-status', 'WedStatus', 'Wedding · Party status', 'The registration sequence in the final styling, the party page after booking'],
     ['wed-join', 'WedJoin', 'Wedding · Join a party', 'A groomsman finds the party by code, says which one he is, and gets his own list'],
     ['wed-measure', 'WedMeasure', 'Wedding · Your measurements', 'Ten measurements entered at home, with an animated how-to behind every How? button'],
+    ['item', 'Item', 'Shop · one suit (its own page)', 'Each suit has its own page at Item.dc.html?item=<handle>; the same view opens as an inlay from any suit link'],
     ['deals', 'Deals', 'Shop our deals', 'Sale suits and dinner jackets, from docs/shop/deals.json'],
     ['site-map', 'SiteMap', 'Site map', 'Every page on the site, by wedding, prom, the shop, the store and custom'],
     ['order-status', 'OrderStatus', 'Order status · sign in and track', 'Sign in with a code, Google or Apple, then see orders, what is paid and owed, pickup or shipping, and coming visits (shows a sample until sign-in is connected)'],

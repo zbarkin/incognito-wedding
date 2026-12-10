@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Suits to buy · Incognito Menswear &amp; Tux Shop</title>
 <script src="./support.js"></script>
+<script src="../shop/inlay.js"></script>
 </head>
 <body>
 <x-dc>
@@ -416,7 +417,7 @@ class Component extends DCLogic {
           kicker: (p.line ? p.line + ' · ' : '') + (p.type === 'suit' ? 'Suit' : 'Dinner jacket'),
           dot: FAM[p.colorFamily] || '#8C8F94', soldOut: !p.available,
           sizeLine: !p.available ? 'Sold out' : low ? (avail === 1 ? '1 size left' : avail + ' sizes left') : 'Sizes 36S–60L', sizeCls: low ? 'as-low' : '',
-          href: 'Shop.dc.html?item=' + encodeURIComponent(p.handle),
+          href: 'Item.dc.html?item=' + encodeURIComponent(p.handle),
           aria: p.title + ', ' + money(p.price) + (p.available ? '' : ', sold out') + '. Open in the shop'
         });
       })

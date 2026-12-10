@@ -5,6 +5,7 @@
 <title>Deals · Incognito Menswear &amp; Tux Shop</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="../../dc-lite.js"></script>
+<script src="../../shop/inlay.js"></script>
 </head>
 <body>
 <x-dc>
@@ -323,7 +324,7 @@ class Component extends DCLogic {
     const list = s.tab === 'all' ? all : all.filter((x) => x.kind === s.tab);
     const money = (n) => '$' + Number(n).toLocaleString('en-US');
     const cards = list.map((x) => ({
-      href: 'Shop.dc.html?item=' + encodeURIComponent(x.p.handle),
+      href: 'Item.dc.html?item=' + encodeURIComponent(x.p.handle),
       aria: x.p.title + ', now ' + money(x.d.price) + ', was ' + money(x.p.price),
       img: x.img, alt: (x.p.alt && x.p.alt.photo) || x.p.title,
       tag: x.d.tag || 'Deal', off: x.pct + '% off',

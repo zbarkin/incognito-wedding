@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>Honeymoon · The getaway · Incognito Menswear</title>
 <script src="./support.js"></script>
+<script src="../shop/inlay.js"></script>
 </head>
 <body>
 <x-dc>
@@ -348,7 +349,7 @@ class Component extends DCLogic {
     const FIG = {"natural-linen-suit-0": [-91.56, -204.55, 663.11, 828.89], "off-white-dinner-jacket-0": [-62.51, -179.15, 635.02, 793.77], "solid-camel-suit-0": [-88.93, -191.35, 645.86, 807.33], "oatmeal-taupe-suit-0": [-129.02, -249.3, 738.03, 922.54]};
     const fig = (k) => { const f = FIG[k]; return { vb: f.join(' '), render: '../shop/render/park/' + k + '.webp', rx: f[0], ry: f[1], rw: f[2], rh: f[3], cut: '../shop/img/' + k + '-cut.webp', w: 500, h: 500 }; };
     // Each suit opens straight to its page in the shop.
-    const shop = (handle) => 'Shop.dc.html?item=' + handle;
+    const shop = (handle) => 'Item.dc.html?item=' + handle;
 
     const looks = [
       { n: '01', label: 'The send-off', name: 'The send-off', suit: 'Natural linen Madison', note: 'Leaving the reception, or boarding the next morning. Linen is meant to crease a little, so wear it on the plane and save the suitcase space.', key: "natural-linen-suit-0", handle: 'natural-linen-suit', alt: 'A natural linen suit on a stand' },
